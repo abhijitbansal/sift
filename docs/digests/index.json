@@ -2,8 +2,16 @@
   "title": "Sift",
   "tagline": "A weekly dispatch of AI signal \u2014 curated for one reader",
   "feeds_scanned": 20,
-  "latest": "2026-47",
+  "latest": "2026-48",
   "digests": [
+    {
+      "week": "2026-48",
+      "range": "Nov 23\u201329, 2026",
+      "stories": 10,
+      "cost_usd": 0.1362,
+      "html": "2026-48.html",
+      "json": "2026-48.json"
+    },
     {
       "week": "2026-47",
       "range": "Nov 16\u201322, 2026",

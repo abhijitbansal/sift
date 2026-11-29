@@ -1,317 +1,248 @@
 {
-  "week": "2026-47",
+  "week": "2026-48",
   "stories": [
     {
       "cluster_ids": [
-        17,
-        71,
-        86
+        34
       ],
-      "title": "OpenAI releases GPT-6.2 Astra and Sol with lower pricing",
-      "category": "models_research",
+      "title": "OpenAI publishes its pretraining loss curve and proposes a shared training compute limit, as Nvidia reinstates Jensen Huang",
+      "category": "infra",
       "score": 8,
-      "rationale": "Major frontier model release with concrete pricing and coding/agent capability gains, core reader interest.",
-      "summary": "OpenAI introduced GPT-6.2 Astra and Sol with improved coding, computer use, and efficiency across ChatGPT Work, Codex, and the API, with 6.2 Astra priced at $8/MTok input and $40/MTok output (80% of its predecessor). Early testers report mixed impressions of Astra, while Sol is positioned as the main workhorse model.",
-      "needs_verification": false,
-      "links": [
-        {
-          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
-          "source": "OpenAI News"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/",
-          "source": "Simon Willison"
-        },
-        {
-          "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
-          "source": "Latent.Space"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        12,
-        5,
-        13,
-        6,
-        7,
-        70
-      ],
-      "title": "OpenAI details Codex agent workflows, sandboxing, and research acceleration",
-      "category": "tooling",
-      "score": 8,
-      "rationale": "Directly matches agentic dev tooling and SDLC automation interest with concrete internal deployment detail.",
-      "summary": "OpenAI published analyses of how coding agents accelerate AI research along a 'jagged frontier,' plus internal case studies like the Codex-powered Performance Factory and technical detail on the Codex sandbox's filesystem and network controls. Related Codex Security Plugin and PR scan demos show agent-driven security review workflows, alongside independent work on external sandboxes for coding agents.",
-      "needs_verification": false,
-      "links": [
-        {
-          "url": "https://openai.com/index/research-acceleration-jagged-frontier",
-          "source": "OpenAI News"
-        },
-        {
-          "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
-          "source": "OpenAI News"
-        },
-        {
-          "url": "https://openai.com/index/inside-the-codex-sandbox",
-          "source": "OpenAI News"
-        },
-        {
-          "url": "https://openai.com/business/learn/codex-security-plugin-demo",
-          "source": "OpenAI News"
-        },
-        {
-          "url": "https://openai.com/business/learn/pr-scans-demo",
-          "source": "OpenAI News"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
-          "source": "Simon Willison"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        91,
-        93,
-        84,
-        90
-      ],
-      "title": "Software factories: agentic code review and SDLC automation go mainstream",
-      "category": "tooling",
-      "score": 8,
-      "rationale": "Concrete numbers on agentic SDLC adoption from practitioners and executives, squarely in reader's wheelhouse.",
-      "summary": "CodeRabbit's CEO describes shipping over 5,000 pull requests in a month and spending $250K/month on AI while arguing human code review is dead, and Linear reports over 50% of tickets written by agents en route to $100M ARR. Satya Nadella and Pragmatic Engineer coverage examine software engineering as code becomes cheap, alongside Meta's reversal of shutting down the Conductor coding harness.",
+      "rationale": "Primary-ish disclosure of internal loss curve plus a shared-limit policy proposal; concrete and infra/policy-relevant.",
+      "summary": "OpenAI published its internal pretraining loss curve and proposed a shared training compute limit, with Microsoft reportedly joining. Separately, Nvidia reinstated its founder Jensen Huang.",
       "needs_verification": true,
       "links": [
         {
-          "url": "https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews",
-          "source": "The Pragmatic Engineer"
-        },
-        {
-          "url": "https://newsletter.pragmaticengineer.com/p/software-engineering-after-code-becomes",
-          "source": "The Pragmatic Engineer"
-        },
-        {
-          "url": "https://latent.space/p/linear-scaling/",
+          "url": "https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/",
           "source": "Latent.Space"
-        },
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        33
+      ],
+      "title": "Gemini 4 Neon marks Google DeepMind's return as a frontier lab",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Major model release with concrete benchmark numbers (LiveBench, 48.6% runtime cut) matching model-release interest.",
+      "summary": "Google's Gemini 4 Neon reportedly beats Astra and Fable on LiveBench and cut a TS/Rust benchmark runtime by 48.6%. The release is positioned as DeepMind reasserting itself among frontier labs.",
+      "needs_verification": true,
+      "links": [
         {
-          "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-is-amazons-writing-culture",
-          "source": "The Pragmatic Engineer"
+          "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
+          "source": "Latent.Space"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        24
+      ],
+      "title": "Z.ai releases GLM-5.4, its first Loop Transformer for coding",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "New open coding model with a novel looped-transformer architecture; relevant to model research and dev tooling.",
+      "summary": "Chinese lab Z.ai released GLM-5.4, its first model to use a weight-shared looped transformer that iterates layers to deepen the network without adding parameters. The model is aimed at generalized coding tasks.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
+          "source": "Simon Willison"
         }
       ]
     },
     {
       "cluster_ids": [
         0,
-        1,
-        83
+        21,
+        1
       ],
-      "title": "Anthropic completes largest-ever IPO, valued at ~$1.5T",
+      "title": "OpenAI's GPT-6 models show protein-design and autonomous research capabilities",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Primary OpenAI claims of concrete scientific capabilities (protein binding, historical attribution, exoplanet discovery) fit capabilities-research interest.",
+      "summary": "OpenAI reports GPT-6 models designed protein structures with lab-confirmed binding across five targets, and third parties used GPT-6.2 Astra and Codex to attribute a 1808 sketchbook and surface exoplanet candidates in Kepler/TESS data. The examples emphasize autonomous reasoning over public and archival sources.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+          "source": "OpenAI News"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        28,
+        29
+      ],
+      "title": "Inside the AI training-data market with G2i's Gabe Greenberg",
       "category": "business",
-      "score": 7,
-      "rationale": "Major AI business milestone with concrete pricing numbers, borderline on reader's core interests.",
-      "summary": "Anthropic priced its IPO at $83.00 per share and closed the offering of over 1.1 billion Class A shares including full underwriter option exercise. Secondary reporting pegs it as the largest IPO in history at a ~$1.5T valuation, with shares opening at $111.50 and closing at $97.17 on debut.",
-      "needs_verification": false,
-      "links": [
-        {
-          "url": "https://www.anthropic.com/news/ipo-close",
-          "source": "Anthropic News"
-        },
-        {
-          "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
-          "source": "Anthropic News"
-        },
-        {
-          "url": "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/",
-          "source": "Latent.Space"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        34,
-        85
-      ],
-      "title": "Google DeepMind launches Gemini 4 Neon",
-      "category": "models_research",
-      "score": 7,
-      "rationale": "Major model release from DeepMind with benchmark positioning, core reader interest.",
-      "summary": "Google DeepMind announced Gemini 4 Neon, positioned as a mid-tier Opus/Sol competitor scoring 61 on the Intelligence Index. The release joins the broader Gemini 4 family which includes Carbon, Hydrogen, and Neon variants with varying reasoning levels.",
-      "needs_verification": false,
-      "links": [
-        {
-          "url": "https://deepmind.google/blog/introducing-gemini-4-neon/",
-          "source": "Google DeepMind Blog"
-        },
-        {
-          "url": "https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/",
-          "source": "Latent.Space"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        96,
-        95,
-        53,
-        100,
-        101,
-        97,
-        102
-      ],
-      "title": "Open-weight model and local-inference advances: Inkling 2 Mini, harness adapters, MoE streaming",
-      "category": "models_research",
-      "score": 7,
-      "rationale": "Open-weight models, harness adapters, and efficient local inference map to evals/harness and infra interests.",
-      "summary": "Hugging Face released Inkling 2 Mini for local setups (running in 5.4GB quantized), harness adapters to tune models to specific agent harnesses for better cost/performance, and techniques for 180B-parameter MoE inference in 32GB RAM. Additional releases include DaisyRose-27B post-training efficiency work, the Rumble-2-Flash speech model, and an OpenRouter integration for running open-weight models.",
-      "needs_verification": false,
-      "links": [
-        {
-          "url": "https://huggingface.co/blog/harness-adapters-at-scale",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/inkling2mini",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
-          "source": "Hacker News Front Page"
-        },
-        {
-          "url": "https://huggingface.co/blog/moe-expert-streaming",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/rumble-2-flash",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/openrouter",
-          "source": "Hugging Face - Blog"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        56,
-        55,
-        81,
-        82,
-        62,
-        63
-      ],
-      "title": "Lean-verified Riemann Hypothesis proof, some AI-assisted",
-      "category": "models_research",
       "score": 6,
-      "rationale": "AI-assisted and formal-verification math milestone with significance to evals/formal methods, though peripheral to enterprise focus.",
-      "summary": "A Lean-verified proof of the Riemann Hypothesis circulated widely, with reports of two independent proofs including one developed with Claude and claims extending to the Generalized Riemann Hypothesis. Separate commentary frames formal verification plus AI as an emerging weapon against low-quality 'slop' output.",
+      "rationale": "Niche but substantive look at how frontier labs buy coding training data, with pricing and exclusivity mechanics.",
+      "summary": "G2i founder Gabe Greenberg explains how frontier labs decide between exclusive and shared training-data deals and how small pilot orders grow into larger contracts. The discussion details the economics of the exploding coding-data market.",
       "needs_verification": true,
       "links": [
         {
-          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
-          "source": "Hacker News Front Page"
-        },
-        {
-          "url": "https://math.mit.edu/~drew/grh/",
-          "source": "Hacker News Front Page"
-        },
-        {
-          "url": "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
+          "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
           "source": "Latent.Space"
         },
         {
-          "url": "https://latent.space/p/formal-verification/",
+          "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
           "source": "Latent.Space"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/20/ravi-vakil/",
-          "source": "Simon Willison"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/",
-          "source": "Simon Willison"
         }
       ]
     },
     {
       "cluster_ids": [
-        92,
-        64,
-        65
+        35,
+        36
       ],
-      "title": "Inference engineering, Gemini reasoning levels, and token fraud",
+      "title": "How Anthropic and others build software with AI agents in 2026",
       "category": "tooling",
       "score": 6,
-      "rationale": "Practical deployment engineering, model cost/reasoning tradeoffs, and a real operational threat to AI products.",
-      "summary": "A Pragmatic Engineer deepdive covers inference engineering choices like model/provider selection, caching, dedicated GPUs, and KV cache concerns, while the llm-gemini update highlights Gemini 4's xhigh reasoning level and its large token/cost impact. Separately, ChatPRD's founder documents a surge of token fraud abusing free trials to resell AI usage.",
+      "rationale": "First-hand accounts of agentic SDLC changes at a frontier lab, matching dev-tooling interest, though interview-based.",
+      "summary": "Anthropic's Katelyn Lesse describes rewriting Claude's API in Rust and how AI agents are reshaping engineering workflows at the company. A companion Pragmatic Engineer piece collects essays from engineers on how AI is changing software development.",
       "needs_verification": true,
       "links": [
         {
-          "url": "https://newsletter.pragmaticengineer.com/p/inference-engineering-for-software-engineers",
+          "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
           "source": "The Pragmatic Engineer"
         },
         {
-          "url": "https://simonwillison.net/2026/Nov/20/llm-gemini/",
-          "source": "Simon Willison"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/",
-          "source": "Simon Willison"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/",
-          "source": "Simon Willison"
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge",
+          "source": "The Pragmatic Engineer"
         }
       ]
     },
     {
       "cluster_ids": [
-        88,
-        87
+        20,
+        13,
+        26
       ],
-      "title": "Perplexity hits $1B revenue run rate; Cloudflare pivots to 'neolab'",
-      "category": "business",
-      "score": 5,
-      "rationale": "AI business momentum and infra-adjacent strategy, moderate relevance with concrete revenue figures.",
-      "summary": "Perplexity reportedly reached a $1B revenue run rate, up 4x in 2026, and shipped a Monitor API. Cloudflare rebranded itself a 'neolab,' building low-latency 'System One' models to make decisions and pull data in milliseconds.",
-      "needs_verification": true,
-      "links": [
-        {
-          "url": "https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/",
-          "source": "Latent.Space"
-        },
-        {
-          "url": "https://latent.space/p/cloudflare/",
-          "source": "Latent.Space"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        68
-      ],
-      "title": "Daniel Stenberg on AI Rust rewrites versus real curl development",
+      "title": "Simon Willison on coding-agent inflection points and code-driven generation",
       "category": "tooling",
-      "score": 5,
-      "rationale": "Grounded, numbers-based counterpoint on agentic code rewrites from a primary maintainer, matches skepticism-of-hype preference.",
-      "summary": "curl maintainer Daniel Stenberg noted AI agents converted 185,000 lines of C into 340,000 lines of Rust while the actual curl project merged 300+ commits and ~200 bugfixes plus vulnerability fixes in three weeks. He questions whether the AI-generated clones can keep pace with ongoing human-maintained development.",
+      "score": 6,
+      "rationale": "Thoughtful practitioner analysis of coding-agent progress and code-as-output techniques; relevant to agentic dev tooling.",
+      "summary": "Willison argues there have been three major LLM/coding-agent inflection points in the past year and that frontier models now produce more useful illustrations via code than dedicated image models. He includes practical examples of using agents to generate and edit code-defined visuals.",
       "needs_verification": false,
       "links": [
         {
-          "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/",
+          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
           "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/22/select-styling/",
+          "source": "Simon Willison"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        40,
+        44,
+        41,
+        10
+      ],
+      "title": "Building and evaluating multi-agent systems and agentic science",
+      "category": "tooling",
+      "score": 5,
+      "rationale": "Practical guidance on agent harnesses and evals plus formal-verification agent research; useful but mostly how-to content.",
+      "summary": "Hugging Face and DeepMind posts cover building, training, and evaluating multi-agent swarms, constructing agentic evaluations, and using agent teams with formal verification to improve quantum algorithms. Allen AI also surveys where scientists set limits on AI agents.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://huggingface.co/blog/training-swarms",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/agentic-evals",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "source": "Google DeepMind Blog"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        37,
+        38,
+        39,
+        43
+      ],
+      "title": "New compute and inference benchmarks across Trainium3, AMD, and Nemotron",
+      "category": "infra",
+      "score": 5,
+      "rationale": "Concrete hardware/inference numbers (Trainium3, llama.cpp AMD dashboard, Nemotron, RTX PRO 6000) align with infra and compute interest.",
+      "summary": "Hugging Face posts detail generating video on AWS Trainium3 with LTX-2.5, a new llama.cpp benchmark dashboard for AMD Ryzen and Radeon, fine-tuning and faster inference on Nemotron 3.5 Parse, and hill-climbing Inkling 2 Mini on a single RTX PRO 6000. The pieces focus on open-data and hardware performance tuning.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://huggingface.co/blog/video-trainium3",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+          "source": "Hugging Face - Blog"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        32,
+        19,
+        27
+      ],
+      "title": "AI systems are landing new math proofs and science benchmarks",
+      "category": "models_research",
+      "score": 5,
+      "rationale": "Capabilities-research signal on automated math/science, with concrete bounds and benchmarks, though aggregated commentary.",
+      "summary": "Reports describe AI producing math proofs faster than they can be reviewed, including new bounds for matrix multiplication and Fourier transforms and progress on Erd\u0151s problems. Import AI covers a national lab's AI science benchmark and emergent scientific-method behavior.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks",
+          "source": "Import AI"
         }
       ]
     }
   ],
-  "cost_usd": 0.207,
+  "cost_usd": 0.1362,
   "sources_scanned": [
     {
       "name": "Anthropic News",
@@ -320,7 +251,7 @@
     },
     {
       "name": "OpenAI News",
-      "count": 1421,
+      "count": 1430,
       "ok": true
     },
     {
@@ -340,8 +271,8 @@
     },
     {
       "name": "Hacker News Front Page",
-      "count": 20,
-      "ok": true
+      "count": 0,
+      "ok": false
     },
     {
       "name": "Simon Willison",
@@ -390,7 +321,7 @@
     },
     {
       "name": "Hugging Face - Blog",
-      "count": 915,
+      "count": 919,
       "ok": true
     },
     {

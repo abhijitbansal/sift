@@ -1,0 +1,348 @@
+{
+  "week": "2026-48",
+  "stories": [
+    {
+      "cluster_ids": [
+        34
+      ],
+      "title": "OpenAI publishes its pretraining loss curve and proposes a shared training compute limit, as Nvidia reinstates Jensen Huang",
+      "category": "infra",
+      "score": 8,
+      "rationale": "Primary-ish disclosure of internal loss curve plus a shared-limit policy proposal; concrete and infra/policy-relevant.",
+      "summary": "OpenAI published its internal pretraining loss curve and proposed a shared training compute limit, with Microsoft reportedly joining. Separately, Nvidia reinstated its founder Jensen Huang.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/",
+          "source": "Latent.Space"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        33
+      ],
+      "title": "Gemini 4 Neon marks Google DeepMind's return as a frontier lab",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Major model release with concrete benchmark numbers (LiveBench, 48.6% runtime cut) matching model-release interest.",
+      "summary": "Google's Gemini 4 Neon reportedly beats Astra and Fable on LiveBench and cut a TS/Rust benchmark runtime by 48.6%. The release is positioned as DeepMind reasserting itself among frontier labs.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
+          "source": "Latent.Space"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        24
+      ],
+      "title": "Z.ai releases GLM-5.4, its first Loop Transformer for coding",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "New open coding model with a novel looped-transformer architecture; relevant to model research and dev tooling.",
+      "summary": "Chinese lab Z.ai released GLM-5.4, its first model to use a weight-shared looped transformer that iterates layers to deepen the network without adding parameters. The model is aimed at generalized coding tasks.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
+          "source": "Simon Willison"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        0,
+        21,
+        1
+      ],
+      "title": "OpenAI's GPT-6 models show protein-design and autonomous research capabilities",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Primary OpenAI claims of concrete scientific capabilities (protein binding, historical attribution, exoplanet discovery) fit capabilities-research interest.",
+      "summary": "OpenAI reports GPT-6 models designed protein structures with lab-confirmed binding across five targets, and third parties used GPT-6.2 Astra and Codex to attribute a 1808 sketchbook and surface exoplanet candidates in Kepler/TESS data. The examples emphasize autonomous reasoning over public and archival sources.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+          "source": "OpenAI News"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        28,
+        29
+      ],
+      "title": "Inside the AI training-data market with G2i's Gabe Greenberg",
+      "category": "business",
+      "score": 6,
+      "rationale": "Niche but substantive look at how frontier labs buy coding training data, with pricing and exclusivity mechanics.",
+      "summary": "G2i founder Gabe Greenberg explains how frontier labs decide between exclusive and shared training-data deals and how small pilot orders grow into larger contracts. The discussion details the economics of the exploding coding-data market.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+          "source": "Latent.Space"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        35,
+        36
+      ],
+      "title": "How Anthropic and others build software with AI agents in 2026",
+      "category": "tooling",
+      "score": 6,
+      "rationale": "First-hand accounts of agentic SDLC changes at a frontier lab, matching dev-tooling interest, though interview-based.",
+      "summary": "Anthropic's Katelyn Lesse describes rewriting Claude's API in Rust and how AI agents are reshaping engineering workflows at the company. A companion Pragmatic Engineer piece collects essays from engineers on how AI is changing software development.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge",
+          "source": "The Pragmatic Engineer"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        20,
+        13,
+        26
+      ],
+      "title": "Simon Willison on coding-agent inflection points and code-driven generation",
+      "category": "tooling",
+      "score": 6,
+      "rationale": "Thoughtful practitioner analysis of coding-agent progress and code-as-output techniques; relevant to agentic dev tooling.",
+      "summary": "Willison argues there have been three major LLM/coding-agent inflection points in the past year and that frontier models now produce more useful illustrations via code than dedicated image models. He includes practical examples of using agents to generate and edit code-defined visuals.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/22/select-styling/",
+          "source": "Simon Willison"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        40,
+        44,
+        41,
+        10
+      ],
+      "title": "Building and evaluating multi-agent systems and agentic science",
+      "category": "tooling",
+      "score": 5,
+      "rationale": "Practical guidance on agent harnesses and evals plus formal-verification agent research; useful but mostly how-to content.",
+      "summary": "Hugging Face and DeepMind posts cover building, training, and evaluating multi-agent swarms, constructing agentic evaluations, and using agent teams with formal verification to improve quantum algorithms. Allen AI also surveys where scientists set limits on AI agents.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://huggingface.co/blog/training-swarms",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/agentic-evals",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "source": "Google DeepMind Blog"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        37,
+        38,
+        39,
+        43
+      ],
+      "title": "New compute and inference benchmarks across Trainium3, AMD, and Nemotron",
+      "category": "infra",
+      "score": 5,
+      "rationale": "Concrete hardware/inference numbers (Trainium3, llama.cpp AMD dashboard, Nemotron, RTX PRO 6000) align with infra and compute interest.",
+      "summary": "Hugging Face posts detail generating video on AWS Trainium3 with LTX-2.5, a new llama.cpp benchmark dashboard for AMD Ryzen and Radeon, fine-tuning and faster inference on Nemotron 3.5 Parse, and hill-climbing Inkling 2 Mini on a single RTX PRO 6000. The pieces focus on open-data and hardware performance tuning.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://huggingface.co/blog/video-trainium3",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+          "source": "Hugging Face - Blog"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        32,
+        19,
+        27
+      ],
+      "title": "AI systems are landing new math proofs and science benchmarks",
+      "category": "models_research",
+      "score": 5,
+      "rationale": "Capabilities-research signal on automated math/science, with concrete bounds and benchmarks, though aggregated commentary.",
+      "summary": "Reports describe AI producing math proofs faster than they can be reviewed, including new bounds for matrix multiplication and Fourier transforms and progress on Erd\u0151s problems. Import AI covers a national lab's AI science benchmark and emergent scientific-method behavior.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks",
+          "source": "Import AI"
+        }
+      ]
+    }
+  ],
+  "cost_usd": 0.1362,
+  "sources_scanned": [
+    {
+      "name": "Anthropic News",
+      "count": 290,
+      "ok": true
+    },
+    {
+      "name": "OpenAI News",
+      "count": 1430,
+      "ok": true
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "count": 100,
+      "ok": true
+    },
+    {
+      "name": "Google AI Blog",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Meta Engineering (AI Research)",
+      "count": 9,
+      "ok": true
+    },
+    {
+      "name": "Hacker News Front Page",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "Simon Willison",
+      "count": 30,
+      "ok": true
+    },
+    {
+      "name": "Import AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "arXiv cs.AI",
+      "count": 0,
+      "ok": true
+    },
+    {
+      "name": "Interconnects AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "SemiAnalysis",
+      "count": 10,
+      "ok": true
+    },
+    {
+      "name": "Latent.Space",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "The Pragmatic Engineer",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "One Useful Thing",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Ahead of AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Hugging Face - Blog",
+      "count": 919,
+      "ok": true
+    },
+    {
+      "name": "Andrej Karpathy blog",
+      "count": 10,
+      "ok": true
+    },
+    {
+      "name": "X \u00b7 @karpathy",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "X \u00b7 @DrJimFan",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "X \u00b7 @ylecun",
+      "count": 0,
+      "ok": false
+    }
+  ]
+}
