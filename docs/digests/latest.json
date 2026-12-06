@@ -1,257 +1,369 @@
 {
-  "week": "2026-48",
+  "week": "2026-49",
   "stories": [
     {
       "cluster_ids": [
-        34
+        0,
+        1,
+        52,
+        71,
+        39,
+        42,
+        45,
+        29,
+        66
       ],
-      "title": "OpenAI publishes its pretraining loss curve and proposes a shared training compute limit, as Nvidia reinstates Jensen Huang",
+      "title": "Frontier labs and hyperscalers issue urgent post-quantum cryptography advisory after model-found weaknesses",
       "category": "infra",
       "score": 8,
-      "rationale": "Primary-ish disclosure of internal loss curve plus a shared-limit policy proposal; concrete and infra/policy-relevant.",
-      "summary": "OpenAI published its internal pretraining loss curve and proposed a shared training compute limit, with Microsoft reportedly joining. Separately, Nvidia reinstated its founder Jensen Huang.",
-      "needs_verification": true,
+      "rationale": "Primary joint statements from OpenAI/Anthropic plus broad hyperscaler coalition; concrete infra/security implications.",
+      "summary": "OpenAI and Anthropic, joined by Amazon, Apple, Cloudflare, Google, Microsoft, and Oracle, issued a joint statement urging an accelerated transition to post-quantum cryptography after researchers separately found cryptographic weaknesses while testing unreleased models. The statement says the flaws are in underlying mathematics, do not affect NIST post-quantum standards, and pose no immediate public threat.",
+      "needs_verification": false,
       "links": [
         {
-          "url": "https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "source": "Anthropic News"
+        },
+        {
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "source": "Hacker News Front Page"
+        },
+        {
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "source": "Anthropic News"
+        },
+        {
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://www.johndcook.com/blog/2026/12/05/dlp-attack/",
+          "source": "Hacker News Front Page"
+        },
+        {
+          "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+          "source": "Hacker News Front Page"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://polyproto.org/blog/2026/12/04/pqc-situation/",
+          "source": "Hacker News Front Page"
+        },
+        {
+          "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
           "source": "Latent.Space"
         }
       ]
     },
     {
       "cluster_ids": [
-        33
+        3,
+        79,
+        80,
+        60,
+        49
       ],
-      "title": "Gemini 4 Neon marks Google DeepMind's return as a frontier lab",
-      "category": "models_research",
+      "title": "Enterprises build internal coding agents: Ramp and Sierra report concrete gains",
+      "category": "business",
       "score": 7,
-      "rationale": "Major model release with concrete benchmark numbers (LiveBench, 48.6% runtime cut) matching model-release interest.",
-      "summary": "Google's Gemini 4 Neon reportedly beats Astra and Fable on LiveBench and cut a TS/Rust benchmark runtime by 48.6%. The release is positioned as DeepMind reasserting itself among frontier labs.",
+      "rationale": "Real deployments with numbers on agentic SDLC, directly on-profile; some vendor framing.",
+      "summary": "OpenAI's customer story says Sierra used Codex to complete three months of work in two days while building an internal AI platform, and The Pragmatic Engineer details how Ramp built its own coding agent and automated code review to become AI-native within two years. Simon Willison's podcast appearances discuss the broader impact of coding agents on software engineering over the past year.",
       "needs_verification": true,
       "links": [
         {
-          "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
+          "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/4/november/",
+          "source": "Simon Willison"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        83,
+        84,
+        82,
+        85,
+        89,
+        90
+      ],
+      "title": "On-device and open model releases: Qwen 4, Molmo 3, and compact edge models",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Multiple primary model releases including a major Qwen generation and open VLMs.",
+      "summary": "Hugging Face published launches for Qwen 4 (on-device intelligence), Allen AI's Molmo 3 (3D understanding in an open VLM), compact edge models like Ash and VisionPsy2, and Granite Docling V2. The releases emphasize smaller, on-device, and open-weight capabilities.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/molmo3",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "source": "Hugging Face - Blog"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        22,
+        78,
+        67,
+        69
+      ],
+      "title": "Agents reshape software engineering: Antigravity, IDE shifts, and Cognition's valuation",
+      "category": "tooling",
+      "score": 6,
+      "rationale": "Agentic dev-tooling trend with primary interviews plus funding numbers; mixed sourcing.",
+      "summary": "Google's Antigravity lead Varun Mohan and others discuss how coding agents are changing the IDE and developer workflows, while reports say Cognition (maker of Devin) reached a $78B valuation and inference provider Baseten reached $30B. The items collectively point to rapid capital and product movement in agentic software development.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+          "source": "Google AI Blog"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-new-gig-offers-devs-150",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
           "source": "Latent.Space"
         }
       ]
     },
     {
       "cluster_ids": [
-        24
+        7,
+        81,
+        2,
+        13,
+        9
       ],
-      "title": "Z.ai releases GLM-5.4, its first Loop Transformer for coding",
-      "category": "models_research",
-      "score": 7,
-      "rationale": "New open coding model with a novel looped-transformer architecture; relevant to model research and dev tooling.",
-      "summary": "Chinese lab Z.ai released GLM-5.4, its first model to use a weight-shared looped transformer that iterates layers to deepen the network without adding parameters. The model is aimed at generalized coding tasks.",
-      "needs_verification": false,
-      "links": [
-        {
-          "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
-          "source": "Simon Willison"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        0,
-        21,
-        1
-      ],
-      "title": "OpenAI's GPT-6 models show protein-design and autonomous research capabilities",
-      "category": "models_research",
-      "score": 7,
-      "rationale": "Primary OpenAI claims of concrete scientific capabilities (protein binding, historical attribution, exoplanet discovery) fit capabilities-research interest.",
-      "summary": "OpenAI reports GPT-6 models designed protein structures with lab-confirmed binding across five targets, and third parties used GPT-6.2 Astra and Codex to attribute a 1808 sketchbook and surface exoplanet candidates in Kepler/TESS data. The examples emphasize autonomous reasoning over public and archival sources.",
-      "needs_verification": false,
-      "links": [
-        {
-          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-          "source": "OpenAI News"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
-          "source": "Simon Willison"
-        },
-        {
-          "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
-          "source": "OpenAI News"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        28,
-        29
-      ],
-      "title": "Inside the AI training-data market with G2i's Gabe Greenberg",
+      "title": "Enterprise AI adoption: frontier-model demand research and new partnerships",
       "category": "business",
       "score": 6,
-      "rationale": "Niche but substantive look at how frontier labs buy coding training data, with pricing and exclusivity mechanics.",
-      "summary": "G2i founder Gabe Greenberg explains how frontier labs decide between exclusive and shared training-data deals and how small pilot orders grow into larger contracts. The discussion details the economics of the exploding coding-data market.",
+      "rationale": "OpenAI economic research plus concrete enterprise/government deals; partly marketing.",
+      "summary": "OpenAI Economic Research examines growing business use of frontier reasoning models across roles, while OpenAI announced expanded access for California government, an AWS partnership at re:Invent, and a deeper Salesforce integration. One Useful Thing separately argues organizations lag in moving from single-user to organization-wide AI.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+          "source": "One Useful Thing"
+        },
+        {
+          "url": "https://openai.com/index/expanding-ai-access-california-government",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://openai.com/index/openai-aws-reinvent-2026",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+          "source": "OpenAI News"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        73,
+        63,
+        64
+      ],
+      "title": "Amazon Ergo 1.1T open model claims US open-weights lead",
+      "category": "models_research",
+      "score": 6,
+      "rationale": "Notable open frontier model release and analysis, on-profile but secondary framing.",
+      "summary": "Coverage reports Amazon's Ergo 1.1T-A55B as a new US open-weights leader, positioning Amazon as an open frontier lab. Interconnects podcasts and talks analyze the release alongside US-China gap and post-training trends.",
       "needs_verification": true,
       "links": [
         {
-          "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+          "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
           "source": "Latent.Space"
         },
         {
-          "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
-          "source": "Latent.Space"
+          "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+          "source": "Interconnects AI"
+        },
+        {
+          "url": "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
+          "source": "Interconnects AI"
         }
       ]
     },
     {
       "cluster_ids": [
         35,
-        36
+        88,
+        91,
+        86,
+        70
       ],
-      "title": "How Anthropic and others build software with AI agents in 2026",
-      "category": "tooling",
+      "title": "Agent harness and memory research: the bitter lesson, evals, and configuration",
+      "category": "models_research",
       "score": 6,
-      "rationale": "First-hand accounts of agentic SDLC changes at a frontier lab, matching dev-tooling interest, though interview-based.",
-      "summary": "Anthropic's Katelyn Lesse describes rewriting Claude's API in Rust and how AI agents are reshaping engineering workflows at the company. A companion Pragmatic Engineer piece collects essays from engineers on how AI is changing software development.",
+      "rationale": "Directly on-profile agent-harness/eval research with strong engagement.",
+      "summary": "A widely discussed post argues for a \"bitter lesson\" in agent memory design, while IBM, NVIDIA, and ServiceNow publish work on harness configuration, targeted improvement, and multilingual evals. A Latent.Space deep dive covers Grok Bot 1.0's onboarding use of internal knowledge bases.",
       "needs_verification": true,
       "links": [
         {
-          "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
-          "source": "The Pragmatic Engineer"
+          "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+          "source": "Hacker News Front Page"
         },
         {
-          "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge",
-          "source": "The Pragmatic Engineer"
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/autofa",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
+          "source": "Latent.Space"
         }
       ]
     },
     {
       "cluster_ids": [
-        20,
-        13,
-        26
+        62
       ],
-      "title": "Simon Willison on coding-agent inflection points and code-driven generation",
-      "category": "tooling",
-      "score": 6,
-      "rationale": "Thoughtful practitioner analysis of coding-agent progress and code-as-output techniques; relevant to agentic dev tooling.",
-      "summary": "Willison argues there have been three major LLM/coding-agent inflection points in the past year and that frontier models now produce more useful illustrations via code than dedicated image models. He includes practical examples of using agents to generate and edit code-defined visuals.",
-      "needs_verification": false,
-      "links": [
-        {
-          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-          "source": "Simon Willison"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-          "source": "Simon Willison"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Nov/22/select-styling/",
-          "source": "Simon Willison"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        40,
-        44,
-        41,
-        10
-      ],
-      "title": "Building and evaluating multi-agent systems and agentic science",
-      "category": "tooling",
-      "score": 5,
-      "rationale": "Practical guidance on agent harnesses and evals plus formal-verification agent research; useful but mostly how-to content.",
-      "summary": "Hugging Face and DeepMind posts cover building, training, and evaluating multi-agent swarms, constructing agentic evaluations, and using agent teams with formal verification to improve quantum algorithms. Allen AI also surveys where scientists set limits on AI agents.",
-      "needs_verification": true,
-      "links": [
-        {
-          "url": "https://huggingface.co/blog/training-swarms",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/agentic-evals",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
-          "source": "Google DeepMind Blog"
-        }
-      ]
-    },
-    {
-      "cluster_ids": [
-        37,
-        38,
-        39,
-        43
-      ],
-      "title": "New compute and inference benchmarks across Trainium3, AMD, and Nemotron",
+      "title": "Google's self-healing datacenter and autonomous engineering",
       "category": "infra",
-      "score": 5,
-      "rationale": "Concrete hardware/inference numbers (Trainium3, llama.cpp AMD dashboard, Nemotron, RTX PRO 6000) align with infra and compute interest.",
-      "summary": "Hugging Face posts detail generating video on AWS Trainium3 with LTX-2.5, a new llama.cpp benchmark dashboard for AMD Ryzen and Radeon, fine-tuning and faster inference on Nemotron 3.5 Parse, and hill-climbing Inkling 2 Mini on a single RTX PRO 6000. The pieces focus on open-data and hardware performance tuning.",
-      "needs_verification": false,
+      "score": 6,
+      "rationale": "Datacenter/compute automation on-profile, though secondary newsletter sourcing.",
+      "summary": "Import AI covers Google's self-healing datacenter work, autonomous electrical engineering, and how AI intersects with the scientific method. The issue highlights infrastructure automation developments.",
+      "needs_verification": true,
       "links": [
         {
-          "url": "https://huggingface.co/blog/video-trainium3",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
-          "source": "Hugging Face - Blog"
-        },
-        {
-          "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
-          "source": "Hugging Face - Blog"
+          "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing",
+          "source": "Import AI"
         }
       ]
     },
     {
       "cluster_ids": [
-        32,
-        19,
-        27
+        30,
+        87
       ],
-      "title": "AI systems are landing new math proofs and science benchmarks",
+      "title": "Microsoft MAI Transcribe 2.5 pushes speech-recognition frontier",
       "category": "models_research",
       "score": 5,
-      "rationale": "Capabilities-research signal on automated math/science, with concrete bounds and benchmarks, though aggregated commentary.",
-      "summary": "Reports describe AI producing math proofs faster than they can be reviewed, including new bounds for matrix multiplication and Fourier transforms and progress on Erd\u0151s problems. Import AI covers a national lab's AI science benchmark and emergent scientific-method behavior.",
+      "rationale": "Primary model announcement with strong HN interest; speech focus is adjacent to profile.",
+      "summary": "Microsoft announced MAI Transcribe 2.5, positioned as a new frontier in speech recognition. Separately, a Voice Code Bench was added to the Open ASR Leaderboard for evaluating transcription in coding contexts.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "source": "Hacker News Front Page"
+        },
+        {
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "source": "Hugging Face - Blog"
+        }
+      ]
+    },
+    {
+      "cluster_ids": [
+        65,
+        68,
+        74,
+        75
+      ],
+      "title": "Model evaluation and research retrospectives: top papers, leaderboards, and Gemini 4",
+      "category": "models_research",
+      "score": 5,
+      "rationale": "Capabilities research and evals context, but mostly podcast/secondary framing.",
+      "summary": "Latent.Space covers the top AI papers of 2026, a rebuilt Artificial Analysis v5 leaderboard, and how Gemini 4 learns real engineering work, plus a two-year review of Situational Awareness predictions. The items survey model capabilities and evaluation infrastructure.",
       "needs_verification": true,
       "links": [
         {
-          "url": "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
+          "url": "https://latent.space/p/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv/",
           "source": "Latent.Space"
         },
         {
-          "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/",
-          "source": "Simon Willison"
+          "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+          "source": "Latent.Space"
         },
         {
-          "url": "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks",
-          "source": "Import AI"
+          "url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+          "source": "Latent.Space"
         }
       ]
     }
   ],
-  "cost_usd": 0.1362,
+  "cost_usd": 0.1708,
   "sources_scanned": [
     {
       "name": "Anthropic News",
-      "count": 290,
+      "count": 292,
       "ok": true
     },
     {
       "name": "OpenAI News",
-      "count": 1430,
+      "count": 1447,
       "ok": true
     },
     {
@@ -271,8 +383,8 @@
     },
     {
       "name": "Hacker News Front Page",
-      "count": 0,
-      "ok": false
+      "count": 20,
+      "ok": true
     },
     {
       "name": "Simon Willison",
@@ -321,7 +433,7 @@
     },
     {
       "name": "Hugging Face - Blog",
-      "count": 919,
+      "count": 928,
       "ok": true
     },
     {
