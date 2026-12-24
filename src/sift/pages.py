@@ -12,7 +12,7 @@ from pathlib import Path
 
 import markdown as md
 
-from sift import iso, render, storylines, theme
+from sift import iso, render, scene, storylines, theme
 from sift.archive import WeekItems
 from sift.chrome import ARROW_SVG, PALETTE
 from sift.config import Config
@@ -91,6 +91,7 @@ def render_home(archive: Path, cfg: Config) -> str:
     return "".join(
         (
             home_lead(latest, items),
+            scene.section_html(latest.digest, items, PALETTE),
             home_stories(latest, links),
             home_fell_through(items),
             timeline(issues, prefix=""),

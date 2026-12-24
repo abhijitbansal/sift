@@ -4,7 +4,7 @@ import re
 
 from site_fixtures import build, item, make_cfg, read, seed_week, story
 
-from sift import pages
+from sift import chrome, pages, styles
 
 TEN = [story(f"Story number {n}", links=[{"url": f"https://e.example/{n}", "source": "E"}]) for n in range(1, 11)]
 
@@ -180,3 +180,26 @@ def test_reading_text_is_at_least_16px(tmp_path):
         rule = sheet[start : sheet.index("}", start)]
         size = re.search(r"font-size: ?([0-9.]*)rem", rule)
         assert size is None or float(size.group(1)) >= 1, f"{selector} {size.group(0)}"
+
+
+def test_home_shows_the_scene_between_the_lead_and_the_stories(tmp_path):
+    seed_week(tmp_path, items=[item(), item("Dropped", in_story=None)])
+    html = home(tmp_path)
+    marks = ['class="week-lead"', 'id="fall"', "fall.bundle.js", 'id="stories"']
+    assert [html.index(mark) for mark in marks] == sorted(html.index(mark) for mark in marks)
+    assert "1 fell through" in html
+
+
+def test_a_week_without_recorded_items_has_no_scene_or_script(tmp_path):
+    seed_week(tmp_path, items=[])
+    html = home(tmp_path)
+    assert 'id="fall"' not in html and "fall.bundle.js" not in html
+
+
+def test_the_page_never_becomes_its_own_scroll_box():
+    """overflow-x: hidden on html or body stops the scene from staying pinned."""
+    css = styles.site_css(chrome.PALETTE)
+    for selector in ("html", "body"):
+        for rule in re.findall(rf"(?m)^{selector} {{[^}}]*}}", css):
+            assert "overflow-x: hidden" not in rule
+    assert ".fall-stage" in css

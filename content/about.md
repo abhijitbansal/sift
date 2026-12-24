@@ -58,7 +58,9 @@ To publish from your own fork:
 2. Add a repository secret named `ANTHROPIC_API_KEY`.
 3. Add a repository variable named `SIFT_PUBLISH` with the value `on`.
 4. In the Pages settings, set the source to GitHub Actions.
-5. Run the publish workflow once by hand from the Actions tab.
+5. Create an empty branch for your issues: `git switch --orphan archive && git commit
+   --allow-empty -m "Start the archive" && git push origin archive`.
+6. Run the publish workflow once by hand from the Actions tab.
 
 To try it on your own machine, with [uv](https://docs.astral.sh/uv/) and
 Python 3.11 or newer:

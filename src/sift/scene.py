@@ -7,11 +7,11 @@ script comes from ``scene/fall.js``; rebuild it with ``npm run build`` there.
 
 from __future__ import annotations
 
-import json
 import random
 
-from sift import iso
+from sift import iso, theme
 from sift.archive import WeekItems
+from sift.chrome import script_json
 from sift.theme import Palette
 
 _WIDTH, _HEIGHT = 900, 760
@@ -24,7 +24,10 @@ _ITEM_SIZE = (11, 19)
 def scene_data(digest: dict, items: WeekItems) -> dict:
     """What the animation needs. ``blocks`` holds, per item in archive order,
     the 1-based rank of the story it joined, or 0 if it fell through."""
-    stories = [story["category"] for story in digest["stories"]]
+    stories = [
+        category if (category := story["category"]) in theme.CATEGORY_LABELS else "models_research"
+        for story in digest["stories"]
+    ]
     blocks = [
         item.story if item.story and item.story <= len(stories) else 0
         for item in items.items
@@ -111,14 +114,14 @@ def section_html(digest: dict, items: WeekItems | None, pal: Palette) -> str:
     stories = len(data["stories"])
     steps = (
         (f"{data['total']} new items", "What the feeds published this week, once repeats are removed."),
-        ("One read", "Claude scores each item against one reader's interests."),
+        ("One read", "Claude scores each item against a written interest profile."),
         (f"{data['fell']} fell through", "Ranked below the cut. They are listed after the stories."),
         (f"{stories} stories", f"Built from the {data['joined']} items that made it."),
     )
     captions = "".join(
         f'<li><strong>{head}</strong><span>{text}</span></li>' for head, text in steps
     )
-    payload = json.dumps(data, separators=(",", ":"))
+    payload = script_json(data)
     return (
         '<section class="fall" id="fall" aria-label="How this week was sifted">\n'
         '<div class="fall-stage">\n'
@@ -128,6 +131,7 @@ def section_html(digest: dict, items: WeekItems | None, pal: Palette) -> str:
         "</div>\n"
         f'<script type="application/json" id="fall-data">{payload}</script>\n'
         "</section>\n"
+        f"{SCRIPT_TAG}\n"
     )
 
 
@@ -136,8 +140,6 @@ SCRIPT_TAG = '<script type="module" src="assets/fall.bundle.js"></script>'
 # Pinning is applied by the script, never by default, so a page whose script
 # fails or is blocked reads as an ordinary section.
 CSS = """
-/* "hidden" would make the page its own scroll box, and nothing inside could stick. */
-html, body { overflow-x: clip; }
 .fall { position: relative; margin: 2.5rem calc(50% - 50vw); }
 .fall-stage { position: relative; display: grid; gap: 1.5rem; justify-items: center;
   padding: 0 2rem 2rem; }

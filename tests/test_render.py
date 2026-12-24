@@ -61,7 +61,7 @@ def test_build_digest_records_scanned_sources():
 
     clusters = [[Item("A", "https://a", "Feed A", None, "")]]
     results = [
-        FeedResult("Feed A", "https://a", 3, ok=True),
+        FeedResult("Feed A", "https://a", 3, ok=True, live=True),
         FeedResult("Dead", "https://d", 0, ok=False),
     ]
 
@@ -77,7 +77,7 @@ def test_render_html_shows_sources_scanned(tmp_path):
 
     clusters = [[Item("A", "https://a", "Feed A", None, "")]]
     results = [
-        FeedResult("Feed A", "https://a", 3, ok=True),
+        FeedResult("Feed A", "https://a", 3, ok=True, live=True),
         FeedResult("Dead", "https://d", 0, ok=False),
     ]
     digest = render.build_digest("2026-26", [story("X", 5, [0])], clusters, results)

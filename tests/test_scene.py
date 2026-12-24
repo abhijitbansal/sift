@@ -117,3 +117,10 @@ def test_a_week_with_no_items_has_no_section(pal):
 
 def test_the_built_scene_fits_its_budget():
     assert len(gzip.compress(BUNDLE.read_bytes(), 9)) <= 200 * 1024
+
+
+def test_an_unknown_category_cannot_break_the_build_or_the_page():
+    digest = {"week": "2026-26", "stories": [{"category": "</script><script>alert(1)"}]}
+    items = WeekItems("2026-26", (ItemRecord("t", "https://e.com", "s", None, 0, 1),))
+    html = scene.section_html(digest, items, theme.palette())
+    assert "alert(1)" not in html

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from sift import theme
+from sift import scene, theme
 
 _FONT_VARIABLES = f"""  --display: {theme.FONT_DISPLAY};
   --body: {theme.FONT_BODY};
@@ -20,10 +20,11 @@ _SHELL_CSS = """/* A coloured halo that reads as depth on a dark ground reads as
   :root { --glow: .16; --page-glow: .10; }
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: hidden; }
+/* "hidden" would make the page its own scroll box, and nothing inside could stick. */
+html { scroll-behavior: smooth; overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--text);
   font: 17px/1.55 var(--body); -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility; overflow-x: hidden; }
+  text-rendering: optimizeLegibility; overflow-x: clip; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hi); }
 ::selection { background: var(--accent); color: var(--accent-ink); }
@@ -313,6 +314,7 @@ def site_css(pal: theme.Palette) -> str:
             theme.category_selectors(pal),
             _SHELL_CSS,
             _HOME_CSS,
+            scene.CSS,
             _ARCHIVE_CSS,
         )
     )
