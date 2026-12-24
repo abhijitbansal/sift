@@ -1,5 +1,7 @@
 """Unit tests for config loading and validation."""
 
+from pathlib import Path
+
 import pytest
 
 from sift import config as config_mod
@@ -209,51 +211,6 @@ url = "https://f"
         config_mod.load_config(path)
 
 
-def test_x_bridge_url_parsed(tmp_path):
-    path = write_config(tmp_path, """
-[sift]
-interest_profile = "x"
-
-[x]
-bridge_url = "https://nitter.net/{handle}/rss"
-
-[[feeds]]
-name = "F"
-url = "https://f"
-""")
-
-    cfg = config_mod.load_config(path)
-
-    assert cfg.x_bridge_url == "https://nitter.net/{handle}/rss"
-
-
-def test_x_bridge_requires_handle_placeholder(tmp_path):
-    path = write_config(tmp_path, """
-[sift]
-interest_profile = "x"
-
-[x]
-bridge_url = "https://nitter.net/rss"
-
-[[feeds]]
-name = "F"
-url = "https://f"
-""")
-
-    with pytest.raises(ValueError, match="handle"):
-        config_mod.load_config(path)
-
-
-def test_x_bridge_defaults_none(tmp_path):
-    path = write_config(tmp_path, BASE + """
-[[feeds]]
-name = "F"
-url = "https://f"
-""")
-
-    assert config_mod.load_config(path).x_bridge_url is None
-
-
 def test_email_disabled_block(tmp_path):
     path = write_config(tmp_path, BASE + """
 [[feeds]]
@@ -372,4 +329,85 @@ url = "https://f"
 """)
 
     with pytest.raises(ValueError, match="interest_profile"):
+        config_mod.load_config(path)
+
+
+def test_feed_max_items_and_include_parsed(tmp_path):
+    path = write_config(tmp_path, BASE + """
+[[feeds]]
+name = "Capped"
+url = "https://c"
+max_items = 25
+include = ["AI", " self-driving "]
+
+[[feeds]]
+name = "Plain"
+url = "https://p"
+""")
+
+    capped, plain = config_mod.load_config(path).feeds
+
+    assert capped.max_items == 25
+    assert capped.include == ("AI", "self-driving")
+    assert plain.max_items is None
+    assert plain.include == ()
+
+
+@pytest.mark.parametrize(
+    "line",
+    ["max_items = 0", "max_items = 2.5", "max_items = true", 'include = "AI"', 'include = [" "]'],
+)
+def test_bad_feed_limits_rejected(tmp_path, line):
+    path = write_config(tmp_path, BASE + f"""
+[[feeds]]
+name = "F"
+url = "https://f"
+{line}
+""")
+
+    with pytest.raises(ValueError, match=line.split()[0]):
+        config_mod.load_config(path)
+
+
+def test_fallback_model_parsed_and_defaults_none(tmp_path):
+    feed = '\n[[feeds]]\nname = "F"\nurl = "https://f"\n'
+    without = write_config(tmp_path, BASE + feed)
+    assert config_mod.load_config(without).fallback_model is None
+
+    with_it = write_config(tmp_path, BASE + 'fallback_model = "claude-opus-4-8"\n' + feed)
+    assert config_mod.load_config(with_it).fallback_model == "claude-opus-4-8"
+
+
+@pytest.mark.parametrize("name", ["config.toml", "config.example.toml"])
+def test_shipped_config_uses_current_models_and_no_x(name):
+    cfg = config_mod.load_config(Path(__file__).resolve().parents[1] / name)
+
+    assert cfg.model == "claude-opus-5-6" == config_mod.DEFAULT_MODEL
+    assert cfg.fallback_model == "claude-opus-4-8"
+    assert cfg.effort == "medium"
+    assert not [f for f in cfg.feeds if "nitter" in f.url]
+
+
+def test_shipped_sources():
+    cfg = config_mod.load_config(Path(__file__).resolve().parents[1] / "config.toml")
+    feeds = {feed.name: feed for feed in cfg.feeds}
+
+    assert feeds["SemiAnalysis"].url == "https://newsletter.semianalysis.com/feed"
+    assert feeds["Andrej Karpathy blog"].url == "https://karpathy.bearblog.dev/feed/"
+    papers = feeds["Hugging Face Papers"]
+    assert (papers.format, papers.max_items, papers.pages) == ("hf_papers", 25, 7)
+    ford = feeds["Ford Authority"]
+    assert ford.url == "https://fordauthority.com/feed/"
+    assert (ford.weight, ford.pages) == (0.8, 8)
+    assert {"AI", "software", "autonomous"} <= set(ford.include)
+
+
+@pytest.mark.parametrize("line", ["pages = 0", 'format = "xml"'])
+def test_feed_rejects_bad_pages_and_format(tmp_path, line):
+    path = tmp_path / "config.toml"
+    path.write_text(
+        '[sift]\ninterest_profile = "x"\n[[feeds]]\nname = "F"\n'
+        f'url = "https://example.com/feed"\n{line}\n'
+    )
+    with pytest.raises(ValueError):
         config_mod.load_config(path)

@@ -1,139 +1,111 @@
 # Sift
 
-A weekly AI-news curation pipeline for one reader. Fetches RSS/Atom feeds,
-drops what you've already seen, clusters obvious duplicates locally for free,
-then makes **one** Claude API call to merge, categorize, score, and summarize —
-and renders a clean, dark-mode-friendly HTML digest. Optionally emails it to you
-and publishes a browsable archive.
+The week in AI as a short list: ten stories, each about one event, published on
+Sundays. Sift reads RSS and Atom feeds, drops what it has already considered,
+groups duplicate headlines, makes **one** Claude API call to merge, score and
+summarize, and builds a static site from the result.
 
-> **Live site:** https://abhijitbansal.github.io/sift/ — explainer, usage guide,
-> roadmap, the digest archive, and a JSON API for AI agents (see below). Built
-> from [`docs/`](docs/index.html) and published via GitHub Pages from `main`.
+**Live site:** https://abhijitbansal.github.io/sift/ — this week's issue, the
+archive with search and storylines, an RSS feed and a JSON API.
 
-## Quickstart
+## How it works
 
-1. **Install** (requires [uv](https://docs.astral.sh/uv/) and Python 3.11+):
+1. **Fetch** every configured feed. A dead feed is logged and skipped.
+2. **Filter** out anything already considered, or more than a week older than the
+   last published issue (at most 21 days back).
+3. **Dedup** near-identical headlines by string similarity.
+4. **Rank** with one Claude call. A refusal is tried once on a fallback model,
+   and the issue records which model answered.
+5. **Publish** the week as JSON, then build the site from those files.
 
-   ```sh
-   git clone <repo-url> sift && cd sift
-   uv sync
-   ```
+On GitHub Actions the job runs on Sunday at 10:17 UTC and retries at 13:17,
+17:17, 22:17 and Monday 10:17. A week that is already published is left alone.
+A run stops without publishing if fewer than half the feeds answer, and after two
+paid runs of the same week have failed. If Monday's attempt fails the workflow
+opens a GitHub issue. A week with no issue shows as a gap on the site.
 
-2. **Store your API key in the keychain** (never in the config or repo):
+Each issue is saved as `digests/<week>.json` and `digests/items/<week>.json`.
+The workflow commits them to the repository's `archive` branch; a local run
+writes them under `archive/`. Those files are the only history. Issue pages are
+re-rendered when the design changes, but their content is not.
 
-   ```sh
-   security add-generic-password -s ANTHROPIC_API_KEY -a "$USER" -w
-   ```
+## Run your own copy
 
-3. **Configure** — copy `config.example.toml` to `config.toml` and edit feeds,
-   model, interest profile, and the optional tuning/email settings.
+Each run makes a billed Claude API call on your own key.
 
-4. **Run**:
+1. Fork the repository and edit `config.toml` (see `config.example.toml`): your
+   feeds, `interest_profile` and `site_url`.
+2. Add a repository secret named `ANTHROPIC_API_KEY`.
+3. Add a repository variable named `SIFT_PUBLISH` with the value `on`.
+4. In the Pages settings, set the source to GitHub Actions, and enable workflows on
+   the Actions tab (GitHub turns them off in a new fork).
+5. Create an empty branch for your issues: `git switch --orphan archive && git commit
+   --allow-empty -m "Start the archive" && git push origin archive && git switch main`.
+6. Run the publish workflow once by hand from the Actions tab.
 
-   ```sh
-   export ANTHROPIC_API_KEY="$(security find-generic-password -s ANTHROPIC_API_KEY -w)"
-   uv run sift run
-   open docs/digests/*.html
-   ```
+## Run it locally
 
-## Commands
+Needs [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
+
+```sh
+uv sync
+export ANTHROPIC_API_KEY=your-key
+uv run sift run     # writes this week to archive/
+uv run sift site    # builds the site into _site/
+```
 
 | Command | What it does |
 |---|---|
-| `uv run sift run` | Full pipeline: fetch → filter → dedup → one API call → render → record → email → site |
+| `uv run sift run` | Fetch, filter, dedup, one API call, write the week |
 | `uv run sift run --dry-run` | Everything except the API call; prints what would be sent |
-| `uv run sift add <feed-url>` | Validate a feed URL resolves, then append it to `config.toml` |
-| `uv run sift add-x <handle>` | Add an X handle via the configured `[x]` RSS bridge |
-| `uv run sift list` | List configured feeds (with weights) |
-| `uv run sift email <week>` | Re-send a rendered digest, e.g. `sift email 2026-26` |
-| `uv run sift history` | Show every run with token counts and cost |
-| `uv run sift site` | Rebuild the static site under `docs/` |
+| `uv run sift site` | Build the site from the archive |
+| `uv run sift add <feed-url>` | Check a feed resolves, then add it to `config.toml` |
+| `uv run sift list` | List configured feeds with their weights |
+| `uv run sift history` | Show what each issue cost |
 
-Digests land in `docs/digests/YYYY-WW.{html,json}`. History (and per-run cost)
-lives in `sift.db`; logs in `logs/sift.log`. A dead feed never kills the run —
-it's logged and skipped.
+The site build takes its dates from the issues, never from the clock, so two
+builds of the same archive are identical.
 
 ## Steering the digest
 
 All in `config.toml`:
 
-- **`interest_profile`** — a paragraph of what you consider signal vs. noise.
-- **feed `weight`** — float per feed (default 1.0); floats trusted sources up.
-- **`min_score`** — 1–10 cutoff; weak stories are dropped before the cap.
-- **`mute`** — topics the model should down-rank or exclude.
+- **`interest_profile`** — a paragraph on what counts as signal and what as noise.
+- **feed `weight`** — above 1 ranks a source's stories higher, below 1 lower.
+- **`min_score`** — 1 to 10; weaker stories are dropped.
+- **`mute`** and **`boost`** — topics to rank down or up.
 
-## Email delivery (optional)
+## Email (optional)
 
-Set `[email] enabled = true` in `config.toml` and store the SMTP password:
+For local runs only: set `[email] enabled = true` in `config.toml` and provide the
+SMTP password as `SIFT_SMTP_PASSWORD`. The workflow does not pass that password.
 
-```sh
-security add-generic-password -s SIFT_SMTP_PASSWORD -a "$USER" -w
-```
+## JSON API
 
-## Run weekly via launchd (Sunday 6am)
+A new issue publishes on Sundays. Please scrape politely.
 
-```sh
-cp launchd/com.abhijitbansal.sift.plist ~/Library/LaunchAgents/
-launchctl load ~/Library/LaunchAgents/com.abhijitbansal.sift.plist
-launchctl start com.abhijitbansal.sift   # test it immediately
-```
-
-The plist reads the keychain secrets at run time and schedules **Sunday 06:00 in
-the machine's local timezone**. After a successful run it commits the new digest
-under `docs/` and `git push`es, so the GitHub Pages site rebuilds automatically.
-A week with nothing new writes no digest, so nothing is committed.
-
-Logs: `/tmp/com.abhijitbansal.sift.out.log` and `.err.log`.
-
-### Requirements for the auto-publish to work
-
-The job runs `cd ~/projects/sift && uv run sift run && git add -A docs && git commit && git push`. For that to actually update the live site:
-
-- **The checkout must be on `main` at run time.** The job pushes whatever branch
-  is currently checked out, and Pages serves `main`. If you leave a feature
-  branch checked out at Sunday 06:00, the digest pushes to the wrong branch and
-  the site won't update. Either return to `main` before the weekend, or run the
-  schedule from a **separate clone dedicated to publishing** (recommended if you
-  develop in this same directory).
-- **Push must work non-interactively.** The remote is SSH; verify with
-  `ssh -o BatchMode=yes -T git@github.com` (should greet you by name). If your key
-  has a passphrase, add it once: `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`.
-- **`main` branch protection must keep admins exempt.** The push goes straight to
-  the protected `main` branch and relies on the owner's admin bypass
-  (`enforce_admins=false`). Do **not** enable "Include administrators", or the
-  weekly push is rejected.
-- The Mac must be awake at the scheduled time (launchd runs a missed job on the
-  next wake).
-
-## For AI agents (JSON API)
-
-A new digest publishes every **Sunday**. The live site exposes a machine-readable
-JSON API — scrape it politely (it changes once a week):
-
-| Endpoint | What |
+| Address | What it is |
 |---|---|
-| [`/llms.txt`](https://abhijitbansal.github.io/sift/llms.txt) | How to scrape + the digest JSON schema |
-| [`/digests/index.json`](https://abhijitbansal.github.io/sift/digests/index.json) | Manifest of every week (week, range, story count, cost, html/json URLs, `latest`) |
-| [`/digests/latest.json`](https://abhijitbansal.github.io/sift/digests/latest.json) | The newest digest in full, at a stable URL |
-| `/digests/<YYYY-WW>.json` | Any specific ISO-week digest, e.g. `/digests/2026-26.json` |
-
-Each digest lists scored, categorized stories with a two-sentence summary, source
-links, and a `needs_verification` flag. Weeks are ISO year-week (UTC), labeled by
-the week the digest covers (ending that Sunday). These files are generated by
-`sift site`; the archive scanner ignores the reserved `index`/`latest` stems.
+| [`/llms.txt`](https://abhijitbansal.github.io/sift/llms.txt) | How to read the site, and the digest format |
+| [`/digests/index.json`](https://abhijitbansal.github.io/sift/digests/index.json) | Every issue: week, dates, story count, cost and links |
+| [`/digests/latest.json`](https://abhijitbansal.github.io/sift/digests/latest.json) | The newest issue in full |
+| `/digests/<YYYY-WW>.json` | Any one issue |
+| `/assets/search.json` | One entry per story |
+| `/feed.xml` | RSS, one item per issue |
 
 ## Tests
 
 ```sh
 uv run python -m pytest
-uv run python -m pytest --cov=sift   # with coverage
+uv run python -m pytest --cov=sift
 ```
 
-## Cost
+The tests of the browser scripts run under `node` and are skipped without it.
 
-One API call per weekly run (model set in `config.toml`, default
-`claude-opus-4-8`). Everything else — fetching, dedup, rendering, history, the
-email, the site — is local and free. `sift history` shows the running total.
+## Fonts
+
+Cover cards use Bricolage Grotesque and DM Mono, bundled in `src/sift/fonts/`
+under the SIL Open Font License.
 
 ## License
 

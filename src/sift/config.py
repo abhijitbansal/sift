@@ -8,13 +8,14 @@ from pathlib import Path
 
 from sift.urls import is_http_url
 
-DEFAULT_MODEL = "claude-opus-4-8"
+DEFAULT_MODEL = "claude-opus-5-6"
 DEFAULT_MAX_ITEMS = 10
 DEFAULT_MIN_SCORE = 1
 DEFAULT_SMTP_PORT = 587
 DEFAULT_THINKING = "off"
 DEFAULT_SITE_URL = "https://abhijitbansal.github.io/sift/"
 THINKING_MODES = ("off", "adaptive")
+FEED_FORMATS = ("rss", "hf_papers")
 EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 
 
@@ -24,6 +25,14 @@ class Feed:
     url: str
     category_hint: str | None = None
     weight: float = 1.0
+    max_items: int | None = None
+    # Keep only items whose title or summary has one of these, as whole words.
+    include: tuple[str, ...] = ()
+    # How many pages to read, for feeds holding only a day: WordPress-style
+    # (?paged=N), or one per day for papers (?date=...).
+    pages: int = 1
+    # "hf_papers" reads Hugging Face's daily papers JSON, most upvoted first.
+    format: str = "rss"
 
 
 @dataclass(frozen=True)
@@ -48,22 +57,46 @@ class Config:
     thinking: str = DEFAULT_THINKING
     effort: str | None = None
     site_url: str = DEFAULT_SITE_URL
-    x_bridge_url: str | None = None
     email: EmailConfig | None = None
+    # Asked once if the main model refuses the ranking request.
+    fallback_model: str | None = None
 
 
 def _parse_feeds(feeds_raw: list[dict]) -> tuple[Feed, ...]:
     if not feeds_raw:
         raise ValueError("config.toml must define at least one [[feeds]] entry")
-    feeds = []
-    for entry in feeds_raw:
-        if "name" not in entry or "url" not in entry:
-            raise ValueError(f"Feed entry missing 'name' or 'url': {entry}")
-        weight = float(entry.get("weight", 1.0))
-        if weight <= 0:
-            raise ValueError(f"Feed '{entry['name']}' weight must be > 0, got {weight}")
-        feeds.append(Feed(entry["name"], entry["url"], entry.get("category_hint"), weight))
-    return tuple(feeds)
+    return tuple(_parse_feed(entry) for entry in feeds_raw)
+
+
+def _parse_feed(entry: dict) -> Feed:
+    if "name" not in entry or "url" not in entry:
+        raise ValueError(f"Feed entry missing 'name' or 'url': {entry}")
+    name = entry["name"]
+    weight = float(entry.get("weight", 1.0))
+    if weight <= 0:
+        raise ValueError(f"Feed '{name}' weight must be > 0, got {weight}")
+    max_items = entry.get("max_items")
+    if max_items is not None and (type(max_items) is not int or max_items < 1):
+        raise ValueError(f"Feed '{name}' max_items must be a whole number >= 1, got {max_items!r}")
+    include = entry.get("include", [])
+    if not isinstance(include, list) or not all(isinstance(t, str) and t.strip() for t in include):
+        raise ValueError(f"Feed '{name}' include must be a list of non-empty strings")
+    pages = entry.get("pages", 1)
+    if type(pages) is not int or pages < 1:
+        raise ValueError(f"Feed '{name}' pages must be a whole number >= 1, got {pages!r}")
+    feed_format = entry.get("format", "rss")
+    if feed_format not in FEED_FORMATS:
+        raise ValueError(f"Feed '{name}' format must be one of {FEED_FORMATS}")
+    return Feed(
+        name=name,
+        url=entry["url"],
+        category_hint=entry.get("category_hint"),
+        weight=weight,
+        max_items=max_items,
+        include=tuple(term.strip() for term in include),
+        pages=pages,
+        format=feed_format,
+    )
 
 
 def _parse_email(raw: dict | None) -> EmailConfig | None:
@@ -126,12 +159,6 @@ def load_config(path: Path) -> Config:
         if effort not in EFFORT_LEVELS:
             raise ValueError(f"sift.effort must be one of {EFFORT_LEVELS}")
 
-    x_bridge_url = raw.get("x", {}).get("bridge_url")
-    if x_bridge_url is not None:
-        x_bridge_url = str(x_bridge_url)
-        if "{handle}" not in x_bridge_url:
-            raise ValueError("[x] bridge_url must contain the '{handle}' placeholder")
-
     return Config(
         feeds=feeds,
         model=str(sift_cfg.get("model", DEFAULT_MODEL)),
@@ -143,8 +170,8 @@ def load_config(path: Path) -> Config:
         thinking=thinking,
         effort=effort,
         site_url=site_url,
-        x_bridge_url=x_bridge_url,
         email=_parse_email(raw.get("email")),
+        fallback_model=str(sift_cfg.get("fallback_model", "")).strip() or None,
     )
 
 

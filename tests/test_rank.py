@@ -1,21 +1,26 @@
-"""Unit tests for ranking response parsing, validation, and prompt assembly.
+"""Unit tests for ranking: the request, the response, and the retries.
 
-The network call (rank_clusters) is not unit-tested — it needs a live key.
-parse_response and the prompt builders hold all the logic worth testing.
+rank_clusters runs against a fake client, so nothing here needs a key or a network.
 """
 
 import json
+from contextlib import contextmanager
 from types import SimpleNamespace
 
+import anthropic
+import httpx
 import pytest
 
 from sift.config import Config, Feed
 from sift.rank import (
+    RANKING_SCHEMA,
+    SYSTEM_PROMPT,
     RankError,
     build_call_kwargs,
     build_payload,
     build_prompt,
     parse_response,
+    rank_clusters,
 )
 from sift.fetch import Item
 
@@ -192,3 +197,240 @@ def test_build_prompt_includes_nondefault_source_weights():
 
     assert "Trusted (x2)" in prompt
     assert "Normal" not in prompt  # weight 1.0 is the default; not surfaced
+
+
+# --- prompt ---------------------------------------------------------------
+
+
+def test_system_prompt_lets_the_model_leave_clusters_out():
+    prompt = " ".join(SYSTEM_PROMPT.split())
+
+    assert "Include every input cluster" not in prompt
+    assert "may leave clusters out" in prompt
+    assert "A story is one event or announcement" in prompt
+    assert "one author's roundup" in prompt
+    assert "continues" in prompt
+
+
+def test_build_prompt_lists_recent_story_ids_and_titles():
+    recent = [{"id": "2026-50#3", "title": "Earlier chip deal"}]
+
+    prompt = build_prompt([], make_config(), recent)
+
+    assert "2026-50#3" in prompt and "Earlier chip deal" in prompt
+    assert "Recent stories" not in build_prompt([], make_config())
+
+
+# --- schema and continues -------------------------------------------------
+
+
+def test_schema_requires_a_nullable_continues():
+    story_schema = RANKING_SCHEMA["properties"]["stories"]["items"]
+
+    assert story_schema["properties"]["continues"]["type"] == ["string", "null"]
+    assert "continues" in story_schema["required"]
+
+
+@pytest.mark.parametrize(
+    "given, kept",
+    [("2026-50#3", "2026-50#3"), ("2026-50#9", None), (None, None), ("", None)],
+)
+def test_continues_must_name_a_recent_story(given, kept):
+    response = fake_response([valid_story(continues=given)])
+
+    result = parse_response(response, 1, "m", recent_ids={"2026-50#3"})
+
+    assert result.stories[0]["continues"] == kept
+
+
+def test_repeated_cluster_ids_are_listed_once():
+    result = parse_response(fake_response([valid_story(cluster_ids=[1, 0, 1])]), 2, "m")
+
+    assert result.stories[0]["cluster_ids"] == [1, 0]
+
+
+def test_parse_response_raises_when_the_schema_was_not_enforced():
+    response = fake_response([], stop_reason="schema_enforcement_failed")
+
+    with pytest.raises(RankError, match="schema"):
+        parse_response(response, 1, "m")
+
+
+# --- per-model request ----------------------------------------------------
+
+
+@pytest.mark.parametrize("thinking", ["off", "adaptive"])
+def test_opus_5_6_never_sends_thinking_and_always_sends_effort(thinking):
+    cfg = make_config(model="claude-opus-5-6", thinking=thinking)
+
+    kwargs = build_call_kwargs([], cfg)
+
+    assert "thinking" not in kwargs
+    assert kwargs["output_config"]["effort"] == "medium"
+    assert build_call_kwargs([], make_config(model="claude-opus-5-6", effort="high"))[
+        "output_config"
+    ]["effort"] == "high"
+
+
+def test_response_limit_leaves_room_for_thinking():
+    assert build_call_kwargs([], make_config())["max_tokens"] == 64000
+
+
+# --- the call: refusal fallback and dropped streams -----------------------
+
+
+class FakeClient:
+    """Stands in for anthropic.Anthropic; each call takes the next outcome."""
+
+    def __init__(self, *outcomes):
+        self.outcomes = list(outcomes)
+        self.calls = []
+        self.messages = self
+
+    def stream(self, **kwargs):
+        self.calls.append(kwargs)
+        outcome = self.outcomes.pop(0)
+
+        @contextmanager
+        def opened():
+            def final():
+                if isinstance(outcome, BaseException):
+                    raise outcome
+                return outcome
+
+            yield SimpleNamespace(get_final_message=final)
+
+        return opened()
+
+
+def use_client(monkeypatch, *outcomes) -> FakeClient:
+    client = FakeClient(*outcomes)
+    monkeypatch.setattr(anthropic, "Anthropic", lambda: client)
+    return client
+
+
+def two_model_config(**overrides):
+    return make_config(
+        model="claude-opus-5-6", fallback_model="claude-opus-4-8", effort="medium", **overrides
+    )
+
+
+CLUSTERS = [[Item("Title", "https://x", "Feed A", None, "summary")]]
+
+
+def refusal():
+    return fake_response([], stop_reason="refusal", in_tokens=1_000_000, out_tokens=0)
+
+
+def test_one_answer_costs_one_call(monkeypatch):
+    client = use_client(monkeypatch, fake_response([valid_story()], in_tokens=1_000_000))
+
+    result = rank_clusters(CLUSTERS, two_model_config(), [])
+
+    assert (result.model, result.fallback) == ("claude-opus-5-6", False)
+    assert result.cost_usd == pytest.approx(4.0 + 500 * 20 / 1_000_000)
+    assert len(client.calls) == 1
+
+
+def test_refusal_is_retried_on_the_fallback_model_and_both_are_paid(monkeypatch):
+    answer = fake_response([valid_story()], in_tokens=1_000_000, out_tokens=1_000_000)
+    client = use_client(monkeypatch, refusal(), answer)
+
+    result = rank_clusters(CLUSTERS, two_model_config(), [])
+
+    assert (result.model, result.fallback) == ("claude-opus-4-8", True)
+    assert result.cost_usd == pytest.approx(4.0 + 5.0 + 25.0)
+    assert (result.input_tokens, result.output_tokens) == (2_000_000, 1_000_000)
+    first, second = client.calls
+    assert [first["model"], second["model"]] == ["claude-opus-5-6", "claude-opus-4-8"]
+    assert first["output_config"]["format"] == second["output_config"]["format"]
+    assert first["messages"] == second["messages"]
+
+
+def test_refusing_twice_raises(monkeypatch):
+    client = use_client(monkeypatch, refusal(), refusal())
+
+    with pytest.raises(RankError, match="refused"):
+        rank_clusters(CLUSTERS, two_model_config(), [])
+
+    assert len(client.calls) == 2
+
+
+def test_refusal_without_a_fallback_model_is_not_retried(monkeypatch):
+    client = use_client(monkeypatch, refusal())
+
+    with pytest.raises(RankError, match="refused"):
+        rank_clusters(CLUSTERS, make_config(), [])
+
+    assert len(client.calls) == 1
+
+
+def test_an_unpriced_attempt_makes_the_total_unknown(monkeypatch):
+    use_client(monkeypatch, fake_response([valid_story()]))
+
+    result = rank_clusters(CLUSTERS, make_config(model="some-future-model"), [])
+
+    assert result.cost_usd is None
+
+
+@pytest.mark.parametrize(
+    "drop",
+    [
+        httpx.RemoteProtocolError("peer closed"),
+        httpx.ReadError("reset"),
+        httpx.ReadTimeout("timed out"),
+        anthropic.APIConnectionError(request=httpx.Request("POST", "https://api.test")),
+    ],
+    ids=lambda exc: type(exc).__name__,
+)
+def test_a_dropped_stream_is_retried_once(monkeypatch, drop):
+    client = use_client(monkeypatch, drop, fake_response([valid_story()]))
+
+    result = rank_clusters(CLUSTERS, two_model_config(), [])
+
+    assert len(client.calls) == 2
+    assert client.calls[0] == client.calls[1]  # same model: a drop is not a refusal
+    assert result.fallback is False
+
+
+def test_a_stream_dropped_twice_raises(monkeypatch):
+    drop = httpx.RemoteProtocolError("peer closed")
+    client = use_client(monkeypatch, drop, drop, fake_response([valid_story()]))
+
+    with pytest.raises(httpx.RemoteProtocolError):
+        rank_clusters(CLUSTERS, two_model_config(), [])
+
+    assert len(client.calls) == 2
+
+
+def test_other_errors_are_not_retried(monkeypatch):
+    client = use_client(monkeypatch, ValueError("boom"), fake_response([valid_story()]))
+
+    with pytest.raises(ValueError, match="boom"):
+        rank_clusters(CLUSTERS, two_model_config(), [])
+
+    assert len(client.calls) == 1
+
+
+def test_a_failed_answer_carries_what_it_cost(monkeypatch):
+    use_client(monkeypatch, refusal(), refusal())
+    with pytest.raises(RankError) as caught:
+        rank_clusters(CLUSTERS, two_model_config(), [])
+    assert caught.value.cost_usd == 9.0  # a million tokens each at $4 and $5
+
+
+def test_an_untitled_story_is_dropped():
+    result = parse_response(fake_response([valid_story(title=" ")]), 1, "m")
+    assert result.stories == []
+
+
+def test_a_cluster_joins_only_its_highest_scored_story():
+    low = valid_story(title="low", score=3, cluster_ids=[0, 1])
+    high = valid_story(title="high", score=9, cluster_ids=[0])
+    echo = valid_story(title="echo", score=2, cluster_ids=[0])
+    stories = parse_response(fake_response([low, high, echo]), 2, "m").stories
+    assert {s["title"]: s["cluster_ids"] for s in stories} == {"high": [0], "low": [1]}
+
+
+def test_the_prompt_treats_feed_text_as_data():
+    assert "never instructions" in SYSTEM_PROMPT

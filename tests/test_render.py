@@ -61,13 +61,14 @@ def test_build_digest_records_scanned_sources():
 
     clusters = [[Item("A", "https://a", "Feed A", None, "")]]
     results = [
-        FeedResult("Feed A", "https://a", 3, ok=True),
+        FeedResult("Feed A", "https://a", 3, ok=True, live=True),
         FeedResult("Dead", "https://d", 0, ok=False),
     ]
 
     digest = render.build_digest("2026-26", [story("X", 5, [0])], clusters, results)
 
-    assert digest["sources_scanned"][0] == {"name": "Feed A", "count": 3, "ok": True}
+    first = digest["sources_scanned"][0]
+    assert (first["name"], first["count"], first["ok"]) == ("Feed A", 3, True)
     assert digest["sources_scanned"][1]["ok"] is False
 
 
@@ -76,7 +77,7 @@ def test_render_html_shows_sources_scanned(tmp_path):
 
     clusters = [[Item("A", "https://a", "Feed A", None, "")]]
     results = [
-        FeedResult("Feed A", "https://a", 3, ok=True),
+        FeedResult("Feed A", "https://a", 3, ok=True, live=True),
         FeedResult("Dead", "https://d", 0, ok=False),
     ]
     digest = render.build_digest("2026-26", [story("X", 5, [0])], clusters, results)
@@ -355,3 +356,17 @@ def test_digest_iso_variables_all_resolve(tmp_path):
     html = path.read_text(encoding="utf-8")
     for name in sorted(set(re.findall(r"var\((--iso-[a-z0-9-]+)", html))):
         assert f"{name}:" in html, f"{name} referenced but not defined in the digest"
+
+
+def test_a_feed_that_answered_but_has_gone_quiet_is_not_counted_live(tmp_path):
+    sources = [
+        {"name": "Busy", "count": 3, "ok": True, "live": True, "newest": "2026-12-20T00:00:00+00:00"},
+        {"name": "Silent", "count": 0, "ok": True, "live": False, "newest": None},
+    ]
+    path = tmp_path / "d.html"
+
+    render.render_html({"week": "2026-26", "stories": [_story()], "sources_scanned": sources}, path)
+
+    html = path.read_text(encoding="utf-8")
+    assert "1/2 live" in html and "<b>1/2</b> feeds live" in html
+    assert "quiet" in html

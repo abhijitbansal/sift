@@ -19,11 +19,9 @@ from pathlib import Path
 from sift import iso, theme
 from sift.config import DEFAULT_SITE_URL
 from sift.fetch import Item
-from sift.meta import abs_url, og_tags
+from sift.meta import TAGLINE, abs_url, og_tags
 from sift.urls import display_domain, safe_href
 from sift.weeks import week_range
-
-TAGLINE = "A weekly dispatch of AI signal — curated for one reader"
 
 CATEGORY_LABELS = theme.CATEGORY_LABELS
 
@@ -130,7 +128,7 @@ article h3 a:hover {{ color:var(--accent-hi); }}
   border-radius:5px; padding:.15rem .4rem; margin-left:.5rem; white-space:nowrap;
   vertical-align:middle; }}
 .summary {{ margin:.3rem 0; color:var(--text-2); }}
-.rationale {{ margin:.5rem 0 .7rem; font-size:.88rem; color:var(--muted); }}
+.rationale {{ margin:.5rem 0 .7rem; font-size:1rem; color:var(--muted); }}
 .rationale::before {{ content:"› "; color:var(--accent); }}
 .chips {{ display:flex; flex-wrap:wrap; gap:.4rem; }}
 .chip {{ display:inline-flex; align-items:center; gap:.4rem; font-size:.78rem;
@@ -151,7 +149,7 @@ article h3 a:hover {{ color:var(--accent-hi); }}
 .cnt {{ color:var(--text); font-weight:700; }}
 .cnt.dead {{ color:var(--accent-hi); font-style:italic; font-weight:400; }}
 footer {{ margin:3.2rem 0 2.6rem; padding-top:1.3rem; border-top:1px solid var(--line);
-  color:var(--muted); font-size:.85rem; }}
+  color:var(--muted); font-size: 1rem; }}
 :focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }}
 @media (max-width:480px) {{
   .brand {{ font-size:2.1rem; }} article {{ gap:.75rem; }}
@@ -179,7 +177,7 @@ _PAGE = """<!DOCTYPE html>
 <style>{style}</style>
 </head>
 <body>
-<p class="backlink"><a href="index.html">&larr; all issues</a> &middot; <a href="../index.html">about Sift</a></p>
+<p class="backlink"><a href="index.html">&larr; all issues</a> &middot; <a href="../index.html">this week</a> &middot; <a href="../about.html">about Sift</a></p>
 <header class="top">
 <div>
 <h1 class="brand">Sift<span class="dot">.</span></h1>
@@ -191,7 +189,7 @@ _PAGE = """<!DOCTYPE html>
 {glance}
 {sections}
 {scanned}
-<footer>Curated weekly from your feeds — one Claude call, everything else local and free.</footer>
+<footer>Ranked from the week's feeds by one Claude call. Issues are re-rendered when the design changes, but their content is not.</footer>
 </body>
 </html>
 """
@@ -203,11 +201,13 @@ def build_digest(
     clusters: list[list[Item]],
     feed_results: list | None = None,
     cost_usd: float | None = None,
+    run: dict | None = None,
 ) -> dict:
     """Join ranked stories back to their source items; sort by score.
 
     feed_results (fetch.FeedResult) records which sources were scanned this run.
-    cost_usd, when provided, is recorded so the digest can show the run cost.
+    cost_usd, when known, is recorded so the digest can show the run cost.
+    run records which model answered and what it used.
     """
     enriched = []
     for story in sorted(stories, key=lambda s: s["score"], reverse=True):
@@ -216,13 +216,22 @@ def build_digest(
             for cid in story["cluster_ids"]
             for item in clusters[cid]
         ]
-        enriched.append({**story, "links": links})
+        enriched.append({**story, "continues": story.get("continues"), "links": links})
     digest: dict = {"week": week, "stories": enriched}
     if cost_usd is not None:
         digest["cost_usd"] = round(float(cost_usd), 4)
+    if run is not None:
+        digest["run"] = dict(run)
     if feed_results is not None:
         digest["sources_scanned"] = [
-            {"name": r.name, "count": r.count, "ok": r.ok} for r in feed_results
+            {
+                "name": r.name,
+                "count": r.count,
+                "ok": r.ok,
+                "live": r.live,
+                "newest": r.newest.isoformat() if r.newest else None,
+            }
+            for r in feed_results
         ]
     return digest
 
@@ -277,7 +286,7 @@ def render_html(
 def _metrics_html(count: int, sources: list | None, cost: float | None) -> str:
     bits = [f"<b>{count}</b> stories"]
     if sources:
-        live = sum(1 for s in sources if s["ok"])
+        live = sum(1 for s in sources if _is_live(s))
         bits.append(f"<b>{live}/{len(sources)}</b> feeds live")
     if cost:
         bits.append(f"<b>${cost:.2f}</b> run")
@@ -344,17 +353,8 @@ def _sources_scanned_html(digest: dict) -> str:
     sources = digest.get("sources_scanned")
     if not sources:
         return ""
-    items = "".join(
-        f"<li>{escape(s['name'])} "
-        + (
-            f'<span class="cnt">{s["count"]}</span>'
-            if s["ok"]
-            else '<span class="cnt dead">dead</span>'
-        )
-        + "</li>"
-        for s in sources
-    )
-    live = sum(1 for s in sources if s["ok"])
+    items = "".join(f"<li>{escape(s['name'])} {_source_status(s)}</li>" for s in sources)
+    live = sum(1 for s in sources if _is_live(s))
     return (
         '<section class="scanned">\n'
         f"<h2>Sources scanned &middot; {live}/{len(sources)} live</h2>\n"
@@ -363,13 +363,27 @@ def _sources_scanned_html(digest: dict) -> str:
     )
 
 
+def _is_live(source: dict) -> bool:
+    """Newer issues record ``live`` (something published recently); older ones
+    only know whether the feed answered."""
+    live = source.get("live")
+    return bool(source["ok"] if live is None else live)
+
+
+def _source_status(source: dict) -> str:
+    if not source["ok"]:
+        return '<span class="cnt dead">dead</span>'
+    quiet = "" if _is_live(source) else ' <span class="cnt dead">quiet</span>'
+    return f'<span class="cnt">{int(source["count"])}</span>{quiet}'
+
+
 def _article(story: dict, rank: int) -> str:
     primary_url = story["links"][0]["url"] if story["links"] else "#"
     flag = '<span class="flag">needs verification</span>' if story["needs_verification"] else ""
-    chips = _source_chips(story["links"])
+    chips = source_chips(story["links"])
     return (
-        f'<article data-cat="{escape(story["category"])}">\n'
-        f'<span class="score" title="importance {story["score"]}/10">{story["score"]}</span>\n'
+        f'<article id="story-{rank}" data-cat="{escape(story["category"])}">\n'
+        f'<span class="score" title="importance {int(story["score"])}/10">{int(story["score"])}</span>\n'
         '<div class="art-body">\n'
         f'<span class="rank mono">#{rank}</span>\n'
         f'<h3><a href="{escape(safe_href(primary_url))}">{escape(story["title"])}</a>{flag}</h3>\n'
@@ -381,7 +395,7 @@ def _article(story: dict, rank: int) -> str:
     )
 
 
-def _source_chips(links: list[dict]) -> str:
+def source_chips(links) -> str:
     """One chip per distinct source domain. A story that cites the same domain
     several times (a thread of posts, say) gets a single chip with a count,
     rather than the same chip repeated."""

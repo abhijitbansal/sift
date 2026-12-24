@@ -1,7 +1,7 @@
 # Contributing to Sift
 
-Sift is a small, single-reader tool. Contributions are welcome, but the bar is
-"does it keep Sift simple and useful for one reader" — not feature breadth.
+Sift is a small weekly digest. Contributions are welcome, but the bar is "does it
+keep Sift simple and useful for its readers" — not feature breadth.
 
 ## Setup
 
@@ -20,7 +20,7 @@ uv run python -m pytest
   coverage at or above 80% (`uv run python -m pytest --cov=sift`).
 - **Immutable patterns.** Build new objects; don't mutate inputs in place.
 - **Small, focused files.** Organize by feature (`fetch`, `dedup`, `rank`,
-  `render`, `site`, `deliver`, `cost`, `filters`, `store`).
+  `render`, `site`, `deliver`, `cost`, `filters`, `archive`).
 
 ## Secrets
 

@@ -63,6 +63,8 @@ def test_is_safe_fetch_target_rejects_loopback_and_link_local():
 
 def test_is_safe_fetch_target_rejects_private_ip():
     assert urls.is_safe_fetch_target("http://10.0.0.5/feed") is False
+    assert urls.is_safe_fetch_target("http://100.64.0.1/feed") is False
+    assert urls.is_safe_fetch_target("http://168.63.129.16/") is False
     assert urls.is_safe_fetch_target("http://192.168.1.1/feed") is False
 
 

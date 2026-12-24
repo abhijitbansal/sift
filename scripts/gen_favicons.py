@@ -1,6 +1,6 @@
 """Generate the raster favicon set from the Sift lettermark (dev tool).
 
-``docs/assets/favicon.svg`` is generated on every ``sift site`` run and works in
+``assets/favicon.svg`` is generated on every ``sift site`` run and works in
 modern browsers; this produces the raster fallbacks for older browsers, iOS home
 screens and link previews. Those rasters are committed binaries, so they do NOT
 follow a palette change on their own — run this after changing the palette or
@@ -9,7 +9,7 @@ the mark, or the tab icon and the home-screen icon will disagree:
     uv run python scripts/gen_favicons.py
 
 Colors come from ``sift.theme``, so this stays in step with everything else.
-Requires Pillow. Outputs are committed under docs/assets/.
+Requires Pillow. Outputs are committed under src/sift/web/icons/.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ def _rgb(hex_color: str) -> tuple[int, int, int]:
 _PALETTE = theme.palette()
 ACCENT = _rgb(_PALETTE.accent)
 INK = _rgb(_PALETTE.accent_ink)
-ASSETS = Path(__file__).resolve().parents[1] / "docs" / "assets"
+ASSETS = Path(__file__).resolve().parents[1] / "src" / "sift" / "web" / "icons"
 
 # The SVG mark uses a grotesque, so the raster set matches rather than falling
 # back to the old serif lettermark.

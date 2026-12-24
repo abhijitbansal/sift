@@ -3,8 +3,11 @@
 from datetime import datetime, timezone
 
 import feedparser
+import httpx
 import pytest
 
+from sift import fetch
+from sift.config import Feed
 from sift.fetch import SUMMARY_MAX_CHARS, parse_entry, strip_html
 
 SAMPLE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
@@ -106,41 +109,27 @@ def test_fetch_url_rejects_unsafe_target():
         fetch._fetch_url(None, "http://127.0.0.1/feed")
 
 
-def test_fetch_url_follows_safe_redirect(monkeypatch):
-    from sift import fetch, urls
+def test_fetch_url_follows_safe_redirect(no_dns):
+    client = _transport({
+        "https://example.com/start": httpx.Response(
+            302, headers={"location": "https://example.com/final"}
+        ),
+        "https://example.com/final": httpx.Response(200, text="here"),
+    })
 
-    monkeypatch.setattr(urls, "is_safe_fetch_target", lambda u: True)
-    calls = []
-    final = type("R", (), {"is_redirect": False, "next_request": None})()
-
-    class FakeClient:
-        def get(self, url):
-            calls.append(url)
-            if len(calls) == 1:
-                nxt = type("Q", (), {"url": "https://example.com/final"})()
-                return type("R", (), {"is_redirect": True, "next_request": nxt})()
-            return final
-
-    result = fetch._fetch_url(FakeClient(), "https://example.com/start")
-
-    assert result is final
-    assert calls == ["https://example.com/start", "https://example.com/final"]
+    assert fetch._fetch_url(client, "https://example.com/start").content == b"here"
 
 
 def test_fetch_url_rejects_redirect_to_internal_host(monkeypatch):
-    from sift import fetch, urls
-
-    monkeypatch.setattr(
-        urls, "is_safe_fetch_target", lambda u: "169.254" not in u
-    )
-
-    class FakeClient:
-        def get(self, url):
-            nxt = type("Q", (), {"url": "http://169.254.169.254/"})()
-            return type("R", (), {"is_redirect": True, "next_request": nxt})()
+    monkeypatch.setattr(fetch, "is_safe_fetch_target", lambda url: "169.254" not in url)
+    client = _transport({
+        "https://example.com/start": httpx.Response(
+            302, headers={"location": "http://169.254.169.254/"}
+        ),
+    })
 
     with pytest.raises(fetch.UnsafeURLError):
-        fetch._fetch_url(FakeClient(), "https://example.com/start")
+        fetch._fetch_url(client, "https://example.com/start")
 
 
 def test_parse_entry_truncates_long_summaries():
@@ -154,3 +143,213 @@ def test_parse_entry_truncates_long_summaries():
 
     assert item is not None
     assert len(item.summary) == SUMMARY_MAX_CHARS
+
+
+def _item(title, published=None, summary="", url=None):
+    from sift.fetch import Item
+
+    return Item(title, url or f"https://x.test/{abs(hash(title))}", "F", published, summary)
+
+
+def _scan(monkeypatch, feed, items):
+    from sift import fetch
+
+    monkeypatch.setattr(fetch, "fetch_feed", lambda client, f: list(items))
+    return fetch.fetch_all((feed,))
+
+
+def test_include_keeps_whole_word_matches_in_title_or_summary_any_case(monkeypatch):
+    from sift.config import Feed
+
+    feed = Feed("F", "https://f", include=("AI", "self-driving"))
+    items = [
+        _item("Ford ai push"),
+        _item("Plant news", summary="A Self-Driving trial starts."),
+        _item("CEO said the maintenance rail is fine"),
+    ]
+
+    kept, results = _scan(monkeypatch, feed, items)
+
+    assert [i.title for i in kept] == ["Ford ai push", "Plant news"]
+    assert results[0].count == 2
+
+
+def test_max_items_keeps_the_newest_after_include(monkeypatch):
+    from sift.config import Feed
+
+    day = lambda n: datetime(2026, 12, n, tzinfo=timezone.utc)  # noqa: E731
+    feed = Feed("F", "https://f", max_items=2, include=("AI",))
+    items = [
+        _item("AI old", day(1)),
+        _item("AI undated"),
+        _item("unrelated", day(20)),
+        _item("AI newest", day(9)),
+        _item("AI mid", day(5)),
+    ]
+
+    kept, results = _scan(monkeypatch, feed, items)
+
+    assert [i.title for i in kept] == ["AI newest", "AI mid"]
+    assert results[0].count == 2
+
+
+@pytest.mark.parametrize("age_days, live", [(1, True), (44, True), (46, False)])
+def test_feed_is_live_only_if_it_published_within_45_days(monkeypatch, age_days, live):
+    from datetime import timedelta
+
+    from sift.config import Feed
+
+    newest = datetime.now(timezone.utc) - timedelta(days=age_days)
+    items = [_item("old", newest - timedelta(days=300)), _item("new", newest)]
+
+    _, results = _scan(monkeypatch, Feed("F", "https://f"), items)
+
+    assert results[0].newest == newest
+    assert results[0].live is live
+
+
+def test_liveness_counts_items_the_include_filter_drops(monkeypatch):
+    from sift.config import Feed
+
+    newest = datetime.now(timezone.utc)
+    kept, results = _scan(
+        monkeypatch, Feed("F", "https://f", include=("AI",)), [_item("nothing here", newest)]
+    )
+
+    assert kept == []
+    assert (results[0].count, results[0].newest, results[0].live) == (0, newest, True)
+
+
+def test_undated_and_failed_feeds_are_not_live(monkeypatch):
+    from sift import fetch
+    from sift.config import Feed
+
+    _, results = _scan(monkeypatch, Feed("F", "https://f"), [_item("undated")])
+    assert (results[0].newest, results[0].live) == (None, False)
+
+    def boom(client, feed):
+        raise RuntimeError("down")
+
+    monkeypatch.setattr(fetch, "fetch_feed", boom)
+    _, results = fetch.fetch_all((Feed("F", "https://f"),))
+    assert (results[0].ok, results[0].newest, results[0].live) == (False, None, False)
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        "http://arxiv.org/abs/2612.01234v1",
+        "https://arxiv.org/abs/2612.01234",
+        "http://export.arxiv.org/abs/2612.01234v3",
+    ],
+)
+def test_arxiv_links_are_canonical_so_the_seen_check_matches_old_history(link):
+    item = parse_entry({"title": "Paper", "link": link}, source="arXiv")
+
+    assert item.url == "https://arxiv.org/abs/2612.01234"
+
+
+@pytest.fixture
+def no_dns(monkeypatch):
+    monkeypatch.setattr(fetch, "is_safe_fetch_target", lambda url: True)
+
+
+def _transport(pages: dict[str, httpx.Response]) -> httpx.Client:
+    return httpx.Client(transport=httpx.MockTransport(lambda r: pages[str(r.url)]))
+
+
+def _rss(*links: str) -> httpx.Response:
+    entries = "".join(f"<item><title>T</title><link>{link}</link></item>" for link in links)
+    return httpx.Response(200, text=f"<rss version='2.0'><channel>{entries}</channel></rss>")
+
+
+def test_a_paged_feed_reads_every_page(no_dns):
+    feed = Feed("Ford", "https://example.com/feed/", pages=3)
+    client = _transport({
+        "https://example.com/feed/": _rss("https://example.com/1"),
+        "https://example.com/feed/?paged=2": _rss("https://example.com/2"),
+        "https://example.com/feed/?paged=3": _rss("https://example.com/3"),
+    })
+    assert [item.url[-1] for item in fetch.fetch_feed(client, feed)] == ["1", "2", "3"]
+
+
+def test_a_failed_later_page_keeps_the_earlier_ones(no_dns):
+    feed = Feed("Ford", "https://example.com/feed/", pages=3)
+    client = _transport({
+        "https://example.com/feed/": _rss("https://example.com/1"),
+        "https://example.com/feed/?paged=2": httpx.Response(404),
+    })
+    assert len(fetch.fetch_feed(client, feed)) == 1
+
+
+def test_papers_come_most_upvoted_first_and_link_to_arxiv(no_dns):
+    def paper(number: int, upvotes: int) -> dict:
+        return {"paper": {
+            "id": f"2612.0000{number}", "title": f"Paper {number}", "summary": "About agents.",
+            "upvotes": upvotes, "submittedOnDailyAt": "2026-12-21T00:00:00.000Z",
+        }}
+
+    feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", max_items=2)
+    body = [paper(1, 5), paper(2, 90), {"paper": {"title": "no id"}}, paper(3, 40)]
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=body))
+    )
+    items = fetch.select(fetch.fetch_feed(client, feed), feed)
+    assert [item.url for item in items] == [
+        "https://arxiv.org/abs/2612.00002", "https://arxiv.org/abs/2612.00003",
+    ]
+    assert items[0].published.isoformat() == "2026-12-21T00:00:00+00:00"
+
+
+def test_papers_cover_a_day_per_page(no_dns):
+    days = []
+
+    def handler(request):
+        days.append(request.url.params["date"])
+        return httpx.Response(200, json=[])
+
+    feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", pages=7)
+    fetch.fetch_feed(httpx.Client(transport=httpx.MockTransport(handler)), feed)
+    assert len(set(days)) == 7
+
+
+def test_one_malformed_paper_does_not_lose_the_others(no_dns):
+    good = {"id": "2612.1", "title": "Good", "submittedOnDailyAt": "2026-12-21T00:00:00Z"}
+    body = [{"paper": {**good, "submittedOnDailyAt": "soon"}}, {"paper": good}, "junk"]
+    items = fetch._parse_papers(body, "Papers")
+    assert [item.title for item in items] == ["Good"]
+
+
+def test_an_unsafe_redirect_on_a_later_page_keeps_the_first(monkeypatch):
+    monkeypatch.setattr(fetch, "is_safe_fetch_target", lambda url: "10.0.0.1" not in url)
+    client = _transport({
+        "https://example.com/feed/": _rss("https://example.com/1"),
+        "https://example.com/feed/?paged=2": httpx.Response(
+            302, headers={"location": "http://10.0.0.1/"}
+        ),
+    })
+    feed = Feed("Ford", "https://example.com/feed/", pages=2)
+    assert len(fetch.fetch_feed(client, feed)) == 1
+
+
+def test_an_oversized_feed_is_refused(no_dns, monkeypatch):
+    monkeypatch.setattr(fetch, "MAX_FEED_BYTES", 50)
+    client = _transport({"https://example.com/feed/": _rss("https://example.com/1")})
+    with pytest.raises(fetch.FeedTooSlowOrLarge):
+        fetch.fetch_feed(client, Feed("F", "https://example.com/feed/"))
+
+
+def test_a_feed_that_never_finishes_is_cut_off(no_dns, monkeypatch):
+    clock = iter(range(0, 10_000, 40))
+    monkeypatch.setattr(fetch, "monotonic", lambda: next(clock))
+
+    class Drip(httpx.SyncByteStream):
+        def __iter__(self):
+            while True:
+                yield b" "
+
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, stream=Drip()))
+    )
+    with pytest.raises(fetch.FeedTooSlowOrLarge):
+        fetch.fetch_feed(client, Feed("F", "https://example.com/feed/"))

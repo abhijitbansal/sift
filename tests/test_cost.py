@@ -2,7 +2,7 @@
 
 import pytest
 
-from sift.cost import DEFAULT_PRICE, price_for, usage_cost
+from sift.cost import price_for, usage_cost
 
 
 def test_usage_cost_computes_known_model_rate():
@@ -24,11 +24,28 @@ def test_usage_cost_scales_with_token_count():
     assert breakdown.total_usd == pytest.approx(1.2)
 
 
-def test_usage_cost_unknown_model_falls_back_to_default_tier():
+@pytest.mark.parametrize(
+    "model, rates",
+    [
+        ("claude-opus-5-6", (4.0, 20.0)),
+        ("claude-opus-5-5", (4.0, 20.0)),
+        ("claude-opus-5", (5.0, 25.0)),
+        ("claude-fable-5-2", (8.0, 40.0)),
+        ("claude-sonnet-5-6", (2.0, 10.0)),
+        ("claude-opus-4-8", (5.0, 25.0)),
+    ],
+)
+def test_current_prices(model, rates):
+    assert price_for(model) == rates
+
+
+def test_usage_cost_unknown_model_is_unknown_not_priced_as_opus():
     breakdown = usage_cost("some-future-model", input_tokens=1_000_000, output_tokens=0)
 
-    assert price_for("some-future-model") == DEFAULT_PRICE
-    assert breakdown.input_usd == DEFAULT_PRICE[0]
+    assert price_for("some-future-model") is None
+    assert breakdown.total_usd is None
+    assert breakdown.input_usd is None and breakdown.output_usd is None
+    assert breakdown.input_tokens == 1_000_000
 
 
 def test_usage_cost_zero_tokens_is_zero_cost():
