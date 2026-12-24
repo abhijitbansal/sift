@@ -24,9 +24,9 @@ A run stops without publishing if fewer than half the feeds answer, and after tw
 tries at the same week that may have cost money and produced nothing. Each try is
 recorded in `attempts/<week>.json` before the API is called; delete that file from
 the `archive` branch to allow more. If Monday's attempt fails the workflow opens a
-GitHub issue; if GitHub never starts it, nothing does. After a failed run,
-start the workflow again; use "Re-run failed jobs" only if ranking itself succeeded. A week with no issue shows
-as a gap on the site.
+GitHub issue; if GitHub never starts it, nothing does. If ranking failed, start the
+workflow again; if only a later job failed, use "Re-run failed jobs". A week with no
+issue shows as a gap on the site.
 
 Each issue is saved as `digests/<week>.json` and `digests/items/<week>.json`.
 The workflow commits them to the repository's `archive` branch; a local run

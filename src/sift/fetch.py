@@ -30,6 +30,8 @@ MAX_REDIRECTS = 5
 # and the whole fetch, after which the remaining feeds count as failed.
 FEED_DEADLINE_SECONDS = 60.0
 FETCH_BUDGET_SECONDS = 480.0
+# For a feed without its own max_items, so one feed cannot swell the paid prompt.
+MAX_ITEMS_PER_FEED = 200
 MAX_FEED_BYTES = 25_000_000
 # A feed counts as live only if it published something this recently.
 LIVE_WINDOW_DAYS = 45
@@ -147,7 +149,9 @@ def _decoded(raw: bytes, encoding: str, url: str) -> bytes:
             raise FeedTooSlowOrLarge(url)
         if not unpacker.eof:
             raise httpx.DecodingError(f"{url}: the body was cut off")
-        raw = unpacker.unused_data.lstrip(b"\0")
+        raw = unpacker.unused_data
+        if not raw.startswith(b"\x1f\x8b"):
+            break  # stray bytes after the last member
     return body
 
 
@@ -192,7 +196,8 @@ def fetch_feed(client: httpx.Client, feed: Feed) -> list[Item]:
 
 
 def _parse_feed(response: httpx.Response, feed: Feed) -> list[Item]:
-    parsed = feedparser.parse(response.content)
+    # feedparser is very slow on long runs of whitespace, and cannot be interrupted.
+    parsed = feedparser.parse(re.sub(rb"\s{64,}", b"\n", response.content))
     return [item for entry in parsed.entries if (item := parse_entry(entry, feed.name))]
 
 
@@ -240,11 +245,11 @@ def select(items: list[Item], feed: Feed) -> list[Item]:
         items = [item for item in items if _matches(item, feed.include)]
     if feed.format == "hf_papers":
         return items[: feed.max_items]
-    if feed.max_items is not None:
-        undated = datetime.min.replace(tzinfo=timezone.utc)
-        items = sorted(items, key=lambda item: item.published or undated, reverse=True)
-        items = items[: feed.max_items]
-    return items
+    limit = MAX_ITEMS_PER_FEED if feed.max_items is None else feed.max_items
+    if feed.max_items is None and len(items) <= limit:
+        return items
+    undated = datetime.min.replace(tzinfo=timezone.utc)
+    return sorted(items, key=lambda item: item.published or undated, reverse=True)[:limit]
 
 
 def _result(feed: Feed, fetched: list[Item], count: int, now: datetime) -> FeedResult:

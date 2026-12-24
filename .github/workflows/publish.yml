@@ -207,6 +207,7 @@ jobs:
     if: >-
       ${{ always() && github.event.schedule == '17 10 * * 1'
       && (contains(needs.*.result, 'failure') || needs.prepare.result == 'cancelled'
+      || needs.claim.result == 'cancelled'
       || needs.rank.result == 'cancelled' || needs.save.result == 'cancelled') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

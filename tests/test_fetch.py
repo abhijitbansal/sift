@@ -446,3 +446,21 @@ def test_stripping_tags_is_quick_on_hostile_text():
     started = monotonic()
     fetch.strip_html("<" * 1_000_000)
     assert monotonic() - started < 5
+
+
+def test_blank_lines_before_a_feed_do_not_stall_parsing(no_dns):
+    body = b"\n" * 500_000 + _rss("https://example.com/1").content
+    client = _transport({"https://example.com/": httpx.Response(200, content=body)})
+    started = monotonic()
+    assert len(fetch.fetch_feed(client, Feed("F", "https://example.com/"))) == 1
+    assert monotonic() - started < 5
+
+
+def test_stray_bytes_after_a_gzipped_body_are_ignored(no_dns):
+    client = _gzipped(gzip.compress(b"hello") + b"\n")
+    assert fetch._fetch_url(client, "https://example.com/").content == b"hello"
+
+
+def test_a_feed_without_a_limit_still_has_one():
+    items = [_item(str(n)) for n in range(fetch.MAX_ITEMS_PER_FEED + 5)]
+    assert len(fetch.select(items, Feed("F", "https://f"))) == fetch.MAX_ITEMS_PER_FEED

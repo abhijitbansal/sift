@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 
@@ -62,6 +63,9 @@ class RankResult:
     fallback: bool = False
     cost_usd: float | None = None
 
+
+# Seconds to wait before asking a busy API again. A refused request is not billed.
+BUSY_PAUSES = (15, 60, 180)
 
 RANKING_SCHEMA = {
     "type": "object",
@@ -306,20 +310,31 @@ class _DroppedStream(RuntimeError):
 
 
 def _never_billed(exc: BaseException) -> bool:
-    """True if the API refused the request, or was never reached. An error in the
-    middle of an answer has status 200, and may have been billed."""
+    """True if the API refused the request, or no connection was made. An error in
+    the middle of an answer has status 200, and may have been billed."""
     import anthropic
+    import httpx
 
-    if isinstance(exc, anthropic.APITimeoutError):
-        return False
     if isinstance(exc, anthropic.APIStatusError):
         return exc.status_code >= 400
-    return isinstance(exc, anthropic.APIConnectionError)
+    return isinstance(exc, anthropic.APIConnectionError) and isinstance(
+        exc.__cause__, (httpx.ConnectError, httpx.ConnectTimeout)
+    )
+
+
+def _is_busy(exc: BaseException) -> bool:
+    """True if the API turned the request away for now: rate limit or overload."""
+    import anthropic
+
+    return isinstance(exc, anthropic.APIStatusError) and (
+        exc.status_code == 429 or exc.status_code >= 500
+    )
 
 
 def _final_message(client: object, kwargs: dict) -> tuple[object, bool]:
-    """Stream one request to completion, retrying once if the connection drops.
-    Also returns False if the dropped one may have been billed."""
+    """Stream one request to completion. Repeats it once if the connection drops,
+    and after a pause if the API is busy. Also returns False if a request that
+    dropped may have been billed."""
     import anthropic
     import httpx
 
@@ -329,19 +344,23 @@ def _final_message(client: object, kwargs: dict) -> tuple[object, bool]:
         httpx.ReadTimeout,
         anthropic.APIConnectionError,
     )
-    try:
-        with client.messages.stream(**kwargs) as stream:
-            return stream.get_final_message(), True
-    except dropped as exc:
-        log.warning("Ranking stream dropped (%r), retrying once", exc)
-        first = exc
-    try:
-        with client.messages.stream(**kwargs) as stream:
-            return stream.get_final_message(), _never_billed(first)
-    except Exception as exc:
-        if _never_billed(first):
-            raise
-        raise _DroppedStream(f"{first!r}, then {exc!r}") from exc
+    pauses = list(BUSY_PAUSES)
+    drop: Exception | None = None
+    while True:
+        try:
+            with client.messages.stream(**kwargs) as stream:
+                return stream.get_final_message(), drop is None or _never_billed(drop)
+        except Exception as exc:
+            if _is_busy(exc) and pauses:
+                log.warning("The API is busy (%r), trying again in %d s", exc, pauses[0])
+                time.sleep(pauses.pop(0))
+            elif isinstance(exc, dropped) and drop is None:
+                log.warning("Ranking stream dropped (%r), retrying once", exc)
+                drop = exc
+            elif drop is None or _never_billed(drop):
+                raise
+            else:
+                raise _DroppedStream(f"{drop!r}, then {exc!r}") from exc
 
 
 def _attempt_cost(model: str, response: object) -> cost.CostBreakdown:
