@@ -1,7 +1,7 @@
 # Contributing to Sift
 
-Sift is a small, single-reader tool. Contributions are welcome, but the bar is
-"does it keep Sift simple and useful for one reader" — not feature breadth.
+Sift is a small weekly digest. Contributions are welcome, but the bar is "does it
+keep Sift simple and useful for its readers" — not feature breadth.
 
 ## Setup
 

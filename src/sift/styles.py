@@ -296,7 +296,8 @@ ul.feeds li a:hover { color: var(--accent); }
 }
 @media (max-width: 40rem) {
   .masthead-inner, main, .footer-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
-  .masthead-actions { order: -1; }
+  .masthead-actions .btn { display: none; } /* "This week" in the nav goes there too */
+  .masthead nav { order: 3; width: 100%; }
   .story { padding-left: 0; padding-top: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) {

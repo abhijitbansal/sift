@@ -31,3 +31,25 @@ jobs:
 
       - name: Coverage gate (>= 80%)
         run: uv run python -m pytest --cov=sift --cov-fail-under=80 -q
+
+  # Builds the real site from the published issues, without deploying it.
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: archive
+          path: archive
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+
+      - run: uv sync --locked
+
+      - name: Build the site twice; both builds must be identical
+        run: |
+          uv run --no-sync sift site --archive archive --out _site
+          uv run --no-sync sift site --archive archive --out _site2
+          diff -r _site _site2
+          test -s _site/index.html
