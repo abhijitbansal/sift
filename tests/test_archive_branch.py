@@ -61,10 +61,10 @@ class Branch:
             file.write_text(body if isinstance(body, str) else json.dumps(body), "utf-8")
         return path
 
-    def refuse_pushes(self):
+    def refuse_pushes(self, script="exit 1"):
         hook = self.remote / "hooks" / "pre-receive"
         hook.parent.mkdir(exist_ok=True)
-        hook.write_text("#!/bin/sh\nexit 1\n")
+        hook.write_text(f"#!/bin/sh\n{script}\n")
         hook.chmod(0o755)
 
 
@@ -119,13 +119,27 @@ def test_a_published_issue_is_never_replaced(branch, landed_first):
     assert branch.read(DIGEST) == {"n": 1}
 
 
-def test_a_push_that_loses_a_race_is_retried(branch):
+def test_a_stale_checkout_still_saves_the_issue(branch):
     early = branch.checkout()
-    other = branch.checkout()
-    git(other, "commit", "-q", "--allow-empty", "-m", "someone else")
-    git(other, "push", "-q", "origin", "archive")
+    assert branch.run("claim").returncode == 0
+    done = branch.result("a", digest={"n": 1}, items={"n": 1}, attempts=tries("published"))
+    saved = branch.run("save", done, checkout=early)
+    assert (saved.returncode, saved.stdout) == (0, "published\n")
+    assert branch.read(ATTEMPTS) == tries("published")
+
+
+def test_two_claims_from_the_same_moment_are_both_counted(branch):
+    one, two = branch.checkout(), branch.checkout()
+    assert [branch.run("claim", checkout=c).returncode for c in (one, two)] == [0, 0]
+    assert len(branch.read(ATTEMPTS)["attempts"]) == 2
+
+
+@pytest.mark.parametrize("refusals, code", [(2, 0), (4, 1)])
+def test_a_push_is_tried_four_times(branch, refusals, code):
+    count = branch.remote / "count"
+    branch.refuse_pushes(f"echo x >> '{count}'; [ $(wc -l < '{count}') -gt {refusals} ]")
     done = branch.result("a", digest={"n": 1}, items={"n": 1})
-    assert branch.run("save", done, checkout=early).stdout == "published\n"
+    assert branch.run("save", done).returncode == code
 
 
 def test_a_failed_try_is_saved_but_not_reported_as_published(branch):
