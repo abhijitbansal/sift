@@ -257,16 +257,21 @@ def rank_clusters(
     import anthropic
 
     payload = build_payload(clusters)
-    client = anthropic.Anthropic()
+    # The SDK's own retries are off: after a time-out each could be billed again.
+    client = anthropic.Anthropic(max_retries=0)
+    if not client.api_key:
+        raise RankError("ANTHROPIC_API_KEY is not set", cost_usd=0.0, paid=False)
     models = [config.model]
     if config.fallback_model and config.fallback_model != config.model:
         models.append(config.fallback_model)
 
     attempts: list[cost.CostBreakdown] = []
+    all_known = True  # False once a dropped request may have been billed
     try:
         for model in models:
             kwargs = build_call_kwargs(payload, config, recent, model)
-            response = _final_message(client, kwargs)
+            response, known = _final_message(client, kwargs)
+            all_known = all_known and known
             attempts.append(_attempt_cost(model, response))
             if response.stop_reason != "refusal":
                 break
@@ -280,9 +285,9 @@ def rank_clusters(
         raise RankError(
             str(exc) if answered else f"{type(exc).__name__}: {exc}",
             paid=paid,
-            **_spent(attempts, complete=answered or not paid or _never_billed(exc)),
+            **_spent(attempts, complete=all_known and (answered or _never_billed(exc))),
         ) from exc
-    return replace(result, fallback=len(attempts) > 1, **_spent(attempts))
+    return replace(result, fallback=len(attempts) > 1, **_spent(attempts, complete=all_known))
 
 
 def _spent(attempts: list[cost.CostBreakdown], complete: bool = True) -> dict:
@@ -301,16 +306,20 @@ class _DroppedStream(RuntimeError):
 
 
 def _never_billed(exc: BaseException) -> bool:
-    """True if the API answered with an error, or was never reached."""
+    """True if the API refused the request, or was never reached. An error in the
+    middle of an answer has status 200, and may have been billed."""
     import anthropic
 
     if isinstance(exc, anthropic.APITimeoutError):
         return False
-    return isinstance(exc, (anthropic.APIStatusError, anthropic.APIConnectionError))
+    if isinstance(exc, anthropic.APIStatusError):
+        return exc.status_code >= 400
+    return isinstance(exc, anthropic.APIConnectionError)
 
 
-def _final_message(client: object, kwargs: dict) -> object:
-    """Stream one request to completion, retrying once if the connection drops."""
+def _final_message(client: object, kwargs: dict) -> tuple[object, bool]:
+    """Stream one request to completion, retrying once if the connection drops.
+    Also returns False if the dropped one may have been billed."""
     import anthropic
     import httpx
 
@@ -322,13 +331,13 @@ def _final_message(client: object, kwargs: dict) -> object:
     )
     try:
         with client.messages.stream(**kwargs) as stream:
-            return stream.get_final_message()
+            return stream.get_final_message(), True
     except dropped as exc:
         log.warning("Ranking stream dropped (%r), retrying once", exc)
         first = exc
     try:
         with client.messages.stream(**kwargs) as stream:
-            return stream.get_final_message()
+            return stream.get_final_message(), _never_billed(first)
     except Exception as exc:
         if _never_billed(first):
             raise

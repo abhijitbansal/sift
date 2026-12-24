@@ -128,3 +128,15 @@ def test_locked_versions_are_at_least(package, floor):
     version = next(p["version"] for p in lock["package"] if p["name"] == package)
 
     assert tuple(int(part) for part in version.split(".")) >= floor
+
+
+def test_a_rerun_cannot_rank_on_a_used_claim_or_overwrite_an_unsaved_issue():
+    first_step = job("rank").split("    steps:\n")[1].split("\n\n")[0]
+    assert "needs.claim.outputs.attempt" in first_step and "exit 1" in first_step
+    assert "name: week-${{ github.run_attempt }}" in job("rank")
+    assert "overwrite:" not in publish_workflow()
+
+
+def test_what_the_feed_job_wrote_never_lands_in_the_checkout_that_has_the_key():
+    assert "path: ${{ runner.temp }}/prepared" in job("rank")
+    assert publish_workflow().count("enable-cache: false") == 2

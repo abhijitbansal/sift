@@ -87,11 +87,8 @@ def _age_cutoff(earlier: list[str], now: datetime) -> datetime:
 def _seen_urls(archive_dir: Path, week: str, now: datetime) -> set[str]:
     """URLs earlier weeks considered. Rebuilding ``week`` must not count its own."""
     seen = archive.seen_urls(archive_dir, now.date() - timedelta(days=SEEN_RETENTION_DAYS))
-    if week in archive.published_weeks(archive_dir):
-        own = archive.load_items(archive_dir, week)
-        if own is not None:
-            seen -= {item.url for item in own.items}
-    return seen
+    own = archive.load_items(archive_dir, week)
+    return seen - {item.url for item in own.items} if own else seen
 
 
 def gather(cfg: config_mod.Config, archive_dir: Path, week: str, now: datetime) -> Gathered:
@@ -155,11 +152,9 @@ def _previous_spend(archive_dir: Path, week: str, tries: list[dict]) -> dict:
 
 
 def _start_attempt(archive_dir: Path, week: str) -> None:
-    """Put this try on record before spending, unless the workflow already has."""
-    tries = archive.attempts(archive_dir, week)
-    if not tries or tries[-1].get("status") != "started":
-        started = {"at": _now().isoformat(), "status": "started"}
-        archive.save_attempts(archive_dir, week, [*tries, started])
+    """Put a try on record before spending. The workflow's claim does the same."""
+    started = {"at": _now().isoformat(), "status": "started"}
+    archive.save_attempts(archive_dir, week, [*archive.attempts(archive_dir, week), started])
 
 
 def _finish_attempt(archive_dir: Path, week: str, status: str, reason: str, spent) -> None:
@@ -233,11 +228,10 @@ def _week_items(week: str, stories: list[dict], gathered: Gathered) -> WeekItems
 
 
 def _publish(cfg: config_mod.Config, archive_dir: Path, gathered: Gathered) -> int:
-    """Rank and write the issue. The try is on record before the API is called."""
+    """Rank and write the issue. The try must already be on record as started."""
     from sift import rank
 
     week = gathered.week
-    _start_attempt(archive_dir, week)
     previous = _previous_spend(archive_dir, week, archive.attempts(archive_dir, week)[:-1])
     try:
         result = rank.rank_clusters(gathered.clusters, cfg, recent_stories(archive_dir, week))
@@ -327,6 +321,7 @@ def _prepare(args: argparse.Namespace, cfg: config_mod.Config) -> tuple[int, Gat
             return 0, None
         if _too_many_failures(archive_dir, week):
             return 1, None
+    recent_stories(archive_dir, week)  # a damaged earlier issue must stop us here
     gathered = gather(cfg, archive_dir, week, now)
     if not _enough_feeds(gathered.feed_results):
         log.error("Fewer than half the feeds answered; not publishing a thin issue.")
@@ -345,7 +340,10 @@ def cmd_run(args: argparse.Namespace) -> int:
         gathered = gather(cfg, archive_dir, week_id(now), now)
         return _print_dry_run(cfg, gathered, recent_stories(archive_dir, gathered.week))
     code, gathered = _prepare(args, cfg)
-    return code if gathered is None else _publish(cfg, archive_dir, gathered)
+    if gathered is None:
+        return code
+    _start_attempt(archive_dir, gathered.week)
+    return _publish(cfg, archive_dir, gathered)
 
 
 def cmd_prepare(args: argparse.Namespace) -> int:
@@ -363,6 +361,10 @@ def cmd_rank(args: argparse.Namespace) -> int:
     if _is_published(archive_dir, gathered.week):
         print(f"Week {gathered.week} is already published; nothing to do.")
         return 0
+    tries = archive.attempts(archive_dir, gathered.week)
+    if not tries or tries[-1].get("status") != "started":
+        log.error("No unused claim for week %s: run scripts/archive_branch.sh claim.", gathered.week)
+        return 1
     return _publish(config_mod.load_config(args.config), archive_dir, gathered)
 
 
@@ -487,7 +489,7 @@ def cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sift", description="Weekly AI-news digest pipeline.")
     parser.add_argument(
         "--config",
@@ -540,7 +542,11 @@ def main(argv: list[str] | None = None) -> int:
     site_parser.add_argument("--out", type=Path, help="Output directory (default: _site)")
     site_parser.set_defaults(func=cmd_site)
 
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
     setup_logging(args.config.parent / "logs")
     try:
         return args.func(args)

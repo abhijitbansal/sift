@@ -639,3 +639,44 @@ def test_two_stories_on_one_cluster_become_one(tmp_path, pipeline):
     pipeline.stories = [story("both", [0, 1], score=8), story("again", [0], score=8)]
     assert run_cli(write_cfg(tmp_path), "run") == 0
     assert [s["title"] for s in published(tmp_path)[0]["stories"]] == ["both"]
+
+
+def test_a_claim_ranks_only_once(tmp_path, pipeline):
+    cfg, half, root = write_cfg(tmp_path), tmp_path / "prepared.json", tmp_path / "archive"
+    pipeline.stories = []
+    run_cli(cfg, "prepare", "--out", str(half))
+    assert run_cli(cfg, "rank", str(half)) == 1  # no claim at all
+    archive.save_attempts(root, "2026-52", [{"status": "started"}])
+    assert [run_cli(cfg, "rank", str(half)) for _ in range(4)] == [1] * 4
+    assert len(pipeline.calls) == 1
+
+
+def test_a_killed_local_run_counts_every_time(tmp_path, pipeline, monkeypatch):
+    calls = []
+
+    def killed(*args):
+        calls.append(1)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(rank, "rank_clusters", killed)
+    for _ in range(2):
+        with pytest.raises(KeyboardInterrupt):
+            run_cli(write_cfg(tmp_path), "run")
+    assert run_cli(write_cfg(tmp_path), "run") == 1
+    assert len(calls) == 2
+
+
+def test_a_week_can_be_redone_after_its_digest_is_deleted(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    run_cli(cfg, "run")
+    (tmp_path / "archive" / "digests" / "2026-52.json").unlink()
+    assert run_cli(cfg, "run") == 0
+
+
+@pytest.mark.parametrize("old, new", [("2026-52", "../../out"), ("https://", "javascript://")])
+def test_a_tampered_prepared_file_is_refused(tmp_path, pipeline, old, new):
+    cfg, half = write_cfg(tmp_path), tmp_path / "prepared.json"
+    run_cli(cfg, "prepare", "--out", str(half))
+    half.write_text(half.read_text("utf-8").replace(old, new), "utf-8")
+    assert run_cli(cfg, "rank", str(half)) == 1
+    assert pipeline.calls == []

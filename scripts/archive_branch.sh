@@ -49,6 +49,22 @@ claim() {
   commit "chore(digest): start $week"
 }
 
+# Adds only this try's outcome, so an old run can never erase a later try.
+record_outcome() {
+  jq -e '.attempts | type == "array"' "$from/$attempts" > /dev/null || die "Bad attempts file"
+  mkdir -p attempts
+  [[ -f $attempts ]] || jq -n --arg week "$week" '{week: $week, attempts: []}' > "$attempts"
+  jq --slurpfile result "$from/$attempts" '
+    ($result[0].attempts | last) as $new
+    | def mine: .at == $new.at and .run == $new.run;
+      if $new == null then .
+      elif any(.attempts[]; mine) then
+        .attempts |= map(if mine and .status == "started" then $new else . end)
+      else .attempts += [$new] end' "$attempts" > "$attempts.new"
+  mv "$attempts.new" "$attempts"
+  git add "$attempts"
+}
+
 save() {
   local verb="record a failed try at"
   if [[ -f "$from/$digest" ]]; then
@@ -57,10 +73,10 @@ save() {
     if [[ -e $digest ]] && ! cmp --quiet "$digest" "$from/$digest"; then
       die "Week $week is already published; not replacing it."
     fi
+    copy "$items"
+    copy "$digest"
   fi
-  copy "$items"
-  copy "$digest"
-  copy "$attempts"
+  if [[ -f "$from/$attempts" ]]; then record_outcome; fi
   git diff --cached --quiet || commit "chore(digest): $verb $week"
 }
 

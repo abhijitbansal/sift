@@ -6,7 +6,9 @@ import calendar
 import html
 import logging
 import re
+import threading
 import zlib
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from time import monotonic
@@ -43,7 +45,7 @@ class UnsafeURLError(RuntimeError):
     """A feed URL (or one of its redirect hops) is non-http(s) or targets a
     private/internal host (SSRF guard)."""
 
-_TAG_RE = re.compile(r"<[^>]+>")
+_TAG_RE = re.compile(r"<[^<>]+>")  # linear even on a long run of "<"
 _WS_RE = re.compile(r"\s+")
 
 
@@ -134,12 +136,18 @@ def _decoded(raw: bytes, encoding: str, url: str) -> bytes:
         return raw
     if encoding not in ("gzip", "x-gzip"):
         raise FeedTooSlowOrLarge(f"{url} uses an encoding that was not asked for: {encoding}")
-    try:
-        body = zlib.decompressobj(wbits=31).decompress(raw, MAX_FEED_BYTES + 1)
-    except zlib.error as exc:
-        raise httpx.DecodingError(f"{url}: {exc}") from exc
-    if len(body) > MAX_FEED_BYTES:
-        raise FeedTooSlowOrLarge(url)
+    body = b""
+    while raw:  # a body may hold several gzip members
+        unpacker = zlib.decompressobj(wbits=31)
+        try:
+            body += unpacker.decompress(raw, MAX_FEED_BYTES + 1 - len(body))
+        except zlib.error as exc:
+            raise httpx.DecodingError(f"{url}: {exc}") from exc
+        if len(body) > MAX_FEED_BYTES:
+            raise FeedTooSlowOrLarge(url)
+        if not unpacker.eof:
+            raise httpx.DecodingError(f"{url}: the body was cut off")
+        raw = unpacker.unused_data.lstrip(b"\0")
     return body
 
 
@@ -246,6 +254,29 @@ def _result(feed: Feed, fetched: list[Item], count: int, now: datetime) -> FeedR
     return FeedResult(feed.name, feed.url, count, ok=True, newest=newest, live=live)
 
 
+def _within(seconds: float, work: Callable[[], list[Item]]) -> list[Item]:
+    """Run ``work``, giving up on it after ``seconds`` whatever it is stuck on: slow
+    headers, a name lookup, or parsing. The abandoned thread cannot delay exit."""
+    if seconds <= 0:
+        raise FeedTooSlowOrLarge("no time left for this feed")
+    outcome: dict = {}
+
+    def run() -> None:
+        try:
+            outcome["items"] = work()
+        except Exception as exc:
+            outcome["error"] = exc
+
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    thread.join(seconds)
+    if "error" in outcome:
+        raise outcome["error"]
+    if "items" not in outcome:
+        raise FeedTooSlowOrLarge(f"gave up after {seconds:.0f} s")
+    return outcome["items"]
+
+
 def fetch_all(feeds: tuple[Feed, ...]) -> tuple[list[Item], list[FeedResult]]:
     """Fetch every feed; a dead feed is logged and skipped, never fatal.
 
@@ -262,9 +293,10 @@ def fetch_all(feeds: tuple[Feed, ...]) -> tuple[list[Item], list[FeedResult]]:
     ) as client:
         for feed in feeds:
             try:
-                if monotonic() > budget:
-                    raise FeedTooSlowOrLarge("no time left for this feed")
-                feed_items = fetch_feed(client, feed)
+                left = budget - monotonic()
+                feed_items = _within(
+                    min(left, FEED_DEADLINE_SECONDS + 5), lambda: fetch_feed(client, feed)
+                )
                 if not feed_items:
                     # A block page or an error page answers, but is not a feed.
                     raise ValueError("no entries")

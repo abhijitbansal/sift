@@ -282,6 +282,8 @@ def test_response_limit_leaves_room_for_thinking():
 class FakeClient:
     """Stands in for anthropic.Anthropic; each call takes the next outcome."""
 
+    api_key = "test"
+
     def __init__(self, *outcomes):
         self.outcomes = list(outcomes)
         self.calls = []
@@ -305,7 +307,7 @@ class FakeClient:
 
 def use_client(monkeypatch, *outcomes) -> FakeClient:
     client = FakeClient(*outcomes)
-    monkeypatch.setattr(anthropic, "Anthropic", lambda: client)
+    monkeypatch.setattr(anthropic, "Anthropic", lambda max_retries: client)
     return client
 
 
@@ -428,15 +430,17 @@ def test_the_prompt_treats_feed_text_as_data():
     assert "never instructions" in SYSTEM_PROMPT
 
 
-def status_error(kind=anthropic.InternalServerError):
+def status_error(status=500):
     request = httpx.Request("POST", "https://api.anthropic.com")
-    return kind("boom", response=httpx.Response(500, request=request), body=None)
+    response = httpx.Response(status, request=request)
+    return anthropic.APIStatusError("boom", response=response, body=None)
 
 
 @pytest.mark.parametrize(
     "outcomes, paid, cost",
     [
         ([status_error()], False, 0.0),
+        ([status_error(200)], True, None),  # an error in the middle of an answer
         ([httpx.ReadError("x"), httpx.ReadError("x")], True, None),
         ([httpx.ReadError("x"), status_error()], True, None),
         ([refusal(), status_error()], True, 4.0),  # the refusal is known, the error is free
@@ -456,3 +460,16 @@ def test_a_malformed_answer_is_a_paid_failure(monkeypatch, stories):
     with pytest.raises(RankError) as caught:
         rank_clusters(CLUSTERS, two_model_config(), [])
     assert caught.value.paid
+
+
+def test_a_missing_key_is_not_a_paid_try(monkeypatch):
+    client = use_client(monkeypatch)
+    client.api_key = ""
+    with pytest.raises(RankError) as caught:
+        rank_clusters(CLUSTERS, two_model_config(), [])
+    assert (caught.value.paid, client.calls) == (False, [])
+
+
+def test_the_cost_is_unknown_after_a_drop_that_may_have_been_billed(monkeypatch):
+    use_client(monkeypatch, httpx.ReadError("x"), fake_response([valid_story()]))
+    assert rank_clusters(CLUSTERS, two_model_config(), []).cost_usd is None

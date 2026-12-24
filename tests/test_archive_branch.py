@@ -11,7 +11,9 @@ import pytest
 SCRIPT = Path(__file__).parents[1] / "scripts" / "archive_branch.sh"
 WEEK = "2026-52"
 DIGEST, ITEMS, ATTEMPTS = (f"{d}/{WEEK}.json" for d in ("digests", "digests/items", "attempts"))
-pytestmark = pytest.mark.skipif(not shutil.which("jq"), reason="needs jq")
+pytestmark = pytest.mark.skipif(
+    not shutil.which("jq") and not os.environ.get("CI"), reason="needs jq"
+)
 
 
 def git(where, *args):
@@ -23,7 +25,7 @@ def git(where, *args):
 
 class Branch:
     def __init__(self, root: Path):
-        self.root, self.count = root, 0
+        self.root, self.count, self.run_id = root, 0, "7"
         self.remote = root / "remote.git"
         root.mkdir(exist_ok=True)
         git(root, "init", "-q", "--bare", "-b", "archive", str(self.remote))
@@ -39,7 +41,7 @@ class Branch:
         return path
 
     def run(self, command, *args, checkout=None):
-        env = {**os.environ, "ARCHIVE_RETRY_WAIT": "0", "GITHUB_RUN_ID": "7",
+        env = {**os.environ, "ARCHIVE_RETRY_WAIT": "0", "GITHUB_RUN_ID": self.run_id,
                "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
         return subprocess.run(
             [str(SCRIPT), command, str(checkout or self.checkout()), WEEK, *map(str, args)],
@@ -125,7 +127,7 @@ def test_a_stale_checkout_still_saves_the_issue(branch):
     done = branch.result("a", digest={"n": 1}, items={"n": 1}, attempts=tries("published"))
     saved = branch.run("save", done, checkout=early)
     assert (saved.returncode, saved.stdout) == (0, "published\n")
-    assert branch.read(ATTEMPTS) == tries("published")
+    assert [a["status"] for a in branch.read(ATTEMPTS)["attempts"]] == ["started", "published"]
 
 
 def test_two_claims_from_the_same_moment_are_both_counted(branch):
@@ -153,3 +155,41 @@ def test_a_failed_try_is_saved_but_not_reported_as_published(branch):
 def test_an_incomplete_or_damaged_result_is_refused(branch, files):
     assert branch.run("save", branch.result("a", **files)).returncode != 0
     assert branch.files() == set()
+
+
+def test_saving_an_old_run_again_cannot_erase_a_later_try(branch):
+    outcomes = []
+    for run_id in ("1", "2"):
+        branch.run_id = run_id
+        assert branch.run("claim").returncode == 0
+        result = branch.read(ATTEMPTS)
+        result["attempts"][-1]["status"] = "failed"
+        outcomes.append(branch.result(run_id, attempts=result))
+        assert branch.run("save", outcomes[-1]).returncode == 0
+    before = branch.read(ATTEMPTS)
+    assert branch.run("save", outcomes[0]).returncode == 0
+    assert branch.read(ATTEMPTS) == before
+    assert [a["run"] for a in before["attempts"]] == ["1", "2"]
+    assert branch.run("claim").returncode == 1
+
+
+def test_an_outcome_replaces_its_own_claim(branch):
+    branch.run("claim")
+    result = branch.read(ATTEMPTS)
+    result["attempts"][-1]["status"] = "unpaid"
+    assert branch.run("save", branch.result("a", attempts=result)).returncode == 0
+    assert branch.read(ATTEMPTS) == result
+
+
+def test_items_without_an_issue_are_not_saved(branch):
+    assert branch.run("save", branch.result("a", items={"n": 1})).returncode == 0
+    assert branch.files() == set()
+
+
+def test_a_commit_that_fails_is_a_failure(branch):
+    checkout = branch.checkout()
+    hook = checkout / ".git" / "hooks" / "pre-commit"
+    hook.parent.mkdir(exist_ok=True)
+    hook.write_text("#!/bin/sh\nexit 1\n")
+    hook.chmod(0o755)
+    assert branch.run("claim", checkout=checkout).returncode != 0

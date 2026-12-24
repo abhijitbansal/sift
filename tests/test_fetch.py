@@ -3,6 +3,8 @@
 from datetime import datetime, timezone
 
 import gzip
+import threading
+from time import monotonic
 import feedparser
 import httpx
 import pytest
@@ -420,3 +422,27 @@ def test_a_failed_day_of_papers_does_not_hide_the_other_days(no_dns):
     answers = iter([httpx.Response(500), httpx.Response(200, json=[{"paper": paper}])])
     feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", pages=2)
     assert [i.title for i in fetch.fetch_feed(_client(lambda r: next(answers)), feed)] == ["Good"]
+
+
+def test_a_cut_off_body_is_refused_and_several_members_are_joined(no_dns):
+    whole = gzip.compress(b"hello " * 1000)
+    with pytest.raises(httpx.DecodingError):
+        fetch._fetch_url(_gzipped(whole[: len(whole) // 2]), "https://example.com/")
+    two = gzip.compress(b"a") + gzip.compress(b"b")
+    assert fetch._fetch_url(_gzipped(two), "https://example.com/").content == b"ab"
+
+
+def test_a_feed_that_hangs_is_abandoned(monkeypatch):
+    release = threading.Event()
+    monkeypatch.setattr(fetch, "FEED_DEADLINE_SECONDS", -4.9)  # 0.1 s with the grace
+    monkeypatch.setattr(fetch, "fetch_feed", lambda client, feed: release.wait(20))
+    started = monotonic()
+    _, results = fetch.fetch_all((Feed("Stuck", "https://a"),))
+    release.set()
+    assert results[0].ok is False and monotonic() - started < 5
+
+
+def test_stripping_tags_is_quick_on_hostile_text():
+    started = monotonic()
+    fetch.strip_html("<" * 1_000_000)
+    assert monotonic() - started < 5
