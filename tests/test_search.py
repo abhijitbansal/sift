@@ -52,7 +52,11 @@ def test_the_index_is_published_and_the_archive_page_loads_it(tmp_path):
 
 def test_a_hostile_headline_is_escaped_on_every_page(tmp_path):
     seed_week(tmp_path, "2026-26", stories=[story(HOSTILE, summary=HOSTILE)])
-    seed_week(tmp_path, "2026-27", stories=[story(HOSTILE, continues="2026-26#1")])
+    seed_week(
+        tmp_path,
+        "2026-27",
+        stories=[story(HOSTILE, continues="2026-26#1", category=f'x">{HOSTILE}')],
+    )
 
     out = build(tmp_path)
 
