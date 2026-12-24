@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import math
 import random
+from html import escape
 
 from sift.theme import (
     FACE_DARKEN_LEFT,
@@ -201,7 +202,7 @@ def _svg(width: int, height: int, label: str, body: str, defs: str = "") -> str:
     defs_block = f"<defs>{defs}</defs>" if defs else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="{width}" height="{height}" role="img" aria-label="{label}">'
+        f'width="{width}" height="{height}" role="img" aria-label="{escape(label)}">'
         f"{defs_block}{body}</svg>"
     )
 

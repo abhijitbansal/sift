@@ -13,6 +13,9 @@ from html import escape
 from urllib.parse import urljoin
 
 
+TAGLINE = "The week in AI, published on Sundays"
+
+
 def abs_url(base: str, rel: str) -> str:
     """Absolute URL for a site-relative path against a trailing-slash base.
 
