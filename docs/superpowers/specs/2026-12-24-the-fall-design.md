@@ -1,6 +1,6 @@
 # Sift v3, "the fall": design
 
-Status: awaiting approval. Date: 2026-12-24.
+Status: approved 2026-12-24 (3D scene, $5 test budget). Date: 2026-12-24.
 
 ## Why
 

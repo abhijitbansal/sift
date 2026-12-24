@@ -11,5 +11,9 @@ htmlcov/
 sift.db
 logs/
 
+# The archive branch is checked out here; the site is built into _site/
+/archive/
+/_site/
+
 # Local scratch (manual-test checklists, throwaway artifacts)
 .scratch/
