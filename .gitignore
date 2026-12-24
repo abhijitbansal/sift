@@ -17,3 +17,6 @@ logs/
 
 # Local scratch (manual-test checklists, throwaway artifacts)
 .scratch/
+
+# Only needed to rebuild the 3D scene
+/scene/node_modules/

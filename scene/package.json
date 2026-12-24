@@ -1,0 +1,13 @@
+{
+  "name": "sift-scene",
+  "private": true,
+  "type": "module",
+  "description": "Source of the home page's 3D scene. The built file is committed; the weekly job never runs npm.",
+  "scripts": {
+    "build": "esbuild fall.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outfile=../src/sift/web/fall.bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
