@@ -78,9 +78,14 @@ def load_items(archive: Path, week: str) -> WeekItems | None:
     raw = _read_json(path)
     try:
         items = tuple(ItemRecord(**item) for item in raw.pop("items"))
-        return WeekItems(items=items, **raw)
+        loaded = WeekItems(items=items, **raw)
     except (KeyError, TypeError) as exc:
         raise ArchiveError(f"{path} does not match the items format: {exc}") from exc
+    if loaded.week != week:
+        raise ArchiveError(f"{path} is for week {loaded.week}")
+    if not all(isinstance(text, str) for item in items for text in (item.title, item.url)):
+        raise ArchiveError(f"{path} has an item without a title or URL")
+    return loaded
 
 
 def write_week(archive: Path, digest: dict, items: WeekItems) -> None:
@@ -89,6 +94,27 @@ def write_week(archive: Path, digest: dict, items: WeekItems) -> None:
         raise ValueError(f"digest is for {digest['week']}, items are for {items.week}")
     _write_json(_items_path(archive, items.week), asdict(items))
     _write_json(_digest_path(archive, items.week), digest)
+
+
+def _attempts_path(archive: Path, week: str) -> Path:
+    return archive / "attempts" / f"{week}.json"
+
+
+def failed_runs(archive: Path, week: str) -> list[dict]:
+    """Runs of ``week`` that paid for an answer but published nothing."""
+    path = _attempts_path(archive, week)
+    if not path.exists():
+        return []
+    failed = _read_json(path).get("failed")
+    if not isinstance(failed, list) or not all(isinstance(run, dict) for run in failed):
+        raise ArchiveError(f"{path} has no list of failed runs")
+    return failed
+
+
+def record_failed_run(archive: Path, week: str, run: dict) -> None:
+    """Remember a paid failure, so retries can be capped and its cost reported."""
+    failed = [*failed_runs(archive, week), run]
+    _write_json(_attempts_path(archive, week), {"week": week, "failed": failed})
 
 
 def seen_urls(archive: Path, since: date) -> set[str]:

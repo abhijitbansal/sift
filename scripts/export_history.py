@@ -2,7 +2,8 @@
 
 usage: uv run python scripts/export_history.py <publishing-clone> <archive-dir>
 
-Reads the database read-only and changes nothing in the publishing clone.
+Reads the database read-only and changes nothing in the publishing clone. Weeks
+already in the archive are left alone, so it is safe to run again.
 """
 
 from __future__ import annotations
@@ -31,6 +32,8 @@ def export(clone: Path, out: Path) -> None:
     ).fetchall()
     total = 0
     unmatched = 0
+    done = set(archive.published_weeks(out))
+    runs = [run for run in runs if run[0] not in done]
     for week, model, tokens_in, tokens_out, cost in runs:
         path = clone / "docs" / "digests" / f"{week}.json"
         digest = json.loads(path.read_text(encoding="utf-8"))

@@ -24,7 +24,7 @@ from sift.weeks import week_end, week_range
 # The seven pipeline steps, drawn by sift.iso.
 PIPELINE_STEPS = (
     ("fetch", "Fetch", "Read every configured RSS and Atom feed. A dead or slow feed is logged and skipped; it never stops the run.", "fetch.py", False),
-    ("filter", "Filter", "Drop anything already considered for an earlier issue, and anything older than the last one published (at most 21 days).", "archive.py", False),
+    ("filter", "Filter", "Drop anything already considered for an earlier issue, and anything more than a week older than the last issue.", "archive.py", False),
     ("dedup", "Dedup", "Group near-identical headlines by string similarity, so one story carried by five feeds arrives as one.", "dedup.py", False),
     ("rank", "Rank", "One Claude call merges what covers the same event, picks the stories, scores and summarises them, and flags claims without a primary source.", "rank.py", True),
     ("weight", "Weight & cut", "Apply each feed's trust weight, drop weak scores and keep the top stories.", "filters.py", False),

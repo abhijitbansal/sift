@@ -265,8 +265,10 @@ function mount(section, data) {
   function watchSpeed(now) {
     const elapsed = now - previous;
     previous = now;
-    if (elapsed > 250) return true; // a pause, not a slow frame
-    slow = clamp(slow + (elapsed > SLOW_FRAME_MS * 1.15 ? 1 : -1), 0, 45);
+    // One long gap is a pause, such as a hidden tab; a run of them is a device
+    // drawing a few frames a second.
+    const penalty = elapsed > 250 ? 12 : elapsed > SLOW_FRAME_MS * 1.15 ? 1 : -1;
+    slow = clamp(slow + penalty, 0, 45);
     if (slow < 45) return true;
     slow = 0;
     if (ratio > 1) {
@@ -333,9 +335,14 @@ function mount(section, data) {
   canvas.addEventListener('webglcontextlost', stop, { signal });
   themeWatch.observe(document.documentElement, { attributeFilter: ['data-theme'] });
 
-  resize();
-  paint();
-  draw(progress());
+  try {
+    resize();
+    paint();
+    draw(progress());
+  } catch (error) {
+    stop();
+    throw error;
+  }
   section.classList.add('is-ready');
   observer.observe(section);
 }

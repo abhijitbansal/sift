@@ -28,7 +28,8 @@ class Feed:
     max_items: int | None = None
     # Keep only items whose title or summary has one of these, as whole words.
     include: tuple[str, ...] = ()
-    # How many WordPress-style pages (?paged=N) to read, for feeds holding only a day.
+    # How many pages to read, for feeds holding only a day: WordPress-style
+    # (?paged=N), or one per day for papers (?date=...).
     pages: int = 1
     # "hf_papers" reads Hugging Face's daily papers JSON, most upvoted first.
     format: str = "rss"

@@ -11,8 +11,8 @@ archive with search and storylines, an RSS feed and a JSON API.
 ## How it works
 
 1. **Fetch** every configured feed. A dead feed is logged and skipped.
-2. **Filter** out anything already considered, or older than the last published
-   issue (at most 21 days).
+2. **Filter** out anything already considered, or more than a week older than the
+   last published issue (at most 21 days back).
 3. **Dedup** near-identical headlines by string similarity.
 4. **Rank** with one Claude call. A refusal is tried once on a fallback model,
    and the issue records which model answered.
@@ -20,8 +20,9 @@ archive with search and storylines, an RSS feed and a JSON API.
 
 On GitHub Actions the job runs on Sunday at 10:17 UTC and retries at 13:17,
 17:17, 22:17 and Monday 10:17. A week that is already published is left alone.
-If every attempt fails the workflow opens a GitHub issue, and the week shows as
-a gap on the site.
+A run stops without publishing if fewer than half the feeds answer, and after two
+paid runs of the same week have failed. If Monday's attempt fails the workflow
+opens a GitHub issue. A week with no issue shows as a gap on the site.
 
 Each issue is saved as `digests/<week>.json` and `digests/items/<week>.json`.
 The workflow commits them to the repository's `archive` branch; a local run
@@ -36,9 +37,10 @@ Each run makes a billed Claude API call on your own key.
    feeds, `interest_profile` and `site_url`.
 2. Add a repository secret named `ANTHROPIC_API_KEY`.
 3. Add a repository variable named `SIFT_PUBLISH` with the value `on`.
-4. In the Pages settings, set the source to GitHub Actions.
+4. In the Pages settings, set the source to GitHub Actions, and enable workflows on
+   the Actions tab (GitHub turns them off in a new fork).
 5. Create an empty branch for your issues: `git switch --orphan archive && git commit
-   --allow-empty -m "Start the archive" && git push origin archive`.
+   --allow-empty -m "Start the archive" && git push origin archive && git switch main`.
 6. Run the publish workflow once by hand from the Actions tab.
 
 ## Run it locally
@@ -75,8 +77,8 @@ All in `config.toml`:
 
 ## Email (optional)
 
-Set `[email] enabled = true` in `config.toml` and provide the SMTP password as
-`SIFT_SMTP_PASSWORD`.
+For local runs only: set `[email] enabled = true` in `config.toml` and provide the
+SMTP password as `SIFT_SMTP_PASSWORD`. The workflow does not pass that password.
 
 ## JSON API
 

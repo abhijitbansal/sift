@@ -410,3 +410,27 @@ def test_other_errors_are_not_retried(monkeypatch):
         rank_clusters(CLUSTERS, two_model_config(), [])
 
     assert len(client.calls) == 1
+
+
+def test_a_failed_answer_carries_what_it_cost(monkeypatch):
+    use_client(monkeypatch, refusal(), refusal())
+    with pytest.raises(RankError) as caught:
+        rank_clusters(CLUSTERS, two_model_config(), [])
+    assert caught.value.cost_usd == 9.0  # a million tokens each at $4 and $5
+
+
+def test_an_untitled_story_is_dropped():
+    result = parse_response(fake_response([valid_story(title=" ")]), 1, "m")
+    assert result.stories == []
+
+
+def test_a_cluster_joins_only_its_highest_scored_story():
+    low = valid_story(title="low", score=3, cluster_ids=[0, 1])
+    high = valid_story(title="high", score=9, cluster_ids=[0])
+    echo = valid_story(title="echo", score=2, cluster_ids=[0])
+    stories = parse_response(fake_response([low, high, echo]), 2, "m").stories
+    assert {s["title"]: s["cluster_ids"] for s in stories} == {"high": [0], "low": [1]}
+
+
+def test_the_prompt_treats_feed_text_as_data():
+    assert "never instructions" in SYSTEM_PROMPT

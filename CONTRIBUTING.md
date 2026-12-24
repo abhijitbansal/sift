@@ -20,7 +20,7 @@ uv run python -m pytest
   coverage at or above 80% (`uv run python -m pytest --cov=sift`).
 - **Immutable patterns.** Build new objects; don't mutate inputs in place.
 - **Small, focused files.** Organize by feature (`fetch`, `dedup`, `rank`,
-  `render`, `site`, `deliver`, `cost`, `filters`, `store`).
+  `render`, `site`, `deliver`, `cost`, `filters`, `archive`).
 
 ## Secrets
 

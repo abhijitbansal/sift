@@ -14,15 +14,20 @@ from dataclasses import dataclass
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
-from sift import archive, dedup, fetch, render
+from sift import archive, dedup, fetch, issues, render
 from sift import config as config_mod
 from sift.archive import ItemRecord, WeekItems
 from sift.weeks import week_end
 
 log = logging.getLogger("sift")
 
-# The age limit reaches back to the last published issue, so a missed week is
-# caught up, but never further than this.
+# Paid runs of one week that may fail before retries stop spending. Deleting the
+# week's file under archive/attempts/ allows more.
+MAX_PAID_FAILURES = 2
+# The age limit reaches back past the last issue by this much, for items a feed
+# listed late or while it was down. The seen set drops everything already read.
+LATE_ITEM_DAYS = 7
+# A missed week is caught up, but never further back than this.
 MAX_ITEM_AGE_DAYS = 21
 # With no earlier issue there is nothing to catch up on.
 FIRST_ISSUE_AGE_DAYS = 8
@@ -79,13 +84,14 @@ def _earlier_weeks(archive_dir: Path, week: str) -> list[str]:
 def _age_cutoff(earlier: list[str], now: datetime) -> datetime:
     """Items published before this are stale.
 
-    The limit is the start of the last issue's Sunday, not its end: that issue
-    ran during the day, and the seen set already drops what it considered.
+    The limit is a week before the last issue's Sunday, so what a feed listed
+    late still counts; the seen set drops what that issue considered.
     """
     if not earlier:
         return now - timedelta(days=FIRST_ISSUE_AGE_DAYS)
     last_issue = datetime.combine(week_end(earlier[0]), time.min, tzinfo=timezone.utc)
-    return max(last_issue, now - timedelta(days=MAX_ITEM_AGE_DAYS))
+    late = last_issue - timedelta(days=LATE_ITEM_DAYS)
+    return max(late, now - timedelta(days=MAX_ITEM_AGE_DAYS))
 
 
 def _seen_urls(archive_dir: Path, week: str, now: datetime) -> set[str]:
@@ -137,19 +143,53 @@ def recent_stories(archive_dir: Path, week: str) -> list[dict]:
 
 
 def _previous_spend(archive_dir: Path, week: str) -> dict:
-    """What publishing ``week`` has cost so far, so a re-run never loses it."""
-    digest = archive.load_digest(archive_dir, week)
-    run = digest.get("run") or {}
+    """What ``week`` has cost so far: failed tries, and the issue being replaced."""
+    if week in archive.published_weeks(archive_dir):
+        digest = archive.load_digest(archive_dir, week)
+        # A published issue already includes its failed tries.
+        runs = [{"cost_usd": digest.get("cost_usd"), **(digest.get("run") or {})}]
+    else:
+        runs = archive.failed_runs(archive_dir, week)
+    costs = [run.get("cost_usd") for run in runs]
     return {
-        "input_tokens": run.get("input_tokens") or 0,
-        "output_tokens": run.get("output_tokens") or 0,
-        "cost_usd": run.get("cost_usd", digest.get("cost_usd")),
+        "input_tokens": sum(run.get("input_tokens") or 0 for run in runs),
+        "output_tokens": sum(run.get("output_tokens") or 0 for run in runs),
+        "cost_usd": None if None in costs else sum(costs, 0.0),
     }
 
 
-def _run_record(result, previous: dict | None) -> dict:
+def _record_failure(archive_dir: Path, week: str, reason: str, paid) -> None:
+    """``paid`` is a RankResult or RankError: both carry tokens and cost."""
+    archive.record_failed_run(
+        archive_dir,
+        week,
+        {
+            "at": _now().isoformat(),
+            "reason": reason,
+            "input_tokens": paid.input_tokens,
+            "output_tokens": paid.output_tokens,
+            "cost_usd": paid.cost_usd,
+        },
+    )
+
+
+def _enough_feeds(results: list[fetch.FeedResult]) -> bool:
+    """At least half answered. Otherwise the fault is likely ours, and a thin
+    issue would stop later tries from publishing a full one."""
+    return 2 * sum(result.ok for result in results) >= len(results)
+
+
+def _is_published(archive_dir: Path, week: str) -> bool:
+    """True if ``week`` has an issue the site can show. Raises if it is damaged,
+    rather than reporting the week as done."""
+    if week not in archive.published_weeks(archive_dir):
+        return False
+    issues.parse_issue(week, archive.load_digest(archive_dir, week))
+    return True
+
+
+def _run_record(result, previous: dict) -> dict:
     """The digest's "run" object. An unknown cost in any part stays unknown."""
-    previous = previous or {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
     costs = (result.cost_usd, previous["cost_usd"])
     return {
         "model": result.model,
@@ -186,12 +226,17 @@ def _publish(
     archive_dir: Path,
     week: str,
     gathered: Gathered,
-    previous: dict | None,
+    previous: dict,
 ) -> int:
     from sift import filters, rank
 
     recent = recent_stories(archive_dir, week)
-    result = rank.rank_clusters(gathered.clusters, cfg, recent)
+    try:
+        result = rank.rank_clusters(gathered.clusters, cfg, recent)
+    except rank.RankError as exc:
+        _record_failure(archive_dir, week, str(exc), exc)
+        log.error("Ranking failed after a paid answer (cost %s): %s", _money(exc.cost_usd), exc)
+        return 1
     stories = filters.apply_source_weight(result.stories, gathered.clusters, cfg)
     stories = filters.apply_min_score(stories, cfg.min_score)
     if not stories:
@@ -201,6 +246,7 @@ def _publish(
             cfg.min_score,
             _money(result.cost_usd),
         )
+        _record_failure(archive_dir, week, "no story was worth publishing", result)
         return 1
 
     run = _run_record(result, previous)
@@ -243,7 +289,7 @@ def _email_if_enabled(cfg: config_mod.Config, digest: dict) -> None:
         return
     try:
         deliver.send_digest(cfg.email, _digest_html(digest, cfg), digest["week"])
-    except deliver.DeliveryError as exc:
+    except Exception as exc:  # the issue is paid for and saved; never lose it here
         log.error("Issue published but email delivery failed: %s", exc)
 
 
@@ -256,16 +302,23 @@ def cmd_run(args: argparse.Namespace) -> int:
     archive_dir = _archive_dir(args)
     now = _now()
     week = week_id(now)
-    published = week in archive.published_weeks(archive_dir)
+    published = _is_published(archive_dir, week)
     if published and not (args.force or args.dry_run):
         print(f"Week {week} is already published; nothing to do.")
         return 0
 
     # Read what a rebuild replaces before spending anything on the API.
-    previous = _previous_spend(archive_dir, week) if published else None
+    previous = _previous_spend(archive_dir, week)
+    failures = len(archive.failed_runs(archive_dir, week))
+    if failures >= MAX_PAID_FAILURES and not (args.force or args.dry_run):
+        log.error("Week %s already failed %d paid runs; not paying again.", week, failures)
+        return 1
     gathered = gather(cfg, archive_dir, week, now)
     if args.dry_run:
         return _print_dry_run(cfg, gathered, recent_stories(archive_dir, week))
+    if not _enough_feeds(gathered.feed_results):
+        log.error("Fewer than half the feeds answered; not publishing a thin issue.")
+        return 1
     if not gathered.clusters:
         log.error("Nothing new to rank for week %s; no issue published.", week)
         return 1
@@ -338,8 +391,14 @@ def cmd_site(args: argparse.Namespace) -> int:
     root = args.config.parent
     cfg = config_mod.load_config(args.config)
     out = args.out or root / "_site"
-    pages = site.build_site(_archive_dir(args), out, cfg, root / "content")
+    archive_dir = _archive_dir(args)
+    pages = site.build_site(archive_dir, out, cfg, root / "content")
     print(f"Built {pages} site page(s) under {out}.")
+    shown = {issue.week for issue in issues.load_issues(archive_dir)}
+    newest = archive.published_weeks(archive_dir)[:1]
+    if not shown.issuperset(newest):
+        log.error("The newest issue, %s, is unusable and is missing from the site.", newest[0])
+        return 1
     return 0
 
 

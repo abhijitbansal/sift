@@ -49,6 +49,11 @@ def display_domain(url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
+# A public-looking address that is only reachable inside Azure, where GitHub's
+# runners live.
+_AZURE_WIRE_SERVER = ipaddress.ip_address("168.63.129.16")
+
+
 def is_safe_fetch_target(url: str) -> bool:
     """http(s) scheme AND host does not resolve to a private/internal address.
 
@@ -75,6 +80,8 @@ def is_safe_fetch_target(url: str) -> bool:
             or ip.is_reserved
             or ip.is_multicast
             or ip.is_unspecified
+            or not ip.is_global  # includes carrier-grade NAT, 100.64.0.0/10
+            or ip == _AZURE_WIRE_SERVER
         ):
             return False
     return True

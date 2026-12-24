@@ -106,3 +106,19 @@ def test_files_are_stable_json_with_a_trailing_newline(tmp_path):
     text = (tmp_path / "digests" / "items" / "2026-51.json").read_text()
     assert text.endswith("}\n")
     assert json.loads(text)["items"][0]["story"] == 1
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        {"week": "2026-01", "items": []},
+        {"week": "2026-51", "items": [dict.fromkeys(
+            ("title", "url", "source", "published", "cluster", "story"))]},
+    ],
+)
+def test_items_that_would_blank_the_memory_are_refused(tmp_path, raw):
+    path = tmp_path / "digests" / "items" / "2026-51.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    with pytest.raises(archive.ArchiveError):
+        archive.load_items(tmp_path, "2026-51")

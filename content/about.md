@@ -21,9 +21,10 @@ is ordinary code.
 
 **Schedule.** GitHub Actions runs on Sunday at 10:17 UTC and tries again at
 13:17, 17:17, 22:17 and on Monday at 10:17. A run stops at once if the week is
-already published. If every attempt fails, the workflow opens a GitHub issue.
-The next issue then reaches back to the last one published, up to 21 days, so
-the news is carried forward. The missed week still shows as a gap. GitHub can
+already published, if fewer than half the feeds answer, or if two paid runs of
+that week have failed. If the last attempt fails, the workflow opens a GitHub
+issue. The next issue then reaches back up to 21 days, as far as each feed still
+lists its older items. The missed week still shows as a gap. GitHub can
 start scheduled runs late.
 
 **Storage.** Each week is saved as JSON on the repository's `archive` branch:
@@ -57,9 +58,10 @@ To publish from your own fork:
 1. Edit `config.toml`: your feeds, your `interest_profile` and your `site_url`.
 2. Add a repository secret named `ANTHROPIC_API_KEY`.
 3. Add a repository variable named `SIFT_PUBLISH` with the value `on`.
-4. In the Pages settings, set the source to GitHub Actions.
+4. In the Pages settings, set the source to GitHub Actions, and enable workflows on
+   the Actions tab (GitHub turns them off in a new fork).
 5. Create an empty branch for your issues: `git switch --orphan archive && git commit
-   --allow-empty -m "Start the archive" && git push origin archive`.
+   --allow-empty -m "Start the archive" && git push origin archive && git switch main`.
 6. Run the publish workflow once by hand from the Actions tab.
 
 To try it on your own machine, with [uv](https://docs.astral.sh/uv/) and

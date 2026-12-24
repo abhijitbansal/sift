@@ -164,8 +164,8 @@ def test_monday_after_a_failed_sunday_publishes_the_week_that_ended(
 @pytest.mark.parametrize(
     "last_week, days_old, kept",
     [
-        ("2026-51", 7, True),    # published on last issue's Sunday, after the run
-        ("2026-51", 8, False),   # before it
+        ("2026-51", 13, True),   # the week before last issue: a late or failed feed
+        ("2026-51", 15, False),  # older than that
         ("2026-49", 20, True),   # three issues ago: the gap is caught up
         ("2026-45", 20, True),   # long gap: still only 21 days back
         ("2026-45", 22, False),
@@ -173,7 +173,7 @@ def test_monday_after_a_failed_sunday_publishes_the_week_that_ended(
         (None, 9, False),
     ],
 )
-def test_age_limit_is_the_last_issue_at_most_21_days_back(
+def test_age_limit_is_a_week_before_the_last_issue_at_most_21_days_back(
     tmp_path, pipeline, last_week, days_old, kept
 ):
     cfg = write_cfg(tmp_path)
@@ -469,3 +469,104 @@ def test_add_command_appends_a_valid_feed(tmp_path, monkeypatch):
     assert run_cli(cfg, "add", "https://new.example.com/feed") == 0
 
     assert 'name = "New Blog"' in cfg.read_text(encoding="utf-8")
+
+
+# --- the unattended job ----------------------------------------------------
+
+
+def attempts(root, week="2026-52"):
+    return archive.failed_runs(root / "archive", week)
+
+
+def test_a_paid_run_with_nothing_to_publish_is_recorded(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    pipeline.stories = []
+
+    assert run_cli(cfg, "run") == 1
+
+    assert archive.published_weeks(tmp_path / "archive") == []
+    assert [a["cost_usd"] for a in attempts(tmp_path)] == [0.25]
+
+
+def test_two_paid_failures_stop_further_spending(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    pipeline.stories = []
+
+    assert [run_cli(cfg, "run") for _ in range(4)] == [1, 1, 1, 1]
+
+    assert len(pipeline.calls) == 2
+
+
+def test_an_unusable_answer_is_recorded_with_its_cost(tmp_path, pipeline, monkeypatch):
+    def refuse(*args):
+        raise rank.RankError("refused", input_tokens=10, output_tokens=5, cost_usd=0.1)
+
+    monkeypatch.setattr(rank, "rank_clusters", refuse)
+
+    assert run_cli(write_cfg(tmp_path), "run") == 1
+
+    assert attempts(tmp_path)[0]["cost_usd"] == 0.1
+    assert "refused" in attempts(tmp_path)[0]["reason"]
+
+
+def test_an_error_before_any_answer_is_not_counted_as_paid(tmp_path, pipeline, monkeypatch):
+    def drop(*args):
+        raise ConnectionError("no route")
+
+    monkeypatch.setattr(rank, "rank_clusters", drop)
+
+    assert run_cli(write_cfg(tmp_path), "run") == 1
+    assert attempts(tmp_path) == []
+
+
+def test_the_issue_reports_what_its_failed_tries_cost(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    pipeline.stories = []
+    run_cli(cfg, "run")
+    pipeline.stories = None
+
+    assert run_cli(cfg, "run") == 0
+
+    digest, _ = published(tmp_path)
+    assert digest["run"]["cost_usd"] == digest["cost_usd"] == 0.5
+
+
+@pytest.mark.parametrize("ok, code, calls", [(1, 1, 0), (2, 0, 1)])
+def test_a_run_needs_at_least_half_its_feeds(tmp_path, pipeline, ok, code, calls):
+    pipeline.results = [
+        fetch.FeedResult(f"F{n}", f"https://f/{n}", 1, ok=n < ok) for n in range(4)
+    ]
+
+    assert run_cli(write_cfg(tmp_path), "run") == code
+
+    assert len(pipeline.calls) == calls
+
+
+def test_a_damaged_issue_is_not_taken_for_published(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    run_cli(cfg, "run")
+    (tmp_path / "archive" / "digests" / "2026-52.json").write_text('{"week": "2026', "utf-8")
+
+    assert run_cli(cfg, "run") == 1
+
+    assert len(pipeline.calls) == 1
+
+
+def test_the_site_build_fails_if_the_newest_issue_is_unusable(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    seed_week(tmp_path, "2026-51")
+    assert run_cli(cfg, "site") == 0
+    seed_week(tmp_path, "2026-52", titles=("",))
+
+    assert run_cli(cfg, "site") == 1
+
+
+def test_any_email_error_keeps_the_issue(tmp_path, pipeline, monkeypatch):
+    from sift import deliver
+
+    def boom(*args):
+        raise ValueError("bad header")
+
+    monkeypatch.setattr(deliver, "send_digest", boom)
+
+    assert run_cli(write_cfg(tmp_path, extra=EMAIL_BLOCK), "run") == 0

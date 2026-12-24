@@ -7,7 +7,8 @@ import html
 import logging
 import re
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from time import monotonic
 from urllib.parse import quote
 
 import feedparser
@@ -22,10 +23,17 @@ FETCH_TIMEOUT_SECONDS = 30.0
 USER_AGENT = "sift/0.1 (personal RSS digest)"
 SUMMARY_MAX_CHARS = 500
 MAX_REDIRECTS = 5
+# Limits for one page of one feed. The timeout above only bounds each read.
+FEED_DEADLINE_SECONDS = 60.0
+MAX_FEED_BYTES = 25_000_000
 # A feed counts as live only if it published something this recently.
 LIVE_WINDOW_DAYS = 45
 # arXiv's API links carry a version and plain http; history stores the bare form.
 _ARXIV_ABS_RE = re.compile(r"https?://(?:export\.)?arxiv\.org/abs/(.+?)(?:v\d+)?")
+
+
+class FeedTooSlowOrLarge(RuntimeError):
+    """A feed passed the size or time limit for one page."""
 
 
 class UnsafeURLError(RuntimeError):
@@ -90,16 +98,24 @@ def parse_entry(entry: dict, source: str) -> Item | None:
 def _fetch_url(client: httpx.Client, url: str) -> httpx.Response:
     """GET ``url``, manually following redirects so EVERY hop's host is
     re-validated against the SSRF allowlist. The client must be created with
-    ``follow_redirects=False`` so each redirect surfaces here."""
-    current = url
+    ``follow_redirects=False`` so each redirect surfaces here. The body is read
+    under a size and time limit, so one feed cannot use up the whole run."""
+    current, deadline = url, monotonic() + FEED_DEADLINE_SECONDS
     for _ in range(MAX_REDIRECTS + 1):
         if not is_safe_fetch_target(current):
             raise UnsafeURLError(current)
-        response = client.get(current)
-        if response.is_redirect and response.next_request is not None:
-            current = str(response.next_request.url)
-            continue
-        return response
+        with client.stream("GET", current) as response:
+            if response.is_redirect and response.next_request is not None:
+                current = str(response.next_request.url)
+                continue
+            body = bytearray()
+            for chunk in response.iter_bytes():
+                body += chunk
+                if len(body) > MAX_FEED_BYTES or monotonic() > deadline:
+                    raise FeedTooSlowOrLarge(current)
+            return httpx.Response(
+                response.status_code, content=bytes(body), request=response.request
+            )
     raise UnsafeURLError(f"too many redirects starting at {url}")
 
 
@@ -109,19 +125,34 @@ def _get(client: httpx.Client, url: str) -> httpx.Response:
     return response
 
 
-def fetch_feed(client: httpx.Client, feed: Feed) -> list[Item]:
-    response = _get(client, feed.url)
+def _page_url(feed: Feed, page: int, today: date) -> str:
+    """Page 1 is the feed itself; papers have one page per day instead."""
     if feed.format == "hf_papers":
-        return _parse_papers(response.json(), feed.name)
-    items = _parse_feed(response, feed)
-    for page in range(2, feed.pages + 1):
+        params = {"date": (today - timedelta(days=page - 1)).isoformat()}
+    elif page > 1:
+        params = {"paged": page}
+    else:
+        return feed.url
+    return str(httpx.URL(feed.url).copy_merge_params(params))
+
+
+def fetch_feed(client: httpx.Client, feed: Feed) -> list[Item]:
+    today = datetime.now(timezone.utc).date()
+    papers: list = []
+    items: list[Item] = []
+    for page in range(1, feed.pages + 1):
         try:
-            more = _get(client, str(httpx.URL(feed.url).copy_merge_params({"paged": page})))
-        except httpx.HTTPError as exc:
+            response = _get(client, _page_url(feed, page, today))
+        except (httpx.HTTPError, UnsafeURLError, FeedTooSlowOrLarge) as exc:
+            if page == 1:
+                raise
             log.warning("Stopped at page %d of %s: %s", page, feed.name, exc)
             break
-        items += _parse_feed(more, feed)
-    return items
+        if feed.format == "hf_papers":
+            papers += response.json()
+        else:
+            items += _parse_feed(response, feed)
+    return items or _parse_papers(papers, feed.name)
 
 
 def _parse_feed(response: httpx.Response, feed: Feed) -> list[Item]:
@@ -129,21 +160,31 @@ def _parse_feed(response: httpx.Response, feed: Feed) -> list[Item]:
     return [item for entry in parsed.entries if (item := parse_entry(entry, feed.name))]
 
 
-def _parse_papers(entries: list[dict], source: str) -> list[Item]:
-    """Hugging Face's daily papers, most upvoted first, linked to arXiv."""
-    papers = [entry.get("paper") or {} for entry in entries]
-    papers = [p for p in papers if p.get("id") and p.get("title") and p.get("submittedOnDailyAt")]
-    papers.sort(key=lambda paper: paper.get("upvotes") or 0, reverse=True)
-    return [
-        Item(
+def _parse_paper(entry: object, source: str) -> tuple[int, Item] | None:
+    """One Hugging Face paper with its votes, or None if a field is unusable."""
+    try:
+        paper = entry["paper"]
+        published = datetime.fromisoformat(paper["submittedOnDailyAt"])
+        if published.tzinfo is None:
+            published = published.replace(tzinfo=timezone.utc)
+        item = Item(
             title=strip_html(str(paper["title"])),
             url=f"https://arxiv.org/abs/{quote(str(paper['id']), safe='')}",
             source=source,
-            published=datetime.fromisoformat(paper["submittedOnDailyAt"]).astimezone(timezone.utc),
+            published=published.astimezone(timezone.utc),
             summary=strip_html(str(paper.get("summary") or ""))[:SUMMARY_MAX_CHARS],
         )
-        for paper in papers
-    ]
+        return int(paper.get("upvotes") or 0), item
+    except (KeyError, TypeError, ValueError) as exc:
+        log.warning("Dropping a malformed paper from %s: %r", source, exc)
+        return None
+
+
+def _parse_papers(entries: list, source: str) -> list[Item]:
+    """Hugging Face's daily papers, most upvoted first, linked to arXiv."""
+    papers = [paper for entry in entries if (paper := _parse_paper(entry, source))]
+    papers.sort(key=lambda paper: paper[0], reverse=True)
+    return [item for _, item in papers]
 
 
 def _matches(item: Item, terms: tuple[str, ...]) -> bool:

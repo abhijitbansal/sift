@@ -395,7 +395,7 @@ def test_shipped_sources():
     assert feeds["SemiAnalysis"].url == "https://newsletter.semianalysis.com/feed"
     assert feeds["Andrej Karpathy blog"].url == "https://karpathy.bearblog.dev/feed/"
     papers = feeds["Hugging Face Papers"]
-    assert (papers.format, papers.max_items) == ("hf_papers", 25)
+    assert (papers.format, papers.max_items, papers.pages) == ("hf_papers", 25, 7)
     ford = feeds["Ford Authority"]
     assert ford.url == "https://fordauthority.com/feed/"
     assert (ford.weight, ford.pages) == (0.8, 8)

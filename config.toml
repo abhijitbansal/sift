@@ -81,6 +81,7 @@ category_hint = "policy"
 name = "Hugging Face Papers"
 url = "https://huggingface.co/api/daily_papers?limit=100"
 format = "hf_papers"
+pages = 7 # one a day
 category_hint = "models_research"
 max_items = 25
 

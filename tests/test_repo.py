@@ -50,17 +50,37 @@ def test_publish_schedule_and_triggers():
     assert "workflow_dispatch:" in text
     assert re.search(r"push:\s*\n\s*branches: \[main\]", text)
     assert "vars.SIFT_PUBLISH == 'on'" in text
-    assert re.search(r"concurrency:\s*\n\s*group: \S+\s*\n\s*cancel-in-progress: false", text)
+    assert "cancel-in-progress: true" not in text
+
+
+def job(name: str) -> str:
+    """The text of one job in the publish workflow."""
+    jobs = re.split(r"(?m)^  (?=\w+:\n)", publish_workflow().split("\njobs:\n")[1])
+    return next(text for text in jobs if text.startswith(f"{name}:"))
 
 
 def test_the_key_reaches_only_the_ranking_step():
     text = publish_workflow()
-    lines = [line for line in text.splitlines() if "ANTHROPIC_API_KEY" in line]
+    lines = [line for line in text.splitlines() if "secrets.ANTHROPIC_API_KEY" in line]
     steps = [s for s in re.split(r"\n      - ", text) if "secrets.ANTHROPIC_API_KEY" in s]
 
-    assert len([line for line in lines if not line.lstrip().startswith("#")]) == 1
+    assert len(lines) == 1
     assert len(steps) == 1 and "sift run" in steps[0]
-    assert "github.event_name != 'push'" in steps[0]  # a push only rebuilds
+    assert "github.event_name != 'push'" in job("rank")  # a push only rebuilds
+
+
+def test_no_job_both_runs_dependencies_and_can_write():
+    for name in ("rank", "build"):
+        assert "contents: write" not in job(name)
+        assert job(name).count("persist-credentials: false") == 2
+    assert "uv " not in job("commit") and "secrets." not in job("commit")
+    assert "contents: write" in job("commit")
+
+
+def test_a_push_cannot_cancel_a_waiting_weekly_run():
+    groups = {name: re.search(r"group: (\S+)", job(name)).group(1) for name in ("rank", "build")}
+    assert groups["rank"] != groups["build"]
+    assert not re.search(r"(?m)^concurrency:", publish_workflow())
 
 
 def test_no_expression_is_interpolated_into_a_script():

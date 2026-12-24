@@ -109,41 +109,27 @@ def test_fetch_url_rejects_unsafe_target():
         fetch._fetch_url(None, "http://127.0.0.1/feed")
 
 
-def test_fetch_url_follows_safe_redirect(monkeypatch):
-    from sift import fetch, urls
+def test_fetch_url_follows_safe_redirect(no_dns):
+    client = _transport({
+        "https://example.com/start": httpx.Response(
+            302, headers={"location": "https://example.com/final"}
+        ),
+        "https://example.com/final": httpx.Response(200, text="here"),
+    })
 
-    monkeypatch.setattr(urls, "is_safe_fetch_target", lambda u: True)
-    calls = []
-    final = type("R", (), {"is_redirect": False, "next_request": None})()
-
-    class FakeClient:
-        def get(self, url):
-            calls.append(url)
-            if len(calls) == 1:
-                nxt = type("Q", (), {"url": "https://example.com/final"})()
-                return type("R", (), {"is_redirect": True, "next_request": nxt})()
-            return final
-
-    result = fetch._fetch_url(FakeClient(), "https://example.com/start")
-
-    assert result is final
-    assert calls == ["https://example.com/start", "https://example.com/final"]
+    assert fetch._fetch_url(client, "https://example.com/start").content == b"here"
 
 
 def test_fetch_url_rejects_redirect_to_internal_host(monkeypatch):
-    from sift import fetch, urls
-
-    monkeypatch.setattr(
-        urls, "is_safe_fetch_target", lambda u: "169.254" not in u
-    )
-
-    class FakeClient:
-        def get(self, url):
-            nxt = type("Q", (), {"url": "http://169.254.169.254/"})()
-            return type("R", (), {"is_redirect": True, "next_request": nxt})()
+    monkeypatch.setattr(fetch, "is_safe_fetch_target", lambda url: "169.254" not in url)
+    client = _transport({
+        "https://example.com/start": httpx.Response(
+            302, headers={"location": "http://169.254.169.254/"}
+        ),
+    })
 
     with pytest.raises(fetch.UnsafeURLError):
-        fetch._fetch_url(FakeClient(), "https://example.com/start")
+        fetch._fetch_url(client, "https://example.com/start")
 
 
 def test_parse_entry_truncates_long_summaries():
@@ -305,9 +291,65 @@ def test_papers_come_most_upvoted_first_and_link_to_arxiv(no_dns):
 
     feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", max_items=2)
     body = [paper(1, 5), paper(2, 90), {"paper": {"title": "no id"}}, paper(3, 40)]
-    client = _transport({feed.url: httpx.Response(200, json=body)})
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=body))
+    )
     items = fetch.select(fetch.fetch_feed(client, feed), feed)
     assert [item.url for item in items] == [
         "https://arxiv.org/abs/2612.00002", "https://arxiv.org/abs/2612.00003",
     ]
     assert items[0].published.isoformat() == "2026-12-21T00:00:00+00:00"
+
+
+def test_papers_cover_a_day_per_page(no_dns):
+    days = []
+
+    def handler(request):
+        days.append(request.url.params["date"])
+        return httpx.Response(200, json=[])
+
+    feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", pages=7)
+    fetch.fetch_feed(httpx.Client(transport=httpx.MockTransport(handler)), feed)
+    assert len(set(days)) == 7
+
+
+def test_one_malformed_paper_does_not_lose_the_others(no_dns):
+    good = {"id": "2612.1", "title": "Good", "submittedOnDailyAt": "2026-12-21T00:00:00Z"}
+    body = [{"paper": {**good, "submittedOnDailyAt": "soon"}}, {"paper": good}, "junk"]
+    items = fetch._parse_papers(body, "Papers")
+    assert [item.title for item in items] == ["Good"]
+
+
+def test_an_unsafe_redirect_on_a_later_page_keeps_the_first(monkeypatch):
+    monkeypatch.setattr(fetch, "is_safe_fetch_target", lambda url: "10.0.0.1" not in url)
+    client = _transport({
+        "https://example.com/feed/": _rss("https://example.com/1"),
+        "https://example.com/feed/?paged=2": httpx.Response(
+            302, headers={"location": "http://10.0.0.1/"}
+        ),
+    })
+    feed = Feed("Ford", "https://example.com/feed/", pages=2)
+    assert len(fetch.fetch_feed(client, feed)) == 1
+
+
+def test_an_oversized_feed_is_refused(no_dns, monkeypatch):
+    monkeypatch.setattr(fetch, "MAX_FEED_BYTES", 50)
+    client = _transport({"https://example.com/feed/": _rss("https://example.com/1")})
+    with pytest.raises(fetch.FeedTooSlowOrLarge):
+        fetch.fetch_feed(client, Feed("F", "https://example.com/feed/"))
+
+
+def test_a_feed_that_never_finishes_is_cut_off(no_dns, monkeypatch):
+    clock = iter(range(0, 10_000, 40))
+    monkeypatch.setattr(fetch, "monotonic", lambda: next(clock))
+
+    class Drip(httpx.SyncByteStream):
+        def __iter__(self):
+            while True:
+                yield b" "
+
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, stream=Drip()))
+    )
+    with pytest.raises(fetch.FeedTooSlowOrLarge):
+        fetch.fetch_feed(client, Feed("F", "https://example.com/feed/"))
