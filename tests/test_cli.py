@@ -1,308 +1,471 @@
-"""Unit tests for CLI command dispatch (no network: run/dry-run excluded)."""
+"""CLI tests: every command against a temporary archive, with no network and no API."""
 
-from datetime import datetime, timezone
+import sys
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 
-from sift import cli, store
+import pytest
+
+import sift
+from sift import archive, cli, fetch, rank
+from sift.archive import ItemRecord, WeekItems
+
+SUNDAY = datetime(2026, 12, 27, 10, 17, tzinfo=timezone.utc)  # ends ISO week 2026-52
+MONDAY = SUNDAY + timedelta(days=1)
+
+EMAIL_BLOCK = (
+    '\n[email]\nenabled = true\nhost = "smtp.example.com"\n'
+    'from = "a@b.com"\nto = "c@d.com"\n'
+)
 
 
-def write_cfg(tmp_path, email_block=""):
-    body = (
-        '[sift]\ninterest_profile = "x"\n\n'
-        '[[feeds]]\nname = "F"\nurl = "https://f"\n' + email_block
-    )
+def write_cfg(tmp_path, sift_lines="", feeds="", extra=""):
+    feeds = feeds or '[[feeds]]\nname = "F"\nurl = "https://f"\n'
     path = tmp_path / "config.toml"
-    path.write_text(body, encoding="utf-8")
+    path.write_text(
+        f'[sift]\ninterest_profile = "x"\n{sift_lines}\n\n{feeds}{extra}', encoding="utf-8"
+    )
     return path
 
 
-def test_week_id_uses_iso_week():
-    when = datetime(2026, 6, 28, tzinfo=timezone.utc)  # a Sunday (week-ending day)
-    iso = when.isocalendar()
-
-    assert cli.week_id(when) == f"{iso.year}-{iso.week:02d}"
+def run_cli(cfg, *args):
+    return cli.main(["--config", str(cfg), *args])
 
 
-def test_week_id_labels_the_completed_week_not_the_upcoming_one():
-    # A late-Sunday-ET run lands on Monday UTC (a new ISO week), but the digest
-    # covers the week that just ended on Sunday — label it with that prior week.
-    monday = datetime(2026, 6, 29, 2, 8, tzinfo=timezone.utc)
-    assert cli.week_id(monday) == "2026-26"
-    # Mid-week runs still label the most recently completed week.
-    assert cli.week_id(datetime(2026, 7, 1, tzinfo=timezone.utc)) == "2026-26"
-    # The next Sunday rolls forward.
-    assert cli.week_id(datetime(2026, 7, 5, tzinfo=timezone.utc)) == "2026-27"
+def item(title, days_old=1, source="F", url=None, now=SUNDAY):
+    published = None if days_old is None else now - timedelta(days=days_old)
+    url = url or "https://x.test/" + title.lower().replace(" ", "-")
+    return fetch.Item(title, url, source, published, "summary")
+
+
+def story(title, cluster_ids, score=8, **extra):
+    return {
+        "cluster_ids": cluster_ids, "title": title, "category": "tooling", "score": score,
+        "rationale": "r", "summary": "One. Two.", "needs_verification": False,
+        "continues": None, **extra,
+    }
+
+
+def seed_week(root, week, titles=("Old story",), items=(), run=None):
+    digest = {"week": week, "stories": [story(t, [0]) | {"links": []} for t in titles]}
+    if run is not None:
+        digest["run"] = run
+    records = tuple(ItemRecord(url, url, "F", None, 0, None) for url in items)
+    archive.write_week(root / "archive", digest, WeekItems(week, records))
+
+
+class Pipeline:
+    """Fakes for the two things a run reaches outside for: feeds and the model."""
+
+    def __init__(self, monkeypatch, now=SUNDAY):
+        self.items = [item("Alpha agents ship")]
+        self.results = [fetch.FeedResult("F", "https://f", 1, ok=True)]
+        self.stories = None
+        self.cost_usd = 0.25
+        self.calls = []
+        monkeypatch.setattr(fetch, "fetch_all", lambda feeds: (self.items, self.results))
+        monkeypatch.setattr(rank, "rank_clusters", self.rank)
+        self.at(monkeypatch, now)
+
+    def at(self, monkeypatch, now):
+        monkeypatch.setattr(cli, "_now", lambda: now)
+
+    def rank(self, clusters, config, recent):
+        self.calls.append(SimpleNamespace(clusters=clusters, recent=recent))
+        stories = self.stories
+        if stories is None:
+            stories = [story(c[0].title, [i]) for i, c in enumerate(clusters)]
+        return rank.RankResult(stories, "claude-opus-5-6", 1000, 500, False, self.cost_usd)
+
+    def ranked_titles(self):
+        return sorted(i.title for cluster in self.calls[-1].clusters for i in cluster)
+
+
+@pytest.fixture
+def pipeline(monkeypatch):
+    return Pipeline(monkeypatch)
+
+
+def published(root, week="2026-52"):
+    store = root / "archive"
+    return archive.load_digest(store, week), archive.load_items(store, week)
+
+
+# --- week labels ----------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "when, week",
+    [
+        (datetime(2026, 6, 28, tzinfo=timezone.utc), "2026-26"),  # a Sunday
+        (datetime(2026, 6, 29, 2, 8, tzinfo=timezone.utc), "2026-26"),  # Monday UTC
+        (datetime(2026, 7, 1, tzinfo=timezone.utc), "2026-26"),
+        (datetime(2026, 7, 5, tzinfo=timezone.utc), "2026-27"),
+    ],
+)
+def test_week_id_labels_the_most_recently_completed_week(when, week):
+    assert cli.week_id(when) == week
+
+
+# --- sift run -------------------------------------------------------------
+
+
+def test_run_writes_the_two_archive_files_and_nothing_else(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    pipeline.results = [fetch.FeedResult("F", "https://f", 1, ok=True, newest=SUNDAY, live=True)]
+
+    assert run_cli(cfg, "run") == 0
+
+    digest, items = published(tmp_path)
+    assert digest["run"] == {
+        "model": "claude-opus-5-6", "fallback": False,
+        "input_tokens": 1000, "output_tokens": 500, "cost_usd": 0.25,
+    }
+    assert digest["cost_usd"] == 0.25
+    assert digest["stories"][0]["continues"] is None
+    assert digest["sources_scanned"] == [
+        {"name": "F", "count": 1, "ok": True, "live": True, "newest": SUNDAY.isoformat()}
+    ]
+    record = items.items[0]
+    assert (record.cluster, record.story, record.source) == (0, 1, "F")
+    assert record.published == (SUNDAY - timedelta(days=1)).isoformat()
+    written = sorted(
+        p.relative_to(tmp_path).as_posix()
+        for p in tmp_path.rglob("*")
+        if p.is_file() and p.parts[len(tmp_path.parts)] != "logs"
+    )
+    assert written == [
+        "archive/digests/2026-52.json", "archive/digests/items/2026-52.json", "config.toml",
+    ]
+
+
+def test_second_run_makes_no_api_call(tmp_path, pipeline, monkeypatch, capsys):
+    cfg = write_cfg(tmp_path)
+    assert run_cli(cfg, "run") == 0
+    pipeline.at(monkeypatch, MONDAY)
+
+    assert run_cli(cfg, "run") == 0
+
+    assert len(pipeline.calls) == 1
+    assert "already published" in capsys.readouterr().out
+
+
+def test_monday_after_a_failed_sunday_publishes_the_week_that_ended(
+    tmp_path, pipeline, monkeypatch
+):
+    cfg = write_cfg(tmp_path)
+    pipeline.at(monkeypatch, MONDAY)
+
+    assert run_cli(cfg, "run") == 0
+
+    assert archive.published_weeks(tmp_path / "archive") == ["2026-52"]
+
+
+@pytest.mark.parametrize(
+    "last_week, days_old, kept",
+    [
+        ("2026-51", 7, True),    # published on last issue's Sunday, after the run
+        ("2026-51", 8, False),   # before it
+        ("2026-49", 20, True),   # three issues ago: the gap is caught up
+        ("2026-45", 20, True),   # long gap: still only 21 days back
+        ("2026-45", 22, False),
+        (None, 7, True),         # first ever issue looks back 8 days
+        (None, 9, False),
+    ],
+)
+def test_age_limit_is_the_last_issue_at_most_21_days_back(
+    tmp_path, pipeline, last_week, days_old, kept
+):
+    cfg = write_cfg(tmp_path)
+    if last_week:
+        seed_week(tmp_path, last_week)
+    pipeline.items = [item("Aged item", days_old), item("Fresh one", 0)]
+
+    assert run_cli(cfg, "run") == 0
+
+    assert ("Aged item" in pipeline.ranked_titles()) is kept
+
+
+def test_counts_cover_every_fetched_item(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    seed_week(tmp_path, "2026-51", items=["https://x.test/already-considered"])
+    pipeline.items = [
+        item("Already considered"),
+        item("Too old to matter", days_old=30),
+        item("Fresh agents ship"),
+        item("Undated but new", days_old=None),
+    ]
+
+    assert run_cli(cfg, "run") == 0
+
+    _, items = published(tmp_path)
+    assert (items.fetched, items.seen, items.stale, len(items.items)) == (4, 1, 1, 2)
+    assert pipeline.ranked_titles() == ["Fresh agents ship", "Undated but new"]
+
+
+def test_ranks_follow_the_final_order_and_dropped_items_get_null(tmp_path, pipeline):
+    feeds = (
+        '[[feeds]]\nname = "F"\nurl = "https://f"\n\n'
+        '[[feeds]]\nname = "Trusted"\nurl = "https://t"\nweight = 2.0\n'
+    )
+    cfg = write_cfg(tmp_path, "max_items_per_digest = 2\nmin_score = 4", feeds)
+    pipeline.items = [
+        item("Alpha agents ship"),
+        item("Bravo chip fab opens", source="Trusted"),
+        item("Charlie policy vote"),
+        item("Delta funding round"),
+        item("Echo left out entirely"),
+    ]
+    pipeline.stories = [
+        story("A", [0], score=7),
+        story("B", [1], score=5),  # weighted to 10, so it overtakes A
+        story("C", [2], score=6),  # over the cap
+        story("D", [3], score=2),  # under min_score
+    ]
+
+    assert run_cli(cfg, "run") == 0
+
+    digest, items = published(tmp_path)
+    assert [s["title"] for s in digest["stories"]] == ["B", "A"]
+    assert {i.title.split()[0]: i.story for i in items.items} == {
+        "Alpha": 2, "Bravo": 1, "Charlie": None, "Delta": None, "Echo": None,
+    }
+
+
+def test_a_cluster_in_two_stories_counts_for_the_higher_ranked(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    pipeline.stories = [story("low", [0], score=3), story("high", [0], score=9)]
+
+    assert run_cli(cfg, "run") == 0
+
+    _, items = published(tmp_path)
+    assert items.items[0].story == 1
+
+
+def test_run_passes_the_last_six_issues_as_recent_stories(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    for number in range(44, 52):
+        seed_week(tmp_path, f"2026-{number}", titles=(f"Lead {number}", f"Second {number}"))
+
+    assert run_cli(cfg, "run") == 0
+
+    recent = pipeline.calls[0].recent
+    assert recent[0] == {"id": "2026-51#1", "title": "Lead 51"}
+    assert recent[1] == {"id": "2026-51#2", "title": "Second 51"}
+    assert {entry["id"].split("#")[0] for entry in recent} == {
+        f"2026-{n}" for n in range(46, 52)
+    }
+
+
+def test_force_republishes_and_adds_the_earlier_cost(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    seed_week(tmp_path, "2026-51", titles=("Previous issue",))
+    assert run_cli(cfg, "run") == 0
+
+    assert run_cli(cfg, "run", "--force") == 0
+
+    digest, items = published(tmp_path)
+    assert digest["run"]["cost_usd"] == digest["cost_usd"] == 0.5
+    assert digest["run"]["input_tokens"] == 2000
+    assert digest["run"]["output_tokens"] == 1000
+    # The week's own items are not "already seen" when it is rebuilt.
+    assert (items.seen, len(items.items)) == (0, 1)
+    assert [e["id"] for e in pipeline.calls[1].recent] == ["2026-51#1"]
+
+
+def test_force_measures_age_from_the_issue_before_this_one(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    seed_week(tmp_path, "2026-51")
+    seed_week(tmp_path, "2026-52")
+    pipeline.items = [item("Midweek item", days_old=5)]
+
+    assert run_cli(cfg, "run", "--force") == 0
+
+    assert pipeline.ranked_titles() == ["Midweek item"]
+
+
+def test_an_unknown_cost_stays_unknown(tmp_path, pipeline, capsys):
+    cfg = write_cfg(tmp_path)
+    pipeline.cost_usd = None
+
+    assert run_cli(cfg, "run") == 0
+
+    digest, _ = published(tmp_path)
+    assert "cost_usd" not in digest
+    assert digest["run"]["cost_usd"] is None
+    assert run_cli(cfg, "history") == 0
+    assert "unknown" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "items, stories",
+    [([], None), ([item("Old news", days_old=40)], None), ([item("Weak")], [])],
+    ids=["nothing fetched", "nothing fresh", "no story ranked"],
+)
+def test_a_run_with_no_issue_to_publish_fails(tmp_path, pipeline, items, stories):
+    cfg = write_cfg(tmp_path)
+    pipeline.items = items
+    pipeline.stories = stories
+
+    assert run_cli(cfg, "run") == 1  # so the workflow can raise the alarm
+
+    assert archive.published_weeks(tmp_path / "archive") == []
+
+
+def test_a_corrupt_week_stops_the_run_before_any_spend(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    seed_week(tmp_path, "2026-51")
+    (tmp_path / "archive" / "digests" / "items" / "2026-51.json").write_text("{half")
+
+    assert run_cli(cfg, "run") == 1
+
+    assert pipeline.calls == []
+
+
+def test_dry_run_prints_the_prompt_and_writes_nothing(tmp_path, pipeline, capsys):
+    cfg = write_cfg(tmp_path)
+    seed_week(tmp_path, "2026-52", titles=("Already out",))
+    seed_week(tmp_path, "2026-51", titles=("Last week",))
+
+    assert run_cli(cfg, "run", "--dry-run") == 0
+
+    out = capsys.readouterr().out
+    assert "[dry-run]" in out and "Reader interest profile" in out
+    assert "2026-51#1" in out
+    assert pipeline.calls == []
+    assert published(tmp_path)[0]["stories"][0]["title"] == "Already out"
+
+
+def test_run_emails_the_issue_and_a_mail_failure_does_not_fail_it(
+    tmp_path, pipeline, monkeypatch
+):
+    cfg = write_cfg(tmp_path, extra=EMAIL_BLOCK)
+    sent = []
+    monkeypatch.setenv("SIFT_SMTP_PASSWORD", "pw")
+    monkeypatch.setattr("sift.deliver._smtp_transport", lambda c, pw, msg: sent.append(msg))
+
+    assert run_cli(cfg, "run") == 0
+    assert "Alpha agents ship" in sent[0].get_body(("html",)).get_content()
+
+    from sift import deliver
+
+    def broken(*args):
+        raise deliver.DeliveryError("smtp down")
+
+    monkeypatch.setattr("sift.deliver._smtp_transport", broken)
+    assert run_cli(cfg, "run", "--force") == 0
+
+
+# --- other commands -------------------------------------------------------
 
 
 def test_history_empty(tmp_path, capsys):
-    cfg = write_cfg(tmp_path)
+    assert run_cli(write_cfg(tmp_path), "history") == 0
 
-    rc = cli.main(["--config", str(cfg), "history"])
-
-    assert rc == 0
     assert "No digests recorded yet" in capsys.readouterr().out
 
 
-def test_history_prints_recorded_run(tmp_path, capsys):
+def test_history_reads_the_archive_and_totals_the_cost(tmp_path, capsys):
     cfg = write_cfg(tmp_path)
-    with store.connect(tmp_path / "sift.db") as conn:
-        store.record_digest(
-            conn, "2026-26", 5,
-            model="claude-opus-4-8", input_tokens=1000, output_tokens=500, cost_usd=0.0175,
-        )
+    spend = {"model": "claude-opus-4-8", "input_tokens": 1000, "output_tokens": 500}
+    seed_week(tmp_path, "2026-50", run=spend | {"cost_usd": 0.0175})
+    seed_week(tmp_path, "2026-51", run=spend | {"cost_usd": 0.02})
 
-    rc = cli.main(["--config", str(cfg), "history"])
+    assert run_cli(cfg, "history") == 0
 
     out = capsys.readouterr().out
-    assert rc == 0
-    assert "2026-26" in out
-    assert "0.0175" in out
+    assert out.index("2026-51") < out.index("2026-50")
+    assert "claude-opus-4-8" in out and "$0.0175" in out
+    assert "Total across 2 issues: $0.0375" in out
 
 
 def test_list_prints_feeds(tmp_path, capsys):
-    cfg = write_cfg(tmp_path)
+    assert run_cli(write_cfg(tmp_path), "list") == 0
 
-    rc = cli.main(["--config", str(cfg), "list"])
-
-    assert rc == 0
     assert "F: https://f" in capsys.readouterr().out
 
 
 def test_email_command_errors_when_disabled(tmp_path, capsys):
-    cfg = write_cfg(tmp_path)  # no [email] block → cfg.email is None
+    assert run_cli(write_cfg(tmp_path), "email", "2026-26") == 1
 
-    rc = cli.main(["--config", str(cfg), "email", "2026-26"])
-
-    assert rc == 1
     assert "not enabled" in capsys.readouterr().err
 
 
-def test_email_command_errors_when_digest_missing(tmp_path, capsys):
-    cfg = write_cfg(
-        tmp_path,
-        email_block=(
-            '\n[email]\nenabled = true\nhost = "smtp.example.com"\n'
-            'from = "a@b.com"\nto = "c@d.com"\n'
-        ),
-    )
+@pytest.mark.parametrize("week", ["2026-99", "../../config"])
+def test_email_command_errors_when_the_week_is_not_published(tmp_path, capsys, week):
+    cfg = write_cfg(tmp_path, extra=EMAIL_BLOCK)
 
-    rc = cli.main(["--config", str(cfg), "email", "2026-99"])
+    assert run_cli(cfg, "email", week) == 1
 
-    assert rc == 1
     assert "No digest found" in capsys.readouterr().err
 
 
-def seed_content(tmp_path):
-    content = tmp_path / "content"
-    content.mkdir(parents=True, exist_ok=True)
-    for name in ("index", "how-it-works", "features", "sources", "guide", "roadmap"):
-        (content / f"{name}.md").write_text(f"# {name}", encoding="utf-8")
-
-
-def test_run_dry_run_prints_prompt_without_network(tmp_path, capsys, monkeypatch):
-    from sift import fetch
-
-    cfg = write_cfg(tmp_path)
-    item = fetch.Item("Title", "https://x", "F", None, "summary")
-    monkeypatch.setattr(fetch, "fetch_all", lambda feeds: ([item], []))
-
-    rc = cli.main(["--config", str(cfg), "run", "--dry-run"])
-
-    out = capsys.readouterr().out
-    assert rc == 0
-    assert "[dry-run]" in out
-    assert "Reader interest profile" in out
-
-
-def test_run_reports_nothing_new_on_empty_fetch(tmp_path, monkeypatch):
-    from sift import fetch
-
-    cfg = write_cfg(tmp_path)
-    monkeypatch.setattr(fetch, "fetch_all", lambda feeds: ([], []))
-
-    rc = cli.main(["--config", str(cfg), "run", "--dry-run"])
-
-    assert rc == 0
-
-
-def test_run_writes_digest_and_rebuilds_site(tmp_path, monkeypatch):
-    from sift import fetch, rank
-
-    cfg = write_cfg(tmp_path)
-    seed_content(tmp_path)
-    monkeypatch.setattr(
-        fetch, "fetch_all",
-        lambda feeds: ([fetch.Item("T", "https://x", "F", None, "s")], [
-            fetch.FeedResult("F", "https://f", 1, ok=True),
-        ]),
-    )
-    good = {
-        "cluster_ids": [0], "title": "Big news", "category": "tooling", "score": 8,
-        "rationale": "r", "summary": "One. Two.", "needs_verification": False,
-    }
-    monkeypatch.setattr(
-        rank, "rank_clusters",
-        lambda clusters, cfg: rank.RankResult([good], "claude-opus-4-8", 100, 50),
-    )
-
-    rc = cli.main(["--config", str(cfg), "run"])
-
-    assert rc == 0
-    digest_htmls = [
-        p for p in (tmp_path / "docs" / "digests").glob("*.html") if p.name != "index.html"
-    ]
-    assert len(digest_htmls) == 1
-    assert "Big news" in digest_htmls[0].read_text(encoding="utf-8")
-    with store.connect(tmp_path / "sift.db") as conn:
-        history = store.digest_history(conn)
-    assert history[0].item_count == 1
-    assert history[0].cost_usd > 0
-    assert (tmp_path / "docs" / "index.html").exists()  # site was rebuilt
-
-
-def test_run_records_but_writes_nothing_when_all_filtered(tmp_path, monkeypatch):
-    from sift import fetch, rank
-
-    cfg_path = tmp_path / "config.toml"
-    cfg_path.write_text(
-        '[sift]\ninterest_profile = "x"\nmin_score = 5\n\n'
-        '[[feeds]]\nname = "F"\nurl = "https://f"\n',
-        encoding="utf-8",
-    )
-    monkeypatch.setattr(
-        fetch, "fetch_all", lambda feeds: ([fetch.Item("T", "https://x", "F", None, "s")], [])
-    )
-    low_story = {
-        "cluster_ids": [0], "title": "low", "category": "tooling", "score": 2,
-        "rationale": "r", "summary": "One. Two.", "needs_verification": False,
-    }
-    monkeypatch.setattr(
-        rank, "rank_clusters",
-        lambda clusters, cfg: rank.RankResult([low_story], "claude-opus-4-8", 100, 50),
-    )
-
-    rc = cli.main(["--config", str(cfg_path), "run"])
-
-    assert rc == 0
-    # No per-week digest file was written (glob on a missing dir yields nothing).
-    assert list((tmp_path / "docs" / "digests").glob("*.json")) == []
-    # But the run (and its cost) was recorded so we don't re-pay to re-rank.
-    with store.connect(tmp_path / "sift.db") as conn:
-        history = store.digest_history(conn)
-    assert len(history) == 1
-    assert history[0].item_count == 0
-    assert history[0].cost_usd > 0
-
-
-def test_site_command_builds_docs(tmp_path, capsys):
-    cfg = write_cfg(tmp_path)
-    seed_content(tmp_path)
-
-    rc = cli.main(["--config", str(cfg), "site"])
-
-    assert rc == 0
-    assert "Built" in capsys.readouterr().out
-    assert (tmp_path / "docs" / "index.html").exists()
-
-
-def test_maybe_rebuild_site_is_best_effort(tmp_path):
-    from sift import config as config_mod
-
-    cfg_path = write_cfg(tmp_path)
-    seed_content(tmp_path)
-    cfg = config_mod.load_config(cfg_path)
-
-    cli._maybe_rebuild_site(tmp_path, tmp_path / "sift.db", cfg)
-
-    assert (tmp_path / "docs" / "index.html").exists()
-
-
-def test_maybe_rebuild_site_swallows_errors(tmp_path, monkeypatch):
-    from sift import config as config_mod
-    from sift import site
-
-    cfg = config_mod.load_config(write_cfg(tmp_path))
-
-    def boom(*args, **kwargs):
-        raise RuntimeError("site build failed")
-
-    monkeypatch.setattr(site, "build_site", boom)
-
-    # Best-effort: must not raise even though build_site blows up.
-    cli._maybe_rebuild_site(tmp_path, tmp_path / "sift.db", cfg)
-
-
-def test_email_command_success(tmp_path, capsys, monkeypatch):
-    cfg = write_cfg(
-        tmp_path,
-        email_block=(
-            '\n[email]\nenabled = true\nhost = "smtp.example.com"\n'
-            'from = "a@b.com"\nto = "c@d.com"\n'
-        ),
-    )
-    out_dir = tmp_path / "docs" / "digests"
-    out_dir.mkdir(parents=True)
-    (out_dir / "2026-26.html").write_text("<p>digest</p>", encoding="utf-8")
+def test_email_command_renders_the_week_from_the_archive(tmp_path, capsys, monkeypatch):
+    cfg = write_cfg(tmp_path, extra=EMAIL_BLOCK)
+    seed_week(tmp_path, "2026-26", titles=("Archived headline",))
+    sent = []
     monkeypatch.setenv("SIFT_SMTP_PASSWORD", "pw")
-    monkeypatch.setattr("sift.deliver._smtp_transport", lambda cfg, pw, msg: None)
+    monkeypatch.setattr("sift.deliver._smtp_transport", lambda c, pw, msg: sent.append(msg))
 
-    rc = cli.main(["--config", str(cfg), "email", "2026-26"])
+    assert run_cli(cfg, "email", "2026-26") == 0
 
-    assert rc == 0
+    assert "Archived headline" in sent[0].get_body(("html",)).get_content()
     assert "Emailed digest 2026-26" in capsys.readouterr().out
 
 
-def write_cfg_with_bridge(tmp_path):
-    path = tmp_path / "config.toml"
-    path.write_text(
-        '[sift]\ninterest_profile = "x"\n\n'
-        '[x]\nbridge_url = "https://nitter.net/{handle}/rss"\n\n'
-        '[[feeds]]\nname = "F"\nurl = "https://f"\n',
-        encoding="utf-8",
-    )
-    return path
+def stub_site(monkeypatch):
+    calls = []
+
+    def build_site(archive_dir, out, cfg, content):
+        calls.append((archive_dir, out, content))
+        return 3
+
+    fake = SimpleNamespace(build_site=build_site)
+    monkeypatch.setitem(sys.modules, "sift.site", fake)
+    monkeypatch.setattr(sift, "site", fake, raising=False)
+    return calls
 
 
-def test_add_x_errors_without_bridge(tmp_path, capsys):
-    cfg = write_cfg(tmp_path)  # no [x] section
+def test_site_command_defaults(tmp_path, capsys, monkeypatch):
+    calls = stub_site(monkeypatch)
 
-    rc = cli.main(["--config", str(cfg), "add-x", "karpathy"])
+    assert run_cli(write_cfg(tmp_path), "site") == 0
 
-    assert rc == 1
-    assert "No X bridge" in capsys.readouterr().err
-
-
-def test_add_x_adds_validated_handle(tmp_path, capsys, monkeypatch):
-    cfg = write_cfg_with_bridge(tmp_path)
-    monkeypatch.setattr(cli, "_validate_feed", lambda url: ("X feed", None))
-
-    rc = cli.main(["--config", str(cfg), "add-x", "@karpathy"])
-
-    assert rc == 0
-    assert "X · @karpathy" in capsys.readouterr().out
-    assert "https://nitter.net/karpathy/rss" in cfg.read_text(encoding="utf-8")
+    assert calls == [(tmp_path / "archive", tmp_path / "_site", tmp_path / "content")]
+    assert "Built 3 site page(s)" in capsys.readouterr().out
 
 
-def test_add_x_rejects_invalid_feed(tmp_path, capsys, monkeypatch):
-    cfg = write_cfg_with_bridge(tmp_path)
-    monkeypatch.setattr(cli, "_validate_feed", lambda url: (None, "did not resolve: boom"))
+def test_site_command_takes_archive_and_out(tmp_path, monkeypatch):
+    calls = stub_site(monkeypatch)
+    args = ["site", "--archive", str(tmp_path / "a"), "--out", str(tmp_path / "o")]
 
-    rc = cli.main(["--config", str(cfg), "add-x", "karpathy"])
+    assert run_cli(write_cfg(tmp_path), *args) == 0
 
-    assert rc == 1
-    assert "did not resolve" in capsys.readouterr().err
+    assert calls == [(tmp_path / "a", tmp_path / "o", tmp_path / "content")]
+
+
+def test_add_x_is_gone(tmp_path):
+    with pytest.raises(SystemExit):
+        run_cli(write_cfg(tmp_path), "add-x", "karpathy")
 
 
 def test_add_command_rejects_unresolvable_url(tmp_path, capsys, monkeypatch):
     import httpx
-
-    cfg = write_cfg(tmp_path)
 
     def boom(*args, **kwargs):
         raise httpx.ConnectError("boom")
 
     monkeypatch.setattr(httpx, "get", boom)
 
-    rc = cli.main(["--config", str(cfg), "add", "https://nope.example.com"])
+    assert run_cli(write_cfg(tmp_path), "add", "https://nope.example.com") == 1
 
-    assert rc == 1
     assert "did not resolve" in capsys.readouterr().err
+
+
+def test_add_command_appends_a_valid_feed(tmp_path, monkeypatch):
+    cfg = write_cfg(tmp_path)
+    monkeypatch.setattr(cli, "_validate_feed", lambda url: ("New Blog", None))
+
+    assert run_cli(cfg, "add", "https://new.example.com/feed") == 0
+
+    assert 'name = "New Blog"' in cfg.read_text(encoding="utf-8")

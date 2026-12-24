@@ -1,22 +1,51 @@
-"""Command-line interface: sift run | add | list | email | history."""
+"""Command-line interface: sift run | add | list | email | history | site.
+
+``run`` writes one week into the archive; every other command reads it.
+"""
 
 from __future__ import annotations
 
 import argparse
 import logging
 import sys
-from datetime import datetime, timedelta, timezone
+import tempfile
+from collections import Counter
+from dataclasses import dataclass
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
+from sift import archive, dedup, fetch, render
 from sift import config as config_mod
-from sift import dedup, fetch, render, store
+from sift.archive import ItemRecord, WeekItems
+from sift.weeks import week_end
 
 log = logging.getLogger("sift")
 
-MAX_ITEM_AGE_DAYS = 8
-# Dedup-history retention for the seen-URL set. Must exceed MAX_ITEM_AGE_DAYS so
-# an item that could still re-qualify as fresh is never dropped from the set.
+# The age limit reaches back to the last published issue, so a missed week is
+# caught up, but never further than this.
+MAX_ITEM_AGE_DAYS = 21
+# With no earlier issue there is nothing to catch up on.
+FIRST_ISSUE_AGE_DAYS = 8
+# How far back the seen-URL set reads. Must exceed MAX_ITEM_AGE_DAYS so an item
+# that could still re-qualify as fresh is never forgotten.
 SEEN_RETENTION_DAYS = 60
+# How many earlier issues a new story may continue.
+RECENT_ISSUES = 6
+
+
+@dataclass(frozen=True)
+class Gathered:
+    """One week's fetch: the clusters to rank and what was dropped on the way."""
+
+    clusters: list[list[fetch.Item]]
+    feed_results: list[fetch.FeedResult]
+    fetched: int
+    seen: int
+    stale: int
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 def week_id(now: datetime) -> str:
@@ -28,11 +57,6 @@ def week_id(now: datetime) -> str:
     last_sunday = now.date() - timedelta(days=days_since_sunday)
     iso = last_sunday.isocalendar()
     return f"{iso[0]}-{iso[1]:02d}"
-
-
-def digests_dir(root: Path) -> Path:
-    """Where digests live — under docs/ so they are served by the site."""
-    return root / "docs" / "digests"
 
 
 def setup_logging(log_dir: Path) -> None:
@@ -47,109 +71,214 @@ def setup_logging(log_dir: Path) -> None:
     )
 
 
-def gather_clusters(
-    cfg: config_mod.Config, db_path: Path
-) -> tuple[list[list[fetch.Item]], list[fetch.FeedResult]]:
-    """Fetch, drop seen/stale items, cluster. Shared by run and dry-run.
+def _earlier_weeks(archive_dir: Path, week: str) -> list[str]:
+    """Published weeks before ``week``, newest first."""
+    return [w for w in archive.published_weeks(archive_dir) if w < week]
 
-    Returns the clusters and the per-feed scan results (which sources were
-    scanned and how many items each returned this run).
+
+def _age_cutoff(earlier: list[str], now: datetime) -> datetime:
+    """Items published before this are stale.
+
+    The limit is the start of the last issue's Sunday, not its end: that issue
+    ran during the day, and the seen set already drops what it considered.
     """
-    items, feed_results = fetch.fetch_all(cfg.feeds)
-    log.info("Fetched %d items total", len(items))
+    if not earlier:
+        return now - timedelta(days=FIRST_ISSUE_AGE_DAYS)
+    last_issue = datetime.combine(week_end(earlier[0]), time.min, tzinfo=timezone.utc)
+    return max(last_issue, now - timedelta(days=MAX_ITEM_AGE_DAYS))
 
-    now = datetime.now(timezone.utc)
-    cutoff = now - timedelta(days=MAX_ITEM_AGE_DAYS)
-    seen_since = (now - timedelta(days=SEEN_RETENTION_DAYS)).isoformat()
-    with store.connect(db_path) as conn:
-        seen = store.seen_urls(conn, since=seen_since)
-    fresh = [
-        item
-        for item in items
-        if item.url not in seen and (item.published is None or item.published >= cutoff)
-    ]
-    log.info("%d items survive seen/age filters", len(fresh))
+
+def _seen_urls(archive_dir: Path, week: str, now: datetime) -> set[str]:
+    """URLs earlier weeks considered. Rebuilding ``week`` must not count its own."""
+    seen = archive.seen_urls(archive_dir, now.date() - timedelta(days=SEEN_RETENTION_DAYS))
+    if week in archive.published_weeks(archive_dir):
+        own = archive.load_items(archive_dir, week)
+        if own is not None:
+            seen -= {item.url for item in own.items}
+    return seen
+
+
+def gather(cfg: config_mod.Config, archive_dir: Path, week: str, now: datetime) -> Gathered:
+    """Fetch, drop seen and stale items, cluster. Shared by run and dry-run."""
+    # Read the archive first: if it is unreadable, stop before fetching anything.
+    seen = _seen_urls(archive_dir, week, now)
+    cutoff = _age_cutoff(_earlier_weeks(archive_dir, week), now)
+
+    items, feed_results = fetch.fetch_all(cfg.feeds)
+    unseen = [item for item in items if item.url not in seen]
+    fresh = [item for item in unseen if item.published is None or item.published >= cutoff]
+    log.info(
+        "Fetched %d items: %d already seen, %d older than %s, %d to consider",
+        len(items),
+        len(items) - len(unseen),
+        len(unseen) - len(fresh),
+        cutoff.date(),
+        len(fresh),
+    )
+    for source, count in Counter(item.source for item in fresh).most_common():
+        log.info("  %3d from %s", count, source)
 
     clusters = dedup.cluster_items(fresh)
     log.info("%d clusters after local dedup", len(clusters))
-    return clusters, feed_results
+    return Gathered(
+        clusters, feed_results, len(items), len(items) - len(unseen), len(unseen) - len(fresh)
+    )
+
+
+def recent_stories(archive_dir: Path, week: str) -> list[dict]:
+    """Stories from the last few issues, which a new story may continue."""
+    return [
+        {"id": f"{earlier}#{rank}", "title": story["title"]}
+        for earlier in _earlier_weeks(archive_dir, week)[:RECENT_ISSUES]
+        for rank, story in enumerate(
+            archive.load_digest(archive_dir, earlier)["stories"], start=1
+        )
+    ]
+
+
+def _previous_spend(archive_dir: Path, week: str) -> dict:
+    """What publishing ``week`` has cost so far, so a re-run never loses it."""
+    digest = archive.load_digest(archive_dir, week)
+    run = digest.get("run") or {}
+    return {
+        "input_tokens": run.get("input_tokens") or 0,
+        "output_tokens": run.get("output_tokens") or 0,
+        "cost_usd": run.get("cost_usd", digest.get("cost_usd")),
+    }
+
+
+def _run_record(result, previous: dict | None) -> dict:
+    """The digest's "run" object. An unknown cost in any part stays unknown."""
+    previous = previous or {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
+    costs = (result.cost_usd, previous["cost_usd"])
+    return {
+        "model": result.model,
+        "fallback": result.fallback,
+        "input_tokens": result.input_tokens + previous["input_tokens"],
+        "output_tokens": result.output_tokens + previous["output_tokens"],
+        "cost_usd": None if None in costs else round(sum(costs), 6),
+    }
+
+
+def _week_items(week: str, stories: list[dict], gathered: Gathered) -> WeekItems:
+    """Every item considered, marked with the published story it joined."""
+    story_of_cluster: dict[int, int] = {}
+    for rank, story in enumerate(stories, start=1):
+        for cluster_id in story["cluster_ids"]:
+            story_of_cluster.setdefault(cluster_id, rank)  # the higher rank wins
+    records = tuple(
+        ItemRecord(
+            item.title,
+            item.url,
+            item.source,
+            item.published.isoformat() if item.published else None,
+            cluster_id,
+            story_of_cluster.get(cluster_id),
+        )
+        for cluster_id, cluster in enumerate(gathered.clusters)
+        for item in cluster
+    )
+    return WeekItems(week, records, gathered.fetched, gathered.seen, gathered.stale)
+
+
+def _publish(
+    cfg: config_mod.Config,
+    archive_dir: Path,
+    week: str,
+    gathered: Gathered,
+    previous: dict | None,
+) -> int:
+    from sift import filters, rank
+
+    recent = recent_stories(archive_dir, week)
+    result = rank.rank_clusters(gathered.clusters, cfg, recent)
+    stories = filters.apply_source_weight(result.stories, gathered.clusters, cfg)
+    stories = filters.apply_min_score(stories, cfg.min_score)
+    if not stories:
+        log.error(
+            "None of %d ranked stories reached min_score=%d; no issue published (cost %s).",
+            len(result.stories),
+            cfg.min_score,
+            _money(result.cost_usd),
+        )
+        return 1
+
+    run = _run_record(result, previous)
+    digest = render.build_digest(
+        week,
+        stories,
+        gathered.clusters,
+        gathered.feed_results,
+        cost_usd=run["cost_usd"],
+        run=run,
+    )
+    digest["stories"] = digest["stories"][: cfg.max_items_per_digest]
+    archive.write_week(archive_dir, digest, _week_items(week, digest["stories"], gathered))
+    log.info(
+        "Published week %s (%d stories); cost %s",
+        week,
+        len(digest["stories"]),
+        _money(run["cost_usd"]),
+    )
+    _email_if_enabled(cfg, digest)
+    return 0
+
+
+def _money(cost_usd: float | None) -> str:
+    return "unknown" if cost_usd is None else f"${cost_usd:.4f}"
+
+
+def _digest_html(digest: dict, cfg: config_mod.Config) -> str:
+    """Render the emailable page on demand; it is not part of the archive."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / f"{digest['week']}.html"
+        render.render_html(digest, path, site_url=cfg.site_url)
+        return path.read_text(encoding="utf-8")
+
+
+def _email_if_enabled(cfg: config_mod.Config, digest: dict) -> None:
+    from sift import deliver
+
+    if not (cfg.email and cfg.email.enabled):
+        return
+    try:
+        deliver.send_digest(cfg.email, _digest_html(digest, cfg), digest["week"])
+    except deliver.DeliveryError as exc:
+        log.error("Issue published but email delivery failed: %s", exc)
+
+
+def _archive_dir(args: argparse.Namespace) -> Path:
+    return args.archive or args.config.parent / "archive"
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    from sift import cost, deliver, filters, rank
-
     cfg = config_mod.load_config(args.config)
-    root = args.config.parent
-    db_path = root / "sift.db"
-    clusters, feed_results = gather_clusters(cfg, db_path)
-    if not clusters:
-        log.info("Nothing new this week; no digest written.")
+    archive_dir = _archive_dir(args)
+    now = _now()
+    week = week_id(now)
+    published = week in archive.published_weeks(archive_dir)
+    if published and not (args.force or args.dry_run):
+        print(f"Week {week} is already published; nothing to do.")
         return 0
 
+    # Read what a rebuild replaces before spending anything on the API.
+    previous = _previous_spend(archive_dir, week) if published else None
+    gathered = gather(cfg, archive_dir, week, now)
     if args.dry_run:
-        payload = rank.build_payload(clusters)
-        print(rank.SYSTEM_PROMPT, "\n")
-        print(rank.build_prompt(payload, cfg))
-        print(f"\n[dry-run] Would send {len(payload)} clusters to {cfg.model}.")
-        return 0
+        return _print_dry_run(cfg, gathered, recent_stories(archive_dir, week))
+    if not gathered.clusters:
+        log.error("Nothing new to rank for week %s; no issue published.", week)
+        return 1
+    return _publish(cfg, archive_dir, week, gathered, previous)
 
-    result = rank.rank_clusters(clusters, cfg)
-    breakdown = cost.usage_cost(result.model, result.input_tokens, result.output_tokens)
-    stories = filters.apply_source_weight(result.stories, clusters, cfg)
-    stories = filters.apply_min_score(stories, cfg.min_score)
-    week = week_id(datetime.now(timezone.utc))
 
-    def record(item_count: int) -> None:
-        # Burn the fetched items (so we don't re-pay to re-rank them) and log the
-        # run's cost, whether or not any story survived the filters.
-        with store.connect(db_path) as conn:
-            store.record_items(conn, [item for cluster in clusters for item in cluster], week)
-            store.record_digest(
-                conn,
-                week,
-                item_count,
-                model=result.model,
-                input_tokens=result.input_tokens,
-                output_tokens=result.output_tokens,
-                cost_usd=breakdown.total_usd,
-            )
+def _print_dry_run(cfg: config_mod.Config, gathered: Gathered, recent: list[dict]) -> int:
+    from sift import rank
 
-    if not stories:
-        log.warning(
-            "All %d ranked stories scored below min_score=%d; recording the run, "
-            "no digest written (cost $%.4f).",
-            len(result.stories),
-            cfg.min_score,
-            breakdown.total_usd,
-        )
-        record(0)
-        return 0
-
-    digest = render.build_digest(
-        week, stories, clusters, feed_results, cost_usd=breakdown.total_usd
-    )
-    digest["stories"] = digest["stories"][: cfg.max_items_per_digest]
-
-    out_dir = digests_dir(root)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    html_path = out_dir / f"{week}.html"
-    render.render_html(digest, html_path, site_url=cfg.site_url, cost_usd=breakdown.total_usd)
-    render.render_json(digest, out_dir / f"{week}.json")
-    log.info(
-        "Wrote docs/digests/%s.html and .json (%d stories); run cost $%.4f",
-        week,
-        len(digest["stories"]),
-        breakdown.total_usd,
-    )
-    record(len(digest["stories"]))
-
-    _maybe_rebuild_site(root, db_path, cfg)
-
-    if cfg.email and cfg.email.enabled:
-        try:
-            deliver.send_digest(cfg.email, html_path.read_text(encoding="utf-8"), week)
-        except deliver.DeliveryError as exc:
-            log.error("Digest written but email delivery failed: %s", exc)
+    payload = rank.build_payload(gathered.clusters)
+    print(rank.SYSTEM_PROMPT, "\n")
+    print(rank.build_prompt(payload, cfg, recent))
+    print(f"\n[dry-run] Would send {len(payload)} clusters to {cfg.model}.")
     return 0
 
 
@@ -163,12 +292,14 @@ def cmd_email(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
-    html_path = digests_dir(args.config.parent) / f"{args.week}.html"
-    if not html_path.exists():
-        print(f"No digest found at {html_path}", file=sys.stderr)
+    archive_dir = _archive_dir(args)
+    # Checking the list also keeps the argument from naming a file elsewhere.
+    if args.week not in archive.published_weeks(archive_dir):
+        print(f"No digest found for week {args.week} in {archive_dir}", file=sys.stderr)
         return 1
+    html = _digest_html(archive.load_digest(archive_dir, args.week), cfg)
     try:
-        deliver.send_digest(cfg.email, html_path.read_text(encoding="utf-8"), args.week)
+        deliver.send_digest(cfg.email, html, args.week)
     except deliver.DeliveryError as exc:
         print(f"Email failed: {exc}", file=sys.stderr)
         return 1
@@ -177,21 +308,27 @@ def cmd_email(args: argparse.Namespace) -> int:
 
 
 def cmd_history(args: argparse.Namespace) -> int:
-    db_path = args.config.parent / "sift.db"
-    with store.connect(db_path) as conn:
-        records = store.digest_history(conn)
-    if not records:
+    archive_dir = _archive_dir(args)
+    weeks = archive.published_weeks(archive_dir)
+    if not weeks:
         print("No digests recorded yet.")
         return 0
-    for record in records:
+    costs = []
+    for week in weeks:
+        digest = archive.load_digest(archive_dir, week)
+        run = digest.get("run") or {}
+        cost_usd = run.get("cost_usd", digest.get("cost_usd"))
+        costs.append(cost_usd)
         print(
-            f"{record.week}  {record.item_count:2d} stories  "
-            f"{(record.model or '-'):18s}  "
-            f"{record.input_tokens:>7d} in / {record.output_tokens:>6d} out  "
-            f"${record.cost_usd:.4f}"
+            f"{week}  {len(digest['stories']):2d} stories  "
+            f"{(run.get('model') or '-'):18s}  "
+            f"{run.get('input_tokens') or 0:>7d} in / {run.get('output_tokens') or 0:>6d} out  "
+            f"{_money(cost_usd)}"
         )
-    total = sum(record.cost_usd for record in records)
-    print(f"\nTotal across {len(records)} runs: ${total:.4f}")
+    unknown = costs.count(None)
+    note = f" ({unknown} of unknown cost not counted)" if unknown else ""
+    total = sum(cost_usd for cost_usd in costs if cost_usd is not None)
+    print(f"\nTotal across {len(weeks)} issues: ${total:.4f}{note}")
     return 0
 
 
@@ -199,10 +336,10 @@ def cmd_site(args: argparse.Namespace) -> int:
     from sift import site
 
     root = args.config.parent
-    db_path = root / "sift.db"
     cfg = config_mod.load_config(args.config)
-    pages = site.build_site(root, db_path, cfg)
-    print(f"Built {pages} site page(s) under docs/.")
+    out = args.out or root / "_site"
+    pages = site.build_site(_archive_dir(args), out, cfg, root / "content")
+    print(f"Built {pages} site page(s) under {out}.")
     return 0
 
 
@@ -241,27 +378,6 @@ def cmd_add(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_add_x(args: argparse.Namespace) -> int:
-    cfg = config_mod.load_config(args.config)
-    if not cfg.x_bridge_url:
-        print(
-            "No X bridge configured. Set [x] bridge_url in config.toml first "
-            "(see the guide — Sift reads X through an RSS bridge).",
-            file=sys.stderr,
-        )
-        return 1
-    handle = args.handle.lstrip("@")
-    url = cfg.x_bridge_url.format(handle=handle)
-    title, error = _validate_feed(url)
-    if error:
-        print(f"X feed for @{handle} {error}\n  ({url})", file=sys.stderr)
-        return 1
-    name = f"X · @{handle}"
-    config_mod.append_feed(args.config, name, url)
-    print(f"Added X feed: {name} ({url})")
-    return 0
-
-
 def cmd_list(args: argparse.Namespace) -> int:
     cfg = config_mod.load_config(args.config)
     for feed in cfg.feeds:
@@ -269,16 +385,6 @@ def cmd_list(args: argparse.Namespace) -> int:
         weight = f"  (x{feed.weight:g})" if feed.weight != 1.0 else ""
         print(f"{feed.name}: {feed.url}{hint}{weight}")
     return 0
-
-
-def _maybe_rebuild_site(root: Path, db_path: Path, cfg: config_mod.Config) -> None:
-    """Rebuild the static site after a run; never let it fail the run."""
-    try:
-        from sift import site
-
-        site.build_site(root, db_path, cfg)
-    except Exception:  # noqa: BLE001 - site rebuild is best-effort
-        log.exception("Site rebuild failed (digest still written)")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -290,10 +396,17 @@ def main(argv: list[str] | None = None) -> int:
         help="Path to config.toml (default: project root)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+    archived = argparse.ArgumentParser(add_help=False)
+    archived.add_argument(
+        "--archive", type=Path, help="Published weeks (default: archive/ beside the config)"
+    )
 
-    run_parser = sub.add_parser("run", help="Run the weekly pipeline")
+    run_parser = sub.add_parser("run", parents=[archived], help="Publish this week's issue")
     run_parser.add_argument(
         "--dry-run", action="store_true", help="Print what would be sent to the API; no API call"
+    )
+    run_parser.add_argument(
+        "--force", action="store_true", help="Rank and publish again if the week already exists"
     )
     run_parser.set_defaults(func=cmd_run)
 
@@ -301,21 +414,18 @@ def main(argv: list[str] | None = None) -> int:
     add_parser.add_argument("url")
     add_parser.set_defaults(func=cmd_add)
 
-    addx_parser = sub.add_parser("add-x", help="Add an X handle via the configured RSS bridge")
-    addx_parser.add_argument("handle", help="X handle, e.g. karpathy or @karpathy")
-    addx_parser.set_defaults(func=cmd_add_x)
-
     list_parser = sub.add_parser("list", help="List configured feeds")
     list_parser.set_defaults(func=cmd_list)
 
-    email_parser = sub.add_parser("email", help="Email a previously rendered digest")
+    email_parser = sub.add_parser("email", parents=[archived], help="Email a published issue")
     email_parser.add_argument("week", help="Digest week id, e.g. 2026-26")
     email_parser.set_defaults(func=cmd_email)
 
-    history_parser = sub.add_parser("history", help="Show run history and cost")
+    history_parser = sub.add_parser("history", parents=[archived], help="Show issues and cost")
     history_parser.set_defaults(func=cmd_history)
 
-    site_parser = sub.add_parser("site", help="Rebuild the static site under docs/")
+    site_parser = sub.add_parser("site", parents=[archived], help="Build the static site")
+    site_parser.add_argument("--out", type=Path, help="Output directory (default: _site)")
     site_parser.set_defaults(func=cmd_site)
 
     args = parser.parse_args(argv)

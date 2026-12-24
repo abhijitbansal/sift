@@ -51,7 +51,6 @@ class Config:
     thinking: str = DEFAULT_THINKING
     effort: str | None = None
     site_url: str = DEFAULT_SITE_URL
-    x_bridge_url: str | None = None
     email: EmailConfig | None = None
     # Asked once if the main model refuses the ranking request.
     fallback_model: str | None = None
@@ -146,12 +145,6 @@ def load_config(path: Path) -> Config:
         if effort not in EFFORT_LEVELS:
             raise ValueError(f"sift.effort must be one of {EFFORT_LEVELS}")
 
-    x_bridge_url = raw.get("x", {}).get("bridge_url")
-    if x_bridge_url is not None:
-        x_bridge_url = str(x_bridge_url)
-        if "{handle}" not in x_bridge_url:
-            raise ValueError("[x] bridge_url must contain the '{handle}' placeholder")
-
     return Config(
         feeds=feeds,
         model=str(sift_cfg.get("model", DEFAULT_MODEL)),
@@ -163,7 +156,6 @@ def load_config(path: Path) -> Config:
         thinking=thinking,
         effort=effort,
         site_url=site_url,
-        x_bridge_url=x_bridge_url,
         email=_parse_email(raw.get("email")),
         fallback_model=str(sift_cfg.get("fallback_model", "")).strip() or None,
     )

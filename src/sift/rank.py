@@ -219,7 +219,7 @@ def build_call_kwargs(
 
 
 def rank_clusters(
-    clusters: list[list[Item]], config: Config, recent: Sequence[dict] = ()
+    clusters: list[list[Item]], config: Config, recent: Sequence[dict]
 ) -> RankResult:
     """Rank the week with one API call, plus one more if the model refuses.
 
