@@ -62,6 +62,7 @@ jobs:
           name: prepared
           path: prepared.json
           if-no-files-found: error
+          overwrite: true # when a failed run is run again
 
   claim:
     needs: prepare
@@ -134,6 +135,7 @@ jobs:
           name: week
           path: out
           if-no-files-found: error
+          overwrite: true # when a failed run is run again
 
   save:
     needs: [prepare, claim, rank]

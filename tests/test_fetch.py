@@ -407,3 +407,16 @@ def test_feeds_left_when_the_time_is_up_count_as_failed(monkeypatch):
     monkeypatch.setattr(fetch, "fetch_feed", lambda client, feed: [_item("a")])
     _, results = fetch.fetch_all((Feed("A", "https://a"), Feed("B", "https://b")))
     assert [result.ok for result in results] == [True, False]
+
+
+@pytest.mark.parametrize("gap", [{"id": None}, {"id": ""}, {"title": None}, {"title": ""}])
+def test_a_paper_without_an_id_or_title_is_dropped(gap):
+    paper = {"id": "2612.1", "title": "T", "submittedOnDailyAt": "2026-12-21T00:00:00Z", **gap}
+    assert fetch._parse_papers([{"paper": paper}], "Papers") == []
+
+
+def test_a_failed_day_of_papers_does_not_hide_the_other_days(no_dns):
+    paper = {"id": "2612.1", "title": "Good", "submittedOnDailyAt": "2026-12-21T00:00:00Z"}
+    answers = iter([httpx.Response(500), httpx.Response(200, json=[{"paper": paper}])])
+    feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", pages=2)
+    assert [i.title for i in fetch.fetch_feed(_client(lambda r: next(answers)), feed)] == ["Good"]

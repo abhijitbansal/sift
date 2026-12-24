@@ -173,6 +173,9 @@ def fetch_feed(client: httpx.Client, feed: Feed) -> list[Item]:
             else:
                 items += _parse_feed(response, feed)
         except (httpx.HTTPError, UnsafeURLError, FeedTooSlowOrLarge, ValueError, TypeError) as exc:
+            if feed.format == "hf_papers":
+                log.warning("Skipped one day of %s: %s", feed.name, exc)
+                continue  # each page is a separate day
             if page == 1:
                 raise
             log.warning("Stopped at page %d of %s: %s", page, feed.name, exc)
@@ -189,6 +192,8 @@ def _parse_paper(entry: object, source: str) -> tuple[int, Item] | None:
     """One Hugging Face paper with its votes, or None if a field is unusable."""
     try:
         paper = entry["paper"]
+        if not paper["id"] or not paper["title"]:
+            raise ValueError("no id or title")
         published = datetime.fromisoformat(paper["submittedOnDailyAt"])
         if published.tzinfo is None:
             published = published.replace(tzinfo=timezone.utc)
