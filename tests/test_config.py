@@ -394,11 +394,20 @@ def test_shipped_sources():
 
     assert feeds["SemiAnalysis"].url == "https://newsletter.semianalysis.com/feed"
     assert feeds["Andrej Karpathy blog"].url == "https://karpathy.bearblog.dev/feed/"
-    arxiv = feeds["arXiv agents and code"]
-    assert arxiv.url.startswith("https://export.arxiv.org/api/query?")
-    assert "sortBy=submittedDate&sortOrder=descending" in arxiv.url
-    assert arxiv.max_items == 25
+    papers = feeds["Hugging Face Papers"]
+    assert (papers.format, papers.max_items) == ("hf_papers", 25)
     ford = feeds["Ford Authority"]
     assert ford.url == "https://fordauthority.com/feed/"
-    assert ford.weight == 0.8
+    assert (ford.weight, ford.pages) == (0.8, 8)
     assert {"AI", "software", "autonomous"} <= set(ford.include)
+
+
+@pytest.mark.parametrize("line", ["pages = 0", 'format = "xml"'])
+def test_feed_rejects_bad_pages_and_format(tmp_path, line):
+    path = tmp_path / "config.toml"
+    path.write_text(
+        '[sift]\ninterest_profile = "x"\n[[feeds]]\nname = "F"\n'
+        f'url = "https://example.com/feed"\n{line}\n'
+    )
+    with pytest.raises(ValueError):
+        config_mod.load_config(path)

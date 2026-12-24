@@ -15,6 +15,7 @@ DEFAULT_SMTP_PORT = 587
 DEFAULT_THINKING = "off"
 DEFAULT_SITE_URL = "https://abhijitbansal.github.io/sift/"
 THINKING_MODES = ("off", "adaptive")
+FEED_FORMATS = ("rss", "hf_papers")
 EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 
 
@@ -27,6 +28,10 @@ class Feed:
     max_items: int | None = None
     # Keep only items whose title or summary has one of these, as whole words.
     include: tuple[str, ...] = ()
+    # How many WordPress-style pages (?paged=N) to read, for feeds holding only a day.
+    pages: int = 1
+    # "hf_papers" reads Hugging Face's daily papers JSON, most upvoted first.
+    format: str = "rss"
 
 
 @dataclass(frozen=True)
@@ -75,6 +80,12 @@ def _parse_feed(entry: dict) -> Feed:
     include = entry.get("include", [])
     if not isinstance(include, list) or not all(isinstance(t, str) and t.strip() for t in include):
         raise ValueError(f"Feed '{name}' include must be a list of non-empty strings")
+    pages = entry.get("pages", 1)
+    if type(pages) is not int or pages < 1:
+        raise ValueError(f"Feed '{name}' pages must be a whole number >= 1, got {pages!r}")
+    feed_format = entry.get("format", "rss")
+    if feed_format not in FEED_FORMATS:
+        raise ValueError(f"Feed '{name}' format must be one of {FEED_FORMATS}")
     return Feed(
         name=name,
         url=entry["url"],
@@ -82,6 +93,8 @@ def _parse_feed(entry: dict) -> Feed:
         weight=weight,
         max_items=max_items,
         include=tuple(term.strip() for term in include),
+        pages=pages,
+        format=feed_format,
     )
 
 

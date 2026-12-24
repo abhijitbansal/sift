@@ -8,6 +8,7 @@ import logging
 import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 
 import feedparser
 import httpx
@@ -102,11 +103,47 @@ def _fetch_url(client: httpx.Client, url: str) -> httpx.Response:
     raise UnsafeURLError(f"too many redirects starting at {url}")
 
 
-def fetch_feed(client: httpx.Client, feed: Feed) -> list[Item]:
-    response = _fetch_url(client, feed.url)
+def _get(client: httpx.Client, url: str) -> httpx.Response:
+    response = _fetch_url(client, url)
     response.raise_for_status()
+    return response
+
+
+def fetch_feed(client: httpx.Client, feed: Feed) -> list[Item]:
+    response = _get(client, feed.url)
+    if feed.format == "hf_papers":
+        return _parse_papers(response.json(), feed.name)
+    items = _parse_feed(response, feed)
+    for page in range(2, feed.pages + 1):
+        try:
+            more = _get(client, str(httpx.URL(feed.url).copy_merge_params({"paged": page})))
+        except httpx.HTTPError as exc:
+            log.warning("Stopped at page %d of %s: %s", page, feed.name, exc)
+            break
+        items += _parse_feed(more, feed)
+    return items
+
+
+def _parse_feed(response: httpx.Response, feed: Feed) -> list[Item]:
     parsed = feedparser.parse(response.content)
     return [item for entry in parsed.entries if (item := parse_entry(entry, feed.name))]
+
+
+def _parse_papers(entries: list[dict], source: str) -> list[Item]:
+    """Hugging Face's daily papers, most upvoted first, linked to arXiv."""
+    papers = [entry.get("paper") or {} for entry in entries]
+    papers = [p for p in papers if p.get("id") and p.get("title") and p.get("submittedOnDailyAt")]
+    papers.sort(key=lambda paper: paper.get("upvotes") or 0, reverse=True)
+    return [
+        Item(
+            title=strip_html(str(paper["title"])),
+            url=f"https://arxiv.org/abs/{quote(str(paper['id']), safe='')}",
+            source=source,
+            published=datetime.fromisoformat(paper["submittedOnDailyAt"]).astimezone(timezone.utc),
+            summary=strip_html(str(paper.get("summary") or ""))[:SUMMARY_MAX_CHARS],
+        )
+        for paper in papers
+    ]
 
 
 def _matches(item: Item, terms: tuple[str, ...]) -> bool:
@@ -117,10 +154,13 @@ def _matches(item: Item, terms: tuple[str, ...]) -> bool:
     )
 
 
-def _select(items: list[Item], feed: Feed) -> list[Item]:
-    """Apply the feed's ``include`` terms, then keep its newest ``max_items``."""
+def select(items: list[Item], feed: Feed) -> list[Item]:
+    """Apply the feed's ``include`` terms, then keep ``max_items``: the newest, or
+    the most upvoted for papers, which already arrive in that order."""
     if feed.include:
         items = [item for item in items if _matches(item, feed.include)]
+    if feed.format == "hf_papers":
+        return items[: feed.max_items]
     if feed.max_items is not None:
         undated = datetime.min.replace(tzinfo=timezone.utc)
         items = sorted(items, key=lambda item: item.published or undated, reverse=True)
@@ -155,7 +195,7 @@ def fetch_all(feeds: tuple[Feed, ...]) -> tuple[list[Item], list[FeedResult]]:
                 log.error("Feed failed, skipping: %s (%s): %s", feed.name, feed.url, exc)
                 results.append(FeedResult(feed.name, feed.url, 0, ok=False))
                 continue
-            kept = _select(feed_items, feed)
+            kept = select(feed_items, feed)
             log.info("Fetched %d items from %s (%d kept)", len(feed_items), feed.name, len(kept))
             results.append(_result(feed, feed_items, len(kept), datetime.now(timezone.utc)))
             items.extend(kept)

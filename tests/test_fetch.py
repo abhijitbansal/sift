@@ -3,8 +3,11 @@
 from datetime import datetime, timezone
 
 import feedparser
+import httpx
 import pytest
 
+from sift import fetch
+from sift.config import Feed
 from sift.fetch import SUMMARY_MAX_CHARS, parse_entry, strip_html
 
 SAMPLE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
@@ -258,3 +261,53 @@ def test_arxiv_links_are_canonical_so_the_seen_check_matches_old_history(link):
     item = parse_entry({"title": "Paper", "link": link}, source="arXiv")
 
     assert item.url == "https://arxiv.org/abs/2612.01234"
+
+
+@pytest.fixture
+def no_dns(monkeypatch):
+    monkeypatch.setattr(fetch, "is_safe_fetch_target", lambda url: True)
+
+
+def _transport(pages: dict[str, httpx.Response]) -> httpx.Client:
+    return httpx.Client(transport=httpx.MockTransport(lambda r: pages[str(r.url)]))
+
+
+def _rss(*links: str) -> httpx.Response:
+    entries = "".join(f"<item><title>T</title><link>{link}</link></item>" for link in links)
+    return httpx.Response(200, text=f"<rss version='2.0'><channel>{entries}</channel></rss>")
+
+
+def test_a_paged_feed_reads_every_page(no_dns):
+    feed = Feed("Ford", "https://example.com/feed/", pages=3)
+    client = _transport({
+        "https://example.com/feed/": _rss("https://example.com/1"),
+        "https://example.com/feed/?paged=2": _rss("https://example.com/2"),
+        "https://example.com/feed/?paged=3": _rss("https://example.com/3"),
+    })
+    assert [item.url[-1] for item in fetch.fetch_feed(client, feed)] == ["1", "2", "3"]
+
+
+def test_a_failed_later_page_keeps_the_earlier_ones(no_dns):
+    feed = Feed("Ford", "https://example.com/feed/", pages=3)
+    client = _transport({
+        "https://example.com/feed/": _rss("https://example.com/1"),
+        "https://example.com/feed/?paged=2": httpx.Response(404),
+    })
+    assert len(fetch.fetch_feed(client, feed)) == 1
+
+
+def test_papers_come_most_upvoted_first_and_link_to_arxiv(no_dns):
+    def paper(number: int, upvotes: int) -> dict:
+        return {"paper": {
+            "id": f"2612.0000{number}", "title": f"Paper {number}", "summary": "About agents.",
+            "upvotes": upvotes, "submittedOnDailyAt": "2026-12-21T00:00:00.000Z",
+        }}
+
+    feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", max_items=2)
+    body = [paper(1, 5), paper(2, 90), {"paper": {"title": "no id"}}, paper(3, 40)]
+    client = _transport({feed.url: httpx.Response(200, json=body)})
+    items = fetch.select(fetch.fetch_feed(client, feed), feed)
+    assert [item.url for item in items] == [
+        "https://arxiv.org/abs/2612.00002", "https://arxiv.org/abs/2612.00003",
+    ]
+    assert items[0].published.isoformat() == "2026-12-21T00:00:00+00:00"
