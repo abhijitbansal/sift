@@ -104,6 +104,13 @@ ARROW_SVG = (
 )
 
 
+def script_json(data) -> str:
+    """JSON safe to place inside a <script> element: with <, > and & escaped, no
+    string in it can close the element or open a comment."""
+    encoded = json.dumps(data, separators=(",", ":"))
+    return encoded.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
 def wrap(
     title: str, body_html: str, *, prefix: str, active: str, cfg: Config, rel: str,
     latest_week: str | None = None,
@@ -140,6 +147,7 @@ def wrap(
         apple=f"{prefix}assets/apple-touch-icon.png",
         manifest=f"{prefix}site.webmanifest",
         theme_color=PALETTE.accent,
+        feed=f"{prefix}feed.xml",
         theme_bootstrap=THEME_BOOTSTRAP,
         theme_toggle=THEME_TOGGLE,
         theme_js=THEME_JS,
@@ -165,6 +173,7 @@ _PAGE = """<!DOCTYPE html>
 <link rel="icon" href="{ico}" sizes="32x32" type="image/x-icon">
 <link rel="apple-touch-icon" href="{apple}">
 <link rel="manifest" href="{manifest}">
+<link rel="alternate" type="application/rss+xml" title="Sift" href="{feed}">
 <meta name="theme-color" content="{theme_color}">
 {og}
 {theme_bootstrap}

@@ -13,7 +13,17 @@ import logging
 import shutil
 from pathlib import Path
 
-from sift import archive_pages, card, chrome, pages, render, styles
+from sift import (
+    archive_pages,
+    card,
+    chrome,
+    pages,
+    render,
+    rss,
+    search,
+    storylines,
+    styles,
+)
 from sift.config import Config
 from sift.issues import Issue, load_issues
 from sift.meta import abs_url
@@ -29,7 +39,7 @@ def build_site(archive: Path, out: Path, cfg: Config, content: Path) -> int:
     issues = load_issues(archive)
     _write_assets(out)
     _write_digests(archive, out / "digests", issues, cfg)
-    count = _write_pages(out, issues, cfg, content)
+    count = _write_pages(archive, out, issues, cfg, content)
     _write_agent_files(out, issues, cfg)
     log.info("Built %d site pages (%d issues)", count, len(issues))
     return count
@@ -88,16 +98,30 @@ def _write_cover_card(path: Path, issue: Issue, cfg: Config) -> bool:
     )
 
 
-def _write_pages(out: Path, issues: list[Issue], cfg: Config, content: Path) -> int:
-    latest = issues[0] if issues else None
-    home = pages.home_hero(latest) + pages.latest_strip(latest)
+def _write_pages(archive: Path, out: Path, issues: list[Issue], cfg: Config, content: Path) -> int:
+    chains = storylines.build_chains(issues)
     about = pages.render_prose(content / "about.md") + pages.configured_feeds_html(cfg)
     # (path, title, body, nav slug)
-    site_pages = (
-        ("index.html", "Sift — weekly AI-news curation", home, "index"),
+    site_pages = [
+        ("index.html", "Sift — the week in AI", pages.render_home(archive, cfg), "index"),
         ("about.html", "Sift — about", about, "about"),
         ("digests/index.html", "Sift — archive", archive_pages.archive_body(issues), "digests"),
-    )
+        (
+            "storylines/index.html",
+            "Sift — storylines",
+            archive_pages.storylines_body(chains),
+            "digests",
+        ),
+    ]
+    site_pages += [
+        (
+            f"storylines/{storylines.chain_id(chain)}.html",
+            f"Sift — {chain[-1].title}",
+            archive_pages.storyline_body(chain),
+            "digests",
+        )
+        for chain in chains
+    ]
     for rel, title, body, slug in site_pages:
         html = chrome.wrap(
             title,
@@ -106,14 +130,14 @@ def _write_pages(out: Path, issues: list[Issue], cfg: Config, content: Path) -> 
             active=slug,
             cfg=cfg,
             rel="" if rel == "index.html" else rel,
-            latest_week=latest.week if latest else None,
+            latest_week=issues[0].week if issues else None,
         )
         _write(out / rel, html)
     return len(site_pages)
 
 
 def _write_agent_files(out: Path, issues: list[Issue], cfg: Config) -> None:
-    """The digest manifest and the llms.txt guide."""
+    """The machine-readable files: manifest, llms.txt, RSS and search index."""
     manifest = {
         "title": "Sift",
         "tagline": chrome.TAGLINE,
@@ -133,6 +157,8 @@ def _write_agent_files(out: Path, issues: list[Issue], cfg: Config) -> None:
     }
     _write(out / "digests" / "index.json", json.dumps(manifest, indent=2) + "\n")
     _write(out / "llms.txt", LLMS_TXT)
+    _write(out / "feed.xml", rss.feed_from(issues, cfg))
+    _write(out / "assets" / "search.json", json.dumps(search.index_from(issues)) + "\n")
 
 
 LLMS_TXT = """# Sift

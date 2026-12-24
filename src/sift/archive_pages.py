@@ -1,11 +1,12 @@
-"""The archive index page."""
+"""The archive page and the storyline pages."""
 
 from __future__ import annotations
 
 from html import escape
 
-from sift.issues import Issue
-from sift.pages import next_week_id
+from sift import storylines
+from sift.issues import Issue, StoryRef
+from sift.pages import next_week_id, timeline, weeks_in_order
 from sift.weeks import week_end, week_range
 
 
@@ -16,13 +17,15 @@ def _meta_line(issue: Issue) -> str:
     return " &middot; ".join(bits)
 
 
-def _issue_row(issue: Issue) -> str:
-    label = f"{issue.week} {week_range(issue.week)}".lower()
+def _row(week: str, issue: Issue | None) -> str:
+    label = (
+        f'<span><span class="wk">{escape(week)}</span>'
+        f'<span class="rng">{escape(week_range(week))}</span></span>'
+    )
+    if issue is None:
+        return f'<li class="gap">{label}<span class="lead">No issue this week</span></li>'
     return (
-        f'<li data-label="{escape(label)}">'
-        f'<a href="{escape(issue.week)}.html">'
-        f'<span><span class="wk">{escape(issue.week)}</span>'
-        f'<span class="rng">{escape(week_range(issue.week))}</span></span>'
+        f'<li><a href="{escape(week)}.html">{label}'
         f'<span class="lead">{escape(issue.lead)}</span>'
         f'<span class="meta">{_meta_line(issue)}</span></a></li>'
     )
@@ -38,50 +41,75 @@ def _next_slot(latest: Issue) -> str:
     )
 
 
+def _search_box() -> str:
+    return (
+        '<section class="search" aria-labelledby="search-h">\n'
+        '<h2 id="search-h">Search every story</h2>\n'
+        '<label for="search-input">Words from a headline, summary or source</label>\n'
+        '<input id="search-input" type="search" autocomplete="off" '
+        'data-index="../assets/search.json">\n'
+        '<p id="search-status" role="status"></p>\n'
+        '<ul id="search-results" class="search-results"></ul>\n'
+        "<noscript><p>Search needs JavaScript. Every issue is listed below.</p></noscript>\n"
+        "</section>\n"
+        '<script src="../assets/search.js" defer></script>\n'
+    )
+
+
 def archive_body(issues: list[Issue]) -> str:
     if not issues:
         return "<h1>Archive</h1>\n<p>No digests yet. The first one appears here when it is published.</p>"
-    options = "\n".join(
-        f'<option value="{escape(i.week)}.html">Week {escape(i.week)} &middot; '
-        f"{escape(week_range(i.week))}</option>"
-        for i in issues
-    )
-    rows = "\n".join(_issue_row(issue) for issue in issues)
+    rows = "\n".join(_row(week, issue) for week, issue in reversed(weeks_in_order(issues)))
     return (
         "<h1>Archive</h1>\n"
-        "<p>Each issue is a self-contained page with a JSON twin.</p>\n"
-        '<div class="archive-controls">\n'
-        '<input id="archive-filter" type="search" placeholder="Filter issues…" '
-        'aria-label="Filter issues">\n'
-        '<select id="archive-jump" aria-label="Jump to an issue">\n'
-        '<option value="">Jump to an issue…</option>\n'
-        f"{options}\n</select>\n</div>\n"
-        f'<ul class="archive" id="archive-list">\n{rows}\n</ul>\n'
-        '<p class="archive-empty" id="archive-empty" hidden>No issues match that filter.</p>\n'
+        "<p>Every issue, with the weeks that have none shown as gaps. "
+        '<a href="../feed.xml">Follow by RSS</a>.</p>\n'
+        f"{timeline(issues, prefix='../')}{_search_box()}"
+        '<p><a class="more-link" href="../storylines/index.html">'
+        "Storylines: stories that ran over several weeks</a></p>\n"
+        "<h2>All issues</h2>\n"
+        f'<ul class="archive">\n{rows}\n</ul>\n'
         f"{_next_slot(issues[0])}"
-        f"{_ARCHIVE_JS}"
     )
 
 
-_ARCHIVE_JS = """<script>
-(function () {
-  var jump = document.getElementById('archive-jump');
-  if (jump) jump.addEventListener('change', function () {
-    if (this.value) window.location.href = this.value;
-  });
-  var filter = document.getElementById('archive-filter');
-  var items = [].slice.call(document.querySelectorAll('#archive-list > li'));
-  var empty = document.getElementById('archive-empty');
-  if (filter) filter.addEventListener('input', function () {
-    var q = this.value.trim().toLowerCase();
-    var shown = 0;
-    items.forEach(function (li) {
-      var match = li.getAttribute('data-label').indexOf(q) !== -1;
-      li.hidden = !match;
-      if (match) shown++;
-    });
-    if (empty) empty.hidden = shown !== 0;
-  });
-})();
-</script>
-"""
+def _chain_card(chain: list[StoryRef]) -> str:
+    first, latest = chain[0], chain[-1]
+    return (
+        f'<li><a href="{escape(storylines.chain_id(chain))}.html">{escape(latest.title)}</a>'
+        f"<span>{len(chain)} stories, from week {escape(first.week)} to {escape(latest.week)}</span></li>"
+    )
+
+
+def storylines_body(chains: list[list[StoryRef]]) -> str:
+    """The list of storylines, the most recently active first."""
+    if not chains:
+        listing = (
+            "<p>No storylines yet. When a story carries on from an earlier issue, "
+            "the two are linked here.</p>"
+        )
+    else:
+        cards = "\n".join(_chain_card(chain) for chain in chains)
+        listing = f'<ul class="threads">\n{cards}\n</ul>'
+    return f"<h1>Storylines</h1>\n<p>Stories that ran over more than one week.</p>\n{listing}\n"
+
+
+def _step(story: StoryRef) -> str:
+    week = escape(story.week)
+    return (
+        f'<li><p class="kicker">Week {week} <span class="dot">·</span> '
+        f"{escape(week_range(story.week))}</p>\n"
+        f'<h2><a href="../digests/{week}.html#story-{story.rank}">{escape(story.title)}</a></h2>\n'
+        f"<p>{escape(story.summary)}</p></li>"
+    )
+
+
+def storyline_body(chain: list[StoryRef]) -> str:
+    """One storyline, told from its first story to its latest."""
+    steps = "\n".join(_step(story) for story in chain)
+    return (
+        f"<h1>{escape(chain[-1].title)}</h1>\n"
+        f"<p>A storyline of {len(chain)} stories, oldest first. "
+        '<a href="index.html">All storylines</a></p>\n'
+        f'<ol class="steps">\n{steps}\n</ol>\n'
+    )

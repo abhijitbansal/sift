@@ -277,7 +277,7 @@ def render_html(
 def _metrics_html(count: int, sources: list | None, cost: float | None) -> str:
     bits = [f"<b>{count}</b> stories"]
     if sources:
-        live = sum(1 for s in sources if s["ok"])
+        live = sum(1 for s in sources if _is_live(s))
         bits.append(f"<b>{live}/{len(sources)}</b> feeds live")
     if cost:
         bits.append(f"<b>${cost:.2f}</b> run")
@@ -344,17 +344,8 @@ def _sources_scanned_html(digest: dict) -> str:
     sources = digest.get("sources_scanned")
     if not sources:
         return ""
-    items = "".join(
-        f"<li>{escape(s['name'])} "
-        + (
-            f'<span class="cnt">{s["count"]}</span>'
-            if s["ok"]
-            else '<span class="cnt dead">dead</span>'
-        )
-        + "</li>"
-        for s in sources
-    )
-    live = sum(1 for s in sources if s["ok"])
+    items = "".join(f"<li>{escape(s['name'])} {_source_status(s)}</li>" for s in sources)
+    live = sum(1 for s in sources if _is_live(s))
     return (
         '<section class="scanned">\n'
         f"<h2>Sources scanned &middot; {live}/{len(sources)} live</h2>\n"
@@ -363,13 +354,27 @@ def _sources_scanned_html(digest: dict) -> str:
     )
 
 
+def _is_live(source: dict) -> bool:
+    """Newer issues record ``live`` (something published recently); older ones
+    only know whether the feed answered."""
+    live = source.get("live")
+    return bool(source["ok"] if live is None else live)
+
+
+def _source_status(source: dict) -> str:
+    if not source["ok"]:
+        return '<span class="cnt dead">dead</span>'
+    quiet = "" if _is_live(source) else ' <span class="cnt dead">quiet</span>'
+    return f'<span class="cnt">{int(source["count"])}</span>{quiet}'
+
+
 def _article(story: dict, rank: int) -> str:
     primary_url = story["links"][0]["url"] if story["links"] else "#"
     flag = '<span class="flag">needs verification</span>' if story["needs_verification"] else ""
-    chips = _source_chips(story["links"])
+    chips = source_chips(story["links"])
     return (
-        f'<article data-cat="{escape(story["category"])}">\n'
-        f'<span class="score" title="importance {story["score"]}/10">{story["score"]}</span>\n'
+        f'<article id="story-{rank}" data-cat="{escape(story["category"])}">\n'
+        f'<span class="score" title="importance {int(story["score"])}/10">{int(story["score"])}</span>\n'
         '<div class="art-body">\n'
         f'<span class="rank mono">#{rank}</span>\n'
         f'<h3><a href="{escape(safe_href(primary_url))}">{escape(story["title"])}</a>{flag}</h3>\n'
@@ -381,7 +386,7 @@ def _article(story: dict, rank: int) -> str:
     )
 
 
-def _source_chips(links: list[dict]) -> str:
+def source_chips(links) -> str:
     """One chip per distinct source domain. A story that cites the same domain
     several times (a thread of posts, say) gets a single chip with a count,
     rather than the same chip repeated."""
