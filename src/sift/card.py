@@ -33,32 +33,29 @@ CAT_COLORS = {
     category: _rgb(color) for category, color in _PALETTE.categories.items()
 }
 
-# Serif (wordmark / headline) and mono (data) font candidates, mirroring
-# scripts/gen_favicons.py. load_default() is the last resort so a card always
-# renders, even on a minimal box.
-SERIF_CANDIDATES = [
-    "/System/Library/Fonts/Supplemental/Georgia.ttf",
-    "/Library/Fonts/Georgia.ttf",
-    "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-]
-MONO_CANDIDATES = [
-    "/System/Library/Fonts/Menlo.ttc",
-    "/System/Library/Fonts/Monaco.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
-]
+# The site's own two faces (OFL, licences alongside), bundled so a card comes out
+# the same on the Mac and on a Linux runner. System fonts are never consulted.
+FONT_DIR = Path(__file__).resolve().parent / "fonts"
+DISPLAY_WEIGHT = 700
 
 
-def _font(candidates: list[str], size: int):
+def _load(name: str, size: int):
     from PIL import ImageFont
 
-    for path in candidates:
-        if Path(path).exists():
-            try:
-                return ImageFont.truetype(path, size)
-            except OSError:
-                continue
-    return ImageFont.load_default()
+    # Basic layout: the optional shaping library differs between platforms.
+    return ImageFont.truetype(str(FONT_DIR / name), size, layout_engine=ImageFont.Layout.BASIC)
+
+
+def display_font(size: int):
+    """Bricolage Grotesque, bold, with its optical size matched to the text."""
+    font = _load("BricolageGrotesque.ttf", size)
+    # Axis order in the file: optical size, weight, width.
+    font.set_variation_by_axes([min(96, max(12, size)), DISPLAY_WEIGHT, 100])
+    return font
+
+
+def mono_font(size: int):
+    return _load("DMMono-Regular.ttf", size)
 
 
 def _wrap(draw, text: str, font, max_w: int) -> list[str]:
@@ -81,7 +78,7 @@ def _base():
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
     draw.rectangle([0, 0, W, 12], fill=ACCENT)  # top accent rule
-    draw.text((72, 60), "SIFT", font=_font(SERIF_CANDIDATES, 132), fill=INK)
+    draw.text((72, 60), "SIFT", font=display_font(132), fill=INK)
     return img, draw
 
 
@@ -93,13 +90,13 @@ def render_static_card(path: Path) -> bool:
         draw.text(
             (76, 232),
             "Weekly AI signal — curated for one reader",
-            font=_font(SERIF_CANDIDATES, 44),
+            font=display_font(44),
             fill=MUTED,
         )
         draw.text(
             (76, 520),
             "one Claude call  ·  everything else local & free",
-            font=_font(MONO_CANDIDATES, 30),
+            font=mono_font(30),
             fill=ACCENT,
         )
         Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -127,10 +124,10 @@ def render_issue_card(
         draw.text(
             (76, 224),
             f"WEEK {week}  ·  {range_label}",
-            font=_font(MONO_CANDIDATES, 34),
+            font=mono_font(34),
             fill=ACCENT,
         )
-        head_font = _font(SERIF_CANDIDATES, 54)
+        head_font = display_font(54)
         y = 300
         for line in _wrap(draw, headline, head_font, W - 150)[:3]:
             draw.text((76, y), line, font=head_font, fill=INK)
@@ -147,7 +144,7 @@ def render_issue_card(
         draw.text(
             (76, 568),
             f"{story_count} stories  ·  {feed_count} feeds  ·  one Claude call",
-            font=_font(MONO_CANDIDATES, 28),
+            font=mono_font(28),
             fill=MUTED,
         )
         Path(path).parent.mkdir(parents=True, exist_ok=True)
