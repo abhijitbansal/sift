@@ -1,0 +1,784 @@
+{
+  "week": "2026-49",
+  "items": [
+    {
+      "title": "sqlite-utils 4.2.2",
+      "url": "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
+      "source": "Simon Willison",
+      "published": "2026-11-29T22:28:22+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Lenny's Podcast: Coding is solved\u2014now what do we do?",
+      "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+      "source": "Simon Willison",
+      "published": "2026-11-29T23:58:09+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+      "url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+      "source": "OpenAI News",
+      "published": "2026-11-30T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "People must remain in control of the future",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "source": "OpenAI News",
+      "published": "2026-11-30T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Netomi unlocks the agentic web for the enterprise",
+      "url": "https://openai.com/business/customer-stories/netomi-2026",
+      "source": "OpenAI News",
+      "published": "2026-11-30T08:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Edge AI in wonderland",
+      "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-30T11:16:32+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 483: Google's self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
+      "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing",
+      "source": "Import AI",
+      "published": "2026-11-30T13:31:36+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "AutoFA: Towards Targeted AI Improvement",
+      "url": "https://huggingface.co/blog/nvidia/autofa",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-30T13:56:10+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "My recent talks on the state of post-training & open models",
+      "url": "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
+      "source": "Interconnects AI",
+      "published": "2026-11-30T14:15:28+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "We're rolling out a new model training control for Search Services History.",
+      "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+      "source": "Google AI Blog",
+      "published": "2026-11-30T15:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Canva Competes in the AI Era: Models, Evals & MCP",
+      "url": "https://latent.space/p/canva/",
+      "source": "Latent.Space",
+      "published": "2026-11-30T15:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-30T15:10:01+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "How agents are reshaping software engineering",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+      "source": "Google AI Blog",
+      "published": "2026-11-30T17:00:00+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "\ud83d\udd2c Your Brain Is Not RAM: Your Personality Is In the Wetware \u2014 Viren Jain, Google Research",
+      "url": "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/",
+      "source": "Latent.Space",
+      "published": "2026-11-30T18:51:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Week Progress",
+      "url": "https://simonwillison.net/2026/Nov/30/week-progress/",
+      "source": "Simon Willison",
+      "published": "2026-11-30T19:57:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Situational Awareness: 2 years in to \"The Decade Ahead\"",
+      "url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+      "source": "Latent.Space",
+      "published": "2026-11-30T22:02:40+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "The Organizational AI Gap",
+      "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+      "source": "One Useful Thing",
+      "published": "2026-11-30T22:03:20+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "State of Open Source on Hugging Face: Fall 2026",
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-30T22:15:02+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "datasette 1.0a45",
+      "url": "https://simonwillison.net/2026/Dec/1/datasette/",
+      "source": "Simon Willison",
+      "published": "2026-12-01T00:04:32+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "source": "Hugging Face - Blog",
+      "published": "2026-12-01T15:50:26+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Quoting Josh Dunsterville",
+      "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
+      "source": "Simon Willison",
+      "published": "2026-12-01T16:10:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Inside Ramp's AI Transformation",
+      "url": "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-12-01T16:17:11+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "OpenAI and AWS expand partnership at re:Invent",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "source": "OpenAI News",
+      "published": "2026-12-01T16:30:00+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-01T16:58:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-01T17:01:46+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Gemini 4 Put Google DeepMind Back at the Frontier \u2014 Melvin Johnson & Omar Sanseviero",
+      "url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+      "source": "Latent.Space",
+      "published": "2026-12-01T20:18:12+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "AT Protocol: The Spaces Public Beta is Now Live",
+      "url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
+      "source": "Simon Willison",
+      "published": "2026-12-01T20:48:54+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "ty 1.0",
+      "url": "https://simonwillison.net/2026/Dec/1/ty/",
+      "source": "Simon Willison",
+      "published": "2026-12-01T21:53:09+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette 1.0a46",
+      "url": "https://simonwillison.net/2026/Dec/1/datasette-2/",
+      "source": "Simon Willison",
+      "published": "2026-12-01T23:08:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+      "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+      "source": "Simon Willison",
+      "published": "2026-12-01T23:59:01+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Voice Code Bench joins the Open ASR Leaderboard",
+      "url": "https://huggingface.co/blog/voice-code-bench",
+      "source": "Hugging Face - Blog",
+      "published": "2026-12-02T00:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+      "url": "https://openai.com/business/customer-stories/godaddy",
+      "source": "OpenAI News",
+      "published": "2026-12-02T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Momentic builds software tests that adapt as products change",
+      "url": "https://openai.com/business/customer-stories/momentic",
+      "source": "OpenAI News",
+      "published": "2026-12-02T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Bringing dots to more people in ChatGPT",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "source": "OpenAI News",
+      "published": "2026-12-02T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "source": "Anthropic News",
+      "published": "2026-12-02T00:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+      "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+      "source": "Latent.Space",
+      "published": "2026-12-02T00:02:51+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "source": "OpenAI News",
+      "published": "2026-12-02T01:05:00+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "source": "OpenAI News",
+      "published": "2026-12-02T08:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "source": "Hugging Face - Blog",
+      "published": "2026-12-02T15:06:47+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "How Ramp builds with AI",
+      "url": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-12-02T16:56:36+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
+      "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+      "source": "Interconnects AI",
+      "published": "2026-12-02T19:56:47+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "How Leave a Nest\u2019s CIO caught an outdated slide with his dot",
+      "url": "https://openai.com/business/customer-stories/leave-a-nest",
+      "source": "OpenAI News",
+      "published": "2026-12-02T20:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The demand for frontier intelligence",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "source": "OpenAI News",
+      "published": "2026-12-02T20:00:00+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "datasette 1.0a47",
+      "url": "https://simonwillison.net/2026/Dec/2/datasette/",
+      "source": "Simon Willison",
+      "published": "2026-12-02T20:09:05+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Datasette Charts: Datasette Advent Day 2",
+      "url": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
+      "source": "Simon Willison",
+      "published": "2026-12-02T23:59:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "\ud83d\udd2c Why LLMs May Get the Scientific Method Before They Get Biology \u2014 Sri Kosuri, Octant",
+      "url": "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/",
+      "source": "Latent.Space",
+      "published": "2026-12-03T02:15:24+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "source": "Hugging Face - Blog",
+      "published": "2026-12-03T05:01:31+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Quoting Matthew Prince",
+      "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+      "source": "Simon Willison",
+      "published": "2026-12-03T05:06:41+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
+      "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
+      "source": "Latent.Space",
+      "published": "2026-12-03T06:03:43+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Pillsbury is rethinking access to its collective legal knowledge",
+      "url": "https://openai.com/business/customer-stories/pillsbury",
+      "source": "OpenAI News",
+      "published": "2026-12-03T08:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How we measure alignment",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "source": "OpenAI News",
+      "published": "2026-12-03T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "3 Gemini holiday trends \u2014 and prompts to try",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
+      "source": "Google AI Blog",
+      "published": "2026-12-03T14:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+      "url": "https://openai.com/business/customer-stories/intuit",
+      "source": "OpenAI News",
+      "published": "2026-12-03T14:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "source": "Hugging Face - Blog",
+      "published": "2026-12-03T15:55:32+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "The latest AI news we announced in November 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+      "source": "Google AI Blog",
+      "published": "2026-12-03T17:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Pulse: new gig offers devs $150-$250p/h to train AI models",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-new-gig-offers-devs-150",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-12-03T17:20:57+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "source": "Google AI Blog",
+      "published": "2026-12-03T18:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-graphql 3.1a0",
+      "url": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
+      "source": "Simon Willison",
+      "published": "2026-12-03T19:04:57+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
+      "url": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
+      "source": "Simon Willison",
+      "published": "2026-12-03T23:59:21+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "url": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face - Blog",
+      "published": "2026-12-04T00:00:00+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Sierra completes 3 months of work in 2 days with Codex",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "source": "OpenAI News",
+      "published": "2026-12-04T00:00:00+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Deep Dive on Grok Bot 1.0 \u2014 Lauren Tan & Matt Palmer, SpaceXSI",
+      "url": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
+      "source": "Latent.Space",
+      "published": "2026-12-04T04:16:07+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "[AINews] Bots drive Cognition to $78B, Baseten at $30B \u2014 Bots are Hot!",
+      "url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
+      "source": "Latent.Space",
+      "published": "2026-12-04T04:47:10+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "source": "Hugging Face - Blog",
+      "published": "2026-12-04T15:30:06+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Expanding AI access for California\u2019s public servants",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "source": "OpenAI News",
+      "published": "2026-12-04T16:00:00+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+      "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+      "source": "Latent.Space",
+      "published": "2026-12-04T18:24:42+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "November sponsors-only newsletter",
+      "url": "https://simonwillison.net/2026/Dec/4/november/",
+      "source": "Simon Willison",
+      "published": "2026-12-04T18:48:52+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+      "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
+      "source": "Latent.Space",
+      "published": "2026-12-04T19:48:56+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
+      "url": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
+      "source": "Simon Willison",
+      "published": "2026-12-04T23:34:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+      "url": "https://simonwillison.net/2026/Dec/4/talk-python/",
+      "source": "Simon Willison",
+      "published": "2026-12-04T23:54:46+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source": "Anthropic News",
+      "published": "2026-12-05T00:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
+      "source": "Latent.Space",
+      "published": "2026-12-05T02:53:58+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Quoting Lawrence Lessig",
+      "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+      "source": "Simon Willison",
+      "published": "2026-12-05T06:14:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI News",
+      "published": "2026-12-05T09:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Yes, P-256 is probably cooked",
+      "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-05T17:37:21+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Quoting Joint statement from OpenAI and Anthropic",
+      "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+      "source": "Simon Willison",
+      "published": "2026-12-05T18:13:53+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "DKIM was introduced at a unlucky time; or, happy 20 years of CVE-2008-0166",
+      "url": "https://dreamstation.systems/personal/dkimdebian.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-05T19:12:56+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The need for at least a third mobile OS option",
+      "url": "https://blog.ovalerio.net/archives/3359",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-05T19:30:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Cryptography rumors are getting more specific",
+      "url": "https://www.johndcook.com/blog/2026/12/05/dlp-attack/",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-05T20:59:58+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "OpenBridge, a modern standard for industrial UIs",
+      "url": "https://www.openbridge.no",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-05T21:31:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-llm 0.2a0",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+      "source": "Simon Willison",
+      "published": "2026-12-05T23:12:52+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "I gave Claude a $100 drone and some instructions",
+      "url": "https://oleksgorpynich.com/blog/claude-drone",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-05T23:13:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+      "source": "Simon Willison",
+      "published": "2026-12-05T23:57:34+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
+      "url": "https://ghollbeck.github.io/claude-coke-blog/",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T00:06:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The bitter lesson for agent memory",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T00:06:28+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Linux 7.3 on a stock 4 MB Macintosh Plus",
+      "url": "https://github.com/ActionRetro/nugget-linux",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T00:37:45+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Open Music Theory",
+      "url": "https://viva.pressbooks.pub/openmusictheory/",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T02:03:12+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T02:14:12+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
+      "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T02:30:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T04:03:56+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "A Statement on Replacing Ed25519, and on Quantum-Secure Polyproto",
+      "url": "https://polyproto.org/blog/2026/12/04/pqc-situation/",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T05:32:56+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Top 100 Papers of 2026 \u2014 NeurIPS 2026 Preview with alphaXiv",
+      "url": "https://latent.space/p/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv/",
+      "source": "Latent.Space",
+      "published": "2026-12-06T05:37:01+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T05:37:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "WordPress Plugin WP Rocket CVE-2026-125812: Exploits in the Wild, Dissected",
+      "url": "https://noc.org/articles/wp-rocket-vulnerability-exploit-cve-2026-125812",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T06:12:48+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Minisign 2 Is Here",
+      "url": "https://00f.net/2026/12/04/minisign2/",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T06:49:14+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Intel confirms Hyper-Threading flaw in several CPUs",
+      "url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T07:53:47+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2 (Benchmark)",
+      "url": "https://bair.berkeley.edu/blog/2026/12/03/fcs2/",
+      "source": "Hacker News Front Page",
+      "published": "2026-12-06T09:03:28+00:00",
+      "cluster": null,
+      "story": null
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

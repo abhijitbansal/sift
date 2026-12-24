@@ -1,0 +1,514 @@
+{
+  "week": "2026-50",
+  "stories": [
+    {
+      "cluster_ids": [
+        1,
+        49,
+        73
+      ],
+      "title": "OpenAI releases GPT-6.3 Astra flagship model",
+      "category": "models_research",
+      "score": 9,
+      "rationale": "Major flagship model release with strong coding/agent benchmarks, directly in reader's interests.",
+      "summary": "OpenAI introduced GPT-6.3 Astra, reporting Terminal-Bench 4.1 scores above Gemini 4 Neon and Claude Fable 5.2 at roughly one-tenth the cost per task, plus native audio/video and persistent mode. Independent commentary notes strong benchmarks with modest additional token cost over the prior Astra version.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+          "source": "Latent.Space"
+        }
+      ],
+      "continues": "2026-47#1"
+    },
+    {
+      "cluster_ids": [
+        2,
+        10,
+        51
+      ],
+      "title": "AI-assisted vulnerability discovery: Mozilla finds 146 Firefox bugs with GPT-6 Cyber",
+      "category": "tooling",
+      "score": 7,
+      "rationale": "Concrete enterprise security deployment with real numbers; strong fit.",
+      "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks using OpenAI's GPT-6 Cyber, with engineers reviewing fixes before release, while OpenAI described using Codex to coordinate vulnerability response. Separately, Trail of Bits disclosed unpatched critical vulnerabilities in the orjson library after the maintainer declined to patch.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://openai.com/index/vulnerability-response-with-ai",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+          "source": "Simon Willison"
+        }
+      ],
+      "continues": "2026-45#6"
+    },
+    {
+      "cluster_ids": [
+        85,
+        74,
+        62,
+        0,
+        72
+      ],
+      "title": "Open-weight model policy fight: TRACE Act, Anthropic/Microsoft lobbying, and cyber safeguards",
+      "category": "policy",
+      "score": 7,
+      "rationale": "Significant open-weights regulation and lab lobbying dynamics affecting the field.",
+      "summary": "Reporting describes Anthropic and Microsoft lobbying for tougher rules on capable open models, alongside the TRACE Act, which sets differing rules for uploaders and downloaders of open weights. Anthropic also updated its usage policy to prohibit cryptanalysis uses and published updates to its catastrophic-risk assessments on misalignment and automated AI R&D.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://latent.space/p/ainews-template-substack-style-02ee96225573512b/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "source": "Anthropic News"
+        },
+        {
+          "url": "https://www.interconnects.ai/p/rsis-human-factors",
+          "source": "Interconnects AI"
+        }
+      ],
+      "continues": "2026-30#6"
+    },
+    {
+      "cluster_ids": [
+        75,
+        87,
+        79,
+        83,
+        80,
+        89,
+        98,
+        99
+      ],
+      "title": "Agentic software engineering: Lovable, software factories, and agent evals",
+      "category": "tooling",
+      "score": 7,
+      "rationale": "Directly matches agentic SDLC, harnesses, and evals interest.",
+      "summary": "A Latent Space and Syntax.fm feature examines how Lovable engineers its vibe-coding platform, while analyses debate the emerging \"software factory\" concept and agent systems engineering. Related work covers agentic commerce, swarm-vs-solo agent coordination, and new agent memory and wake-up evaluation harnesses like recall-eval and CUGA.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://latent.space/p/lovable/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://latent.space/p/apify/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/aisys/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/time-travel/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://huggingface.co/blog/training-swarms-part-2",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/recall-eval",
+          "source": "Hugging Face - Blog"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        9,
+        13
+      ],
+      "title": "AI energy use estimates and grid-congestion models",
+      "category": "infra",
+      "score": 6,
+      "rationale": "Concrete compute/energy data and grid tooling, matching infra interest.",
+      "summary": "OpenAI published estimates of the energy, water, and emissions per ChatGPT and Codex query along with methodology and limitations, and Google DeepMind introduced CANOS-PST and CANOS-Switch models to relieve power grid congestion in milliseconds. Both address the energy footprint and infrastructure constraints of AI and electricity systems.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+          "source": "Google DeepMind Blog"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        6,
+        15,
+        42
+      ],
+      "title": "AI for scientific structure: cryo-EM benchmark, AlphaFold Kinome, and image-integrity findings",
+      "category": "models_research",
+      "score": 5,
+      "rationale": "Capabilities research with benchmarks; moderate relevance.",
+      "summary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test models on 100 cryo-EM tasks, with GPT-6.2 Astra matching experts on simpler structures, while DeepMind's AlphaFold Kinome mapped cellular signaling across six species. Separately, an independent analysis reported re-used images across multiple Alzheimer's research papers.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "source": "Google DeepMind Blog"
+        },
+        {
+          "url": "https://science.caseyhandmer.com/alzheimers/",
+          "source": "Hacker News Front Page"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        46,
+        47,
+        48,
+        50,
+        52,
+        53,
+        56,
+        57,
+        58,
+        59,
+        60,
+        63,
+        64,
+        66,
+        68,
+        69
+      ],
+      "title": "Simon Willison's Datasette Advent: agents, local LLMs, and SQLite tooling",
+      "category": "tooling",
+      "score": 5,
+      "rationale": "Practical dev tooling with agent integration, but incremental releases.",
+      "summary": "Simon Willison's advent series shipped numerous Datasette updates including GraphQL and JSON APIs, SQLite migration tooling, Bluesky/AT Protocol auth, and Datasette Agent integrations for query composition. Several entries demonstrate running local models like Qwen and llama.cpp inside Datasette for data analysis and app building.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/9/datasette/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/8/datasette/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/7/llm/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/7/datasette-release-notes/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+          "source": "Simon Willison"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        91,
+        92,
+        90,
+        88,
+        101,
+        81,
+        84,
+        70,
+        71,
+        97
+      ],
+      "title": "Open model research and training infrastructure updates",
+      "category": "models_research",
+      "score": 5,
+      "rationale": "Open datasets, TPU training, and compute pipelines fit infra/research interest.",
+      "summary": "Hugging Face and partners detailed the open data behind NVIDIA's Nemotron models, training the next Olmo on Google Cloud TPUs, and petabyte-scale S3-to-Hub streaming, while analyses traced how US and Chinese LLM architectures borrow from each other. Additional posts covered NeurIPS 2026 top-papers roundups and semi-autonomous AI research trends.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+          "source": "Ahead of AI"
+        },
+        {
+          "url": "https://huggingface.co/blog/harness-adapters-for-all",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+          "source": "Import AI"
+        },
+        {
+          "url": "https://www.interconnects.ai/p/advice-for-new-people-in-ml",
+          "source": "Interconnects AI"
+        },
+        {
+          "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+          "source": "Hugging Face - Blog"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        76
+      ],
+      "title": "Decision models for agent security: benchmarking tool-call hijack defenses",
+      "category": "tooling",
+      "score": 5,
+      "rationale": "Agent security evals with comparative results, relevant to harnesses.",
+      "summary": "Latent Space benchmarked Gemini, Jev, and Clef as decision models for blocking hijacked tool calls without disrupting legitimate ones. Gemini led on accuracy, Jev was found leaky, and Clef roughly doubled costs.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://latent.space/p/decision-models-security/",
+          "source": "Latent.Space"
+        }
+      ],
+      "continues": "2026-46#9"
+    },
+    {
+      "cluster_ids": [
+        11,
+        12
+      ],
+      "title": "Perplexity and Millennium expand enterprise use of OpenAI Codex and models",
+      "category": "business",
+      "score": 4,
+      "rationale": "Real enterprise agentic coding deployments with named customers.",
+      "summary": "Perplexity detailed building and securing its AI search using Codex and Daybreak alongside GPT-6 models, while hedge fund Millennium signed a multiyear agreement expanding access to ChatGPT and Codex. Both cases describe ongoing engineering collaboration with OpenAI teams.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://openai.com/index/millennium-expands-openai-access",
+          "source": "OpenAI News"
+        }
+      ],
+      "continues": null
+    }
+  ],
+  "cost_usd": 0.1861,
+  "sources_scanned": [
+    {
+      "name": "Anthropic News",
+      "count": 293,
+      "ok": true
+    },
+    {
+      "name": "OpenAI News",
+      "count": 1459,
+      "ok": true
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "count": 100,
+      "ok": true
+    },
+    {
+      "name": "Google AI Blog",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Meta Engineering (AI Research)",
+      "count": 9,
+      "ok": true
+    },
+    {
+      "name": "Hacker News Front Page",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Simon Willison",
+      "count": 30,
+      "ok": true
+    },
+    {
+      "name": "Import AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "arXiv cs.AI",
+      "count": 0,
+      "ok": true
+    },
+    {
+      "name": "Interconnects AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "SemiAnalysis",
+      "count": 10,
+      "ok": true
+    },
+    {
+      "name": "Latent.Space",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "The Pragmatic Engineer",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "One Useful Thing",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Ahead of AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Hugging Face - Blog",
+      "count": 937,
+      "ok": true
+    },
+    {
+      "name": "Andrej Karpathy blog",
+      "count": 10,
+      "ok": true
+    },
+    {
+      "name": "X \u00b7 @karpathy",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "X \u00b7 @DrJimFan",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "X \u00b7 @ylecun",
+      "count": 0,
+      "ok": false
+    }
+  ],
+  "run": {
+    "model": "claude-opus-4-8",
+    "fallback": false,
+    "input_tokens": 19594,
+    "output_tokens": 3525,
+    "cost_usd": 0.186095
+  }
+}

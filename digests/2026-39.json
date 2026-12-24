@@ -1,0 +1,410 @@
+{
+  "week": "2026-39",
+  "stories": [
+    {
+      "cluster_ids": [
+        54,
+        13,
+        77,
+        57,
+        55
+      ],
+      "title": "Model price war: Claude Opus 5.5, GPT-6 Sol and Luna released, prices cut 40-50%",
+      "category": "models_research",
+      "score": 9,
+      "rationale": "Major frontier model releases with concrete pricing/capability changes, core reader interest.",
+      "summary": "Anthropic released Claude Opus 5.5 and OpenAI followed with GPT-6 Sol and GPT-6 Luna priced at roughly half their predecessors, triggering industry-wide price cuts of 40-50%. Practitioner analysis notes Luna's strong price-performance for application building, with library and plugin support updated to match.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://simonwillison.net/2026/Sep/22/opus-and-sol-and-luna/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://www.latent.space/p/ainews-claude-opus-55-the-new-default",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Sep/22/llm-anthropic/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Sep/22/llm/",
+          "source": "Simon Willison"
+        }
+      ],
+      "continues": "2026-36#1"
+    },
+    {
+      "cluster_ids": [
+        81,
+        61,
+        48,
+        82,
+        83
+      ],
+      "title": "Agentic coding reshapes the SDLC as RoR creator moves to agent-generated code",
+      "category": "tooling",
+      "score": 8,
+      "rationale": "Directly targets agentic dev tooling and SDLC automation with concrete practitioner accounts.",
+      "summary": "37signals' Ruby on Rails creator says agents now generate nearly all its code, reigniting the 'death of coding by hand' debate, while practitioners caution that agents raise required discipline and can flood teams with unread output. Related coverage examines Windows becoming agent-friendly and design-engineering practices in an agent era.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-end-of-coding-by-hand",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Sep/20/voxium/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Sep/24/harder/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/design-engineering-with-maggie-appleton",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/windows-and-ai",
+          "source": "The Pragmatic Engineer"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        0
+      ],
+      "title": "Claude discovers a novel enzyme system with CRISPR-like repeats",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Concrete capabilities research from a primary lab source in science domain.",
+      "summary": "Anthropic reports that Claude identified a novel enzyme system exhibiting CRISPR-like repeats. The announcement positions the model as a tool for genuine scientific discovery rather than retrieval.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://www.anthropic.com/news/claude-discovers-novel-enzyme-system",
+          "source": "Anthropic News"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        79,
+        84,
+        87,
+        90
+      ],
+      "title": "Open-weights momentum: Xiaomi MiMo-V2.6-Pro trained for $3M tops open leaderboards",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Cheap-to-train frontier open model plus ecosystem tooling; strong signal on open-model economics.",
+      "summary": "Xiaomi's MiMo-V2.6-Pro 1T-A42B reportedly became the top open-weights model despite a $3M training cost, while Hugging Face shipped tokenizers v1, llama.cpp quant support in Transformers, and accelerated vision-language models. Together these mark continued cost and accessibility gains in the open ecosystem.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://www.latent.space/p/ainews-xiaomi-mimo-v26-pro-1t-a42b",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://huggingface.co/blog/LiquidAI/lfm2-5-vl-dspark",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/transformers-llama-cpp-quants",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/tokenizers-v1",
+          "source": "Hugging Face - Blog"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        59,
+        80,
+        58,
+        33
+      ],
+      "title": "TypeSafe AI's Jev introduces 'decision models' returning structured confidence scores",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Novel model architecture directly relevant to agent harnesses and evals; concrete technical detail.",
+      "summary": "TypeSafe AI unveiled Jev, a 'System One' or decision model that returns floating-point category and confidence scores instead of text, aimed at production decision-making. Independent work has since shown similar single-forward-pass behavior can be approximated from standard LLMs like GLM-5.3-Flash.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://simonwillison.net/2026/Sep/21/jev/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://www.latent.space/p/jev",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Sep/22/llm-typesafe/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://www.privatemode.ai/blog/system-one-from-glm-flash",
+          "source": "Hacker News Front Page"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        71
+      ],
+      "title": "Stripe acquires OpenRouter for $7B",
+      "category": "business",
+      "score": 7,
+      "rationale": "Major AI-infra/business acquisition of a widely-used model routing layer.",
+      "summary": "A Latent.Space discussion reports that Stripe acquired OpenRouter, the model-routing marketplace, for $7B. The conversation covers OpenRouter's path from seed to acquisition amid a proliferation of frontier labs.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://www.latent.space/p/openrouter",
+          "source": "Latent.Space"
+        }
+      ],
+      "continues": "2026-34#5"
+    },
+    {
+      "cluster_ids": [
+        21,
+        23,
+        51
+      ],
+      "title": "Google DeepMind ships Gemini 3.8 Live, Live Avatar, and text-to-speech models",
+      "category": "models_research",
+      "score": 6,
+      "rationale": "Major model family update with new TTS models and 2,000+ voices, but partly consumer-facing.",
+      "summary": "Google DeepMind introduced Gemini 3.8 Live with Live Avatar and two new text-to-speech models offering over 2,000 voices plus custom voice cloning from a 30-second sample. Developers have already built bring-your-own-key playgrounds against the new TTS API.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://deepmind.google/blog/introducing-gemini-38-live-with-live-avatar/",
+          "source": "Google DeepMind Blog"
+        },
+        {
+          "url": "https://deepmind.google/blog/say-hello-to-gemini-38-text-to-speech/",
+          "source": "Google DeepMind Blog"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Sep/23/gemini-tts-playground/",
+          "source": "Simon Willison"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        69,
+        68,
+        70,
+        67
+      ],
+      "title": "Open-model balance of power, RSI skepticism, and US superintelligence strategy",
+      "category": "policy",
+      "score": 6,
+      "rationale": "Substantive analysis of US-China model gap and policy, aligned with infra/policy interests.",
+      "summary": "Interconnects published Congressional testimony on the current balance of power in open models alongside arguments questioning true recursive self-improvement, while Import AI covers a US superintelligence strategy. The pieces weigh frontier trajectory and international competition.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://www.interconnects.ai/p/the-current-balance-of-power-in-open",
+          "source": "Interconnects AI"
+        },
+        {
+          "url": "https://www.interconnects.ai/p/debating-rsi-the-us-china-gap-and",
+          "source": "Interconnects AI"
+        },
+        {
+          "url": "https://www.interconnects.ai/p/where-i-stand-on-rsi",
+          "source": "Interconnects AI"
+        },
+        {
+          "url": "https://importai.substack.com/p/import-ai-473-the-uss-superintelligence",
+          "source": "Import AI"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        86,
+        15,
+        18,
+        17,
+        8
+      ],
+      "title": "AI evaluation and safety-standards efforts: reproducible benchmarks and third-party assessments",
+      "category": "policy",
+      "score": 5,
+      "rationale": "Evals-focused, relevant to reader, but heavier on governance than concrete numbers.",
+      "summary": "UK AISI and EvalEval detailed work to make benchmark results reproducible, while OpenAI outlined principles for third-party safety assessments, global AI standards, a math advisory group, and a new MentalHealthBench. Together they push toward more rigorous, comparable AI evaluation.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://huggingface.co/blog/evaleval-aisi",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://openai.com/index/priorities-principles-third-party-assessments",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://openai.com/index/building-standards-next-phase-ai",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://openai.com/index/advisory-group-on-mathematics-and-ai",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://openai.com/index/introducing-mentalhealthbench",
+          "source": "OpenAI News"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        85
+      ],
+      "title": "NVIDIA Warp and MjWarp accelerate robotics simulation workflows",
+      "category": "infra",
+      "score": 5,
+      "rationale": "Concrete compute/robotics tooling from NVIDIA, moderately relevant to infra interests.",
+      "summary": "A Hugging Face post explains using NVIDIA Warp and MjWarp to speed up robotics simulation and learning workflows. It targets developers building GPU-accelerated physics and RL pipelines.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://huggingface.co/blog/nvidia/how-to-use-nvidia-warp-and-mjwarp",
+          "source": "Hugging Face - Blog"
+        }
+      ],
+      "continues": null
+    }
+  ],
+  "cost_usd": 0.194,
+  "sources_scanned": [
+    {
+      "name": "Anthropic News",
+      "count": 260,
+      "ok": true
+    },
+    {
+      "name": "OpenAI News",
+      "count": 1230,
+      "ok": true
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "count": 100,
+      "ok": true
+    },
+    {
+      "name": "Google AI Blog",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Meta Engineering (AI Research)",
+      "count": 9,
+      "ok": true
+    },
+    {
+      "name": "Hacker News Front Page",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Simon Willison",
+      "count": 30,
+      "ok": true
+    },
+    {
+      "name": "Import AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "arXiv cs.AI",
+      "count": 0,
+      "ok": true
+    },
+    {
+      "name": "Interconnects AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "SemiAnalysis",
+      "count": 10,
+      "ok": true
+    },
+    {
+      "name": "Latent.Space",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "The Pragmatic Engineer",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "One Useful Thing",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Ahead of AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Hugging Face - Blog",
+      "count": 868,
+      "ok": true
+    },
+    {
+      "name": "Andrej Karpathy blog",
+      "count": 10,
+      "ok": true
+    },
+    {
+      "name": "X \u00b7 @karpathy",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "X \u00b7 @DrJimFan",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "X \u00b7 @ylecun",
+      "count": 0,
+      "ok": false
+    }
+  ],
+  "run": {
+    "model": "claude-opus-4-8",
+    "fallback": false,
+    "input_tokens": 17326,
+    "output_tokens": 4295,
+    "cost_usd": 0.194005
+  }
+}

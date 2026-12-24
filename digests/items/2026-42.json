@@ -1,0 +1,640 @@
+{
+  "week": "2026-42",
+  "items": [
+    {
+      "title": "datasette-ports 0.4",
+      "url": "https://simonwillison.net/2026/Oct/12/datasette-ports/",
+      "source": "Simon Willison",
+      "published": "2026-10-12T04:57:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 476: Creativity and RSI; worse-than-China open weight models; AI goes to space",
+      "url": "https://importai.substack.com/p/import-ai-476-creativity-and-rsi",
+      "source": "Import AI",
+      "published": "2026-10-12T12:30:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "web-edit 0.1a0",
+      "url": "https://simonwillison.net/2026/Oct/12/web-edit/",
+      "source": "Simon Willison",
+      "published": "2026-10-12T15:54:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Profiling web-edit with Python 3.15: flame graphs and source heatmaps",
+      "url": "https://simonwillison.net/2026/Oct/12/python-3-15-web-edit-profiling/",
+      "source": "Simon Willison",
+      "published": "2026-10-12T16:58:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Hello Python 3.15, goodbye 3.10, and now I can use 3.11",
+      "url": "https://simonwillison.net/2026/Oct/12/python-3-15/",
+      "source": "Simon Willison",
+      "published": "2026-10-12T18:15:38+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Anthropic\u2019s Dynamic Workflows Coordinate Claude Agents (Updated with video!)",
+      "url": "https://www.latent.space/p/claude-dynamic-workflows",
+      "source": "Latent.Space",
+      "published": "2026-10-12T18:18:17+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "llm-meta-ai 0.2",
+      "url": "https://simonwillison.net/2026/Oct/12/llm-meta-ai/",
+      "source": "Simon Willison",
+      "published": "2026-10-12T23:58:46+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "web-edit 0.1a1",
+      "url": "https://simonwillison.net/2026/Oct/13/web-edit/",
+      "source": "Simon Willison",
+      "published": "2026-10-13T01:40:05+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Meta Muse Wonder & Wonder Full: MSL\u2019s Claude 5.5-tier Frontier Model",
+      "url": "https://www.latent.space/p/ainews-meta-muse-wonder-and-wonder",
+      "source": "Latent.Space",
+      "published": "2026-10-13T09:37:04+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Higgsfield takes AI video from 1 minute to over 10",
+      "url": "https://openai.com/index/higgsfield-longer-videos-voice",
+      "source": "OpenAI News",
+      "published": "2026-10-13T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Geoffrey Huntley",
+      "url": "https://simonwillison.net/2026/Oct/13/geoffrey-huntley/",
+      "source": "Simon Willison",
+      "published": "2026-10-13T13:32:00+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Gemini 4 Argon: Built to solve your hardest problems",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+      "source": "Google AI Blog",
+      "published": "2026-10-13T16:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Gemini 4 Argon: Built to solve your hardest problems",
+      "url": "https://deepmind.google/blog/introducing-gemini-4-argon/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-10-13T16:01:52+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Gemini 4 Argon for Robotics",
+      "url": "https://deepmind.google/blog/gemini-4-argon-for-robotics/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-10-13T16:01:58+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Building resilient AI-powered software, and planning for when things go wrong",
+      "url": "https://newsletter.pragmaticengineer.com/p/building-resilient-systems",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-13T16:03:33+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Run fast, private agents on-device with LFM2.5-24B-A2B",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm25-24b-a2b",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-13T17:05:48+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Developing Gemini 4 Argon responsibly and safely",
+      "url": "https://deepmind.google/blog/developing-gemini-4-argon-responsibly-and-safely/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-10-13T19:43:07+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Dyna-2: General Purpose Physical Agents with Hour-Long Autonomy \u2014 Jason Ma, Dyna Robotics",
+      "url": "https://www.latent.space/p/dyna",
+      "source": "Latent.Space",
+      "published": "2026-10-13T22:25:55+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "llm-gemini 0.35",
+      "url": "https://simonwillison.net/2026/Oct/13/llm-gemini/",
+      "source": "Simon Willison",
+      "published": "2026-10-13T22:28:54+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Redesigning source control at Anthropic",
+      "url": "https://simonwillison.net/2026/Oct/13/redesigning-source-control-at-anthropic/",
+      "source": "Simon Willison",
+      "published": "2026-10-13T23:00:06+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "The EU\u2019s next chapter in AI is agentic",
+      "url": "https://openai.com/index/the-eus-next-chapter-in-ai-is-agentic",
+      "source": "OpenAI News",
+      "published": "2026-10-14T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Preparing for the 2026 US midterms",
+      "url": "https://www.anthropic.com/news/2026-us-midterms",
+      "source": "Anthropic News",
+      "published": "2026-10-14T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Anthropic opens Singapore office and signs MOU with the Government of Singapore",
+      "url": "https://www.anthropic.com/news/singapore-office-opening",
+      "source": "Anthropic News",
+      "published": "2026-10-14T00:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Google DeepMind and Singapore Government collaborate to build fine-tuned AI model for scam detection",
+      "url": "https://deepmind.google/blog/on-device-ai-scam-detection-mddi/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-10-14T02:00:14+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "[AINews] AI Engineer NYC: Gemini 4 Argon, Vals AI Benchmarks",
+      "url": "https://www.latent.space/p/ainews-ai-engineer-nyc-gemini-4-argon",
+      "source": "Latent.Space",
+      "published": "2026-10-14T05:40:28+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "How Block is building AI-powered security with OpenAI technology",
+      "url": "https://openai.com/index/block-ai-powered-security",
+      "source": "OpenAI News",
+      "published": "2026-10-14T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Third Moment Research runs 10,000 agents for 36+ hours",
+      "url": "https://openai.com/index/third-moment-research",
+      "source": "OpenAI News",
+      "published": "2026-10-14T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Amp puts AI agents to work beyond code with OpenAI models",
+      "url": "https://openai.com/index/amp-beyond-coding",
+      "source": "OpenAI News",
+      "published": "2026-10-14T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "SentinelOne cuts malware analysis from weeks to hours",
+      "url": "https://openai.com/index/sentinelone",
+      "source": "OpenAI News",
+      "published": "2026-10-14T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "HiRO-ACEv2: Simulating extreme weather at 3 km resolution for a fraction of the cost",
+      "url": "https://huggingface.co/blog/allenai/hiro-acev2",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-14T16:12:42+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "AI is mass decompiling games. That's both awesome and scary.",
+      "url": "https://simonwillison.net/2026/Oct/14/ai-is-mass-decompiling-games/",
+      "source": "Simon Willison",
+      "published": "2026-10-14T16:26:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Uber\u2019s AI infra, from the inside",
+      "url": "https://newsletter.pragmaticengineer.com/p/ubers-ai-infra-from-the-inside",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-14T17:06:56+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Lab-in-the-Loop at Compute Speed \u2014 Ian Quigley, Leash Bio",
+      "url": "https://www.latent.space/p/lab-in-the-loop-at-compute-speed",
+      "source": "Latent.Space",
+      "published": "2026-10-14T20:35:09+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Tree Appreciator",
+      "url": "https://simonwillison.net/2026/Oct/14/tree-appreciator/",
+      "source": "Simon Willison",
+      "published": "2026-10-14T21:23:01+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Crossing the Threshold: How OpenAI and Anthropic Approach Autonomy and Safety in Financial Agents",
+      "url": "https://www.latent.space/p/crossing-the-threshold",
+      "source": "Latent.Space",
+      "published": "2026-10-14T21:40:52+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Welcome FLUX.3 Image Klein in Diffusers",
+      "url": "https://huggingface.co/blog/flux-3",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-15T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Welcome Muse Spark Open: open-weight frontier multimodal mixture-of-experts model from Meta",
+      "url": "https://huggingface.co/blog/meta-muse-spark-open",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-15T00:00:00+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Sullivan & Cromwell brings legal expertise into agreement review",
+      "url": "https://openai.com/index/sullivan-cromwell",
+      "source": "OpenAI News",
+      "published": "2026-10-15T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "An update on independent evaluators",
+      "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+      "source": "Anthropic News",
+      "published": "2026-10-15T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "LaTeX renderer",
+      "url": "https://simonwillison.net/2026/Oct/15/latex/",
+      "source": "Simon Willison",
+      "published": "2026-10-15T02:07:28+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Modal\u2019s $1B ARR, $16B Series D makes it NYC\u2019s newest AI Infra Decacorn, 3x usage and 3x valuation in 5 months, 15x in 1 yr",
+      "url": "https://www.latent.space/p/ainews-modals-1b-arr-16b-series-d",
+      "source": "Latent.Space",
+      "published": "2026-10-15T10:08:08+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Teaching students to think and learn through questions",
+      "url": "https://openai.com/index/teaching-students-to-think-and-learn-through-questions",
+      "source": "OpenAI News",
+      "published": "2026-10-15T13:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Anthropic tells investors quarterly revenue up nearly 50% to $16.8bn ahead of IPO",
+      "url": "https://simonwillison.net/2026/Oct/15/anthropic-tells-investors/",
+      "source": "Simon Willison",
+      "published": "2026-10-15T13:04:03+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Accelerating the search for antimicrobial peptides with Google Antigravity",
+      "url": "https://deepmind.google/blog/accelerating-antimicrobial-discovery/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-10-15T16:08:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Pulse: OpenAI software engineer accused of spying",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-openai-software-engineer",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-15T16:55:18+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Bringing GPT-Rosalind to academic research labs",
+      "url": "https://openai.com/index/introducing-the-rosalind-academic-plan",
+      "source": "OpenAI News",
+      "published": "2026-10-15T19:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Chirp Pong",
+      "url": "https://simonwillison.net/2026/Oct/15/chirp-pong/",
+      "source": "Simon Willison",
+      "published": "2026-10-15T19:47:52+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Granite Switch 4.1: Chat, Decisions, and Speech from One Endpoint",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-15T20:34:01+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Welcome Beam: a 501B open model you can own, customize, and scale",
+      "url": "https://huggingface.co/blog/reflection-beam",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-16T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Benefit Street Partners answers questions faster with Codex",
+      "url": "https://openai.com/index/benefit-street-partners",
+      "source": "OpenAI News",
+      "published": "2026-10-16T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Stack Overflow for Agents triples signups with ChatGPT plugin",
+      "url": "https://openai.com/index/stack-overflow-chatgpt-plugin",
+      "source": "OpenAI News",
+      "published": "2026-10-16T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Scaling Indic Pretraining: 2.8 Trillion Tokens and an Open Data Generation Pipeline",
+      "url": "https://huggingface.co/blog/nvidia/scaling-indic-pretraining",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-16T01:44:47+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Agents disprove Polysemanticity; greatly improve Interpretability & Alignment",
+      "url": "https://www.latent.space/p/ainews-agents-disprove-polysemanticity",
+      "source": "Latent.Space",
+      "published": "2026-10-16T04:16:45+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "How Ita\u00fa is building generative AI for its entire customer base",
+      "url": "https://openai.com/index/itau-generative-ai",
+      "source": "OpenAI News",
+      "published": "2026-10-16T19:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Addy Osmani, Morgan Westlee Lunt, and Qing Wang",
+      "url": "https://simonwillison.net/2026/Oct/16/code-review/",
+      "source": "Simon Willison",
+      "published": "2026-10-16T22:06:37+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Bleached corals thrive within days when touching healthy neighbour",
+      "url": "https://www.nature.com/articles/d41586-026-03266-x",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-16T23:38:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Dam removals are bringing fish back across the northeastern United States",
+      "url": "https://www.smithsonianmag.com/science-nature/dam-removals-are-bringing-fish-back-across-the-northeastern-united-states-striking-down-one-tiny-barrier-at-a-time-180989679/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-16T23:47:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Propagation of Sound in Strongly Viscous Liquids (1966) [pdf]",
+      "url": "https://jetp.ras.ru/cgi-bin/dn/e_023_05_0893.pdf",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T00:11:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Llmspeed \u2013 feel how fast a local LLM runs before you buy the hardware",
+      "url": "https://llmspeed.dev/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T04:36:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] High Taste Testers Ep. 1",
+      "url": "https://www.latent.space/p/ainews-high-taste-testers-ep-1",
+      "source": "Latent.Space",
+      "published": "2026-10-17T07:47:38+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "DeepSeek-v4.1-Flash-1017",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T08:21:25+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Interactive Linear Programming in the Browser",
+      "url": "https://lpviz.net/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T12:06:44+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "web-edit 0.1a2",
+      "url": "https://simonwillison.net/2026/Oct/17/web-edit/",
+      "source": "Simon Willison",
+      "published": "2026-10-17T13:16:49+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: High-quality duck audio synthesizer",
+      "url": "https://celphase.github.io/duck-pond/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T13:28:46+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Esp32sim \u2013 Run ESP32 firmware in the browser",
+      "url": "https://github.com/mikroverk/esp32sim",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T13:51:08+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Making chicken transparent using Dorito dust",
+      "url": "https://chillphysicsenjoyer.substack.com/p/making-chicken-transparent-using",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T13:55:28+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Solar surpasses nuclear power globally for first time",
+      "url": "https://www.pv-magazine.com/2026/09/29/solar-surpasses-nuclear-power-globally-for-first-time/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T14:01:01+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Meta shakes up the frontiers, open and closed",
+      "url": "https://www.interconnects.ai/p/meta-shakes-up-the-frontiers-open",
+      "source": "Interconnects AI",
+      "published": "2026-10-17T14:06:54+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Pele \u2013 Mermaid diagrams as themeable SVG",
+      "url": "https://pele.run/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T15:55:09+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Gold is now the top U.S. export",
+      "url": "https://www.numismaticnews.net/gold-now-top-u-s-export",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T17:06:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Codex Desktop continuously generates Crashpad pending dumps",
+      "url": "https://github.com/openai/codex/issues/25921",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-17T17:45:08+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Inline rendering with document\u200b.currentScript",
+      "url": "https://simonwillison.net/2026/Oct/17/document-currentscript/",
+      "source": "Simon Willison",
+      "published": "2026-10-17T21:11:12+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "NY announces game ownership bill requiring ownership rather than licensing",
+      "url": "https://www.tomshardware.com/video-games/new-york-rep-announces-game-ownership-bill-that-would-require-consumer-ownership-rather-than-sale-of-licenses-would-also-require-publishers-to-keep-the-game-functional-after-support-ends",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-18T00:14:22+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How the Elizabeth Holmes documentary \u201cYou Can See Everything\u201d is deceiving",
+      "url": "https://www.readtheprofile.com/p/elizabeth-holmes-documentary-you-can-see-everything",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-18T03:19:49+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Sphinx \u2013 A hook that quizzes you on your AI's code before shipping",
+      "url": "https://sphinx-six-theta.vercel.app/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-18T04:33:49+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Notes on the Complex Roots of Unity",
+      "url": "https://eli.thegreenplace.net/2026/notes-on-the-complex-roots-of-unity/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-18T04:49:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "A Mole Infiltrated the Highest Ranks of American Militias (2025)",
+      "url": "https://www.propublica.org/article/ap3-oath-keepers-militia-mole",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-18T04:59:24+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Matthew Prince on why Cloudflare offers a free version and always will (2016)",
+      "url": "https://webmasters.stackexchange.com/questions/88659/how-can-cloudflare-offer-a-free-cdn-with-unlimited-bandwidth/88685#88685",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-18T05:09:14+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "DeepSeek search and fetch \u2013 $0.75 per 1000 successful requests",
+      "url": "https://api-docs.deepseek.com/guides/search/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-18T06:50:36+00:00",
+      "cluster": null,
+      "story": null
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

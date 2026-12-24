@@ -1,0 +1,400 @@
+{
+  "week": "2026-48",
+  "items": [
+    {
+      "title": "Perplexity and Intelligence",
+      "url": "https://openai.com/index/perplexity-and-intelligence",
+      "source": "OpenAI News",
+      "published": "2026-11-22T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Select Styling Specimens",
+      "url": "https://simonwillison.net/2026/Nov/22/select-styling/",
+      "source": "Simon Willison",
+      "published": "2026-11-22T19:45:06+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "How to build and maintain an agentic evaluation",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-23T00:00:00+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "datasette-charts 0.1a0",
+      "url": "https://simonwillison.net/2026/Nov/23/datasette-charts/",
+      "source": "Simon Willison",
+      "published": "2026-11-23T00:37:20+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Richpanel helps companies automate 50% of support in 30 days",
+      "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
+      "source": "OpenAI News",
+      "published": "2026-11-23T08:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Connected intelligence for in-house legal",
+      "url": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
+      "source": "OpenAI News",
+      "published": "2026-11-23T08:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 482: Huawei kernel benchmarks; airborne drone detection; and a national lab's AI science benchmark",
+      "url": "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks",
+      "source": "Import AI",
+      "published": "2026-11-23T14:11:17+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Finding faster quantum algorithms with agents and formal verification",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-11-23T16:59:40+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "A more tailored Google Search that\u2019s uniquely yours",
+      "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+      "source": "Google AI Blog",
+      "published": "2026-11-23T17:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI and Cisco introduce Shirudo",
+      "url": "https://openai.com/index/introducing-shirudo",
+      "source": "OpenAI News",
+      "published": "2026-11-23T21:20:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Ladybird's first alpha release",
+      "url": "https://simonwillison.net/2026/Nov/23/ladybird/",
+      "source": "Simon Willison",
+      "published": "2026-11-23T21:46:35+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+      "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
+      "source": "Simon Willison",
+      "published": "2026-11-23T23:40:49+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Clay helps sales teams win with Codex and ChatGPT",
+      "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+      "source": "OpenAI News",
+      "published": "2026-11-24T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How iFood scales coding agents across 15,000 repositories",
+      "url": "https://openai.com/business/customer-stories/ifood",
+      "source": "OpenAI News",
+      "published": "2026-11-24T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Intentful uses dots to make more time for growth",
+      "url": "https://openai.com/business/customer-stories/intentful-dots",
+      "source": "OpenAI News",
+      "published": "2026-11-24T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-agent 0.7a1",
+      "url": "https://simonwillison.net/2026/Nov/24/datasette-agent/",
+      "source": "Simon Willison",
+      "published": "2026-11-24T03:45:57+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Jensen Is Back! and OpenAI Shows Its Pretraining Curve, joined by Microsoft",
+      "url": "https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/",
+      "source": "Latent.Space",
+      "published": "2026-11-24T04:14:16+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "datasette-charts 0.2a0",
+      "url": "https://simonwillison.net/2026/Nov/24/datasette-charts/",
+      "source": "Simon Willison",
+      "published": "2026-11-24T04:24:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-charts 0.2a1",
+      "url": "https://simonwillison.net/2026/Nov/24/datasette-charts-2/",
+      "source": "Simon Willison",
+      "published": "2026-11-24T06:07:19+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Searching for distant planets with Astra",
+      "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+      "source": "OpenAI News",
+      "published": "2026-11-24T11:00:00+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+      "source": "OpenAI News",
+      "published": "2026-11-24T13:00:00+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+      "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-11-24T13:07:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Gemini is changing the game for Golden State's organization and fans.",
+      "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/",
+      "source": "Google AI Blog",
+      "published": "2026-11-24T16:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GPT 6.2 Astra Solves a Historical Mystery",
+      "url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
+      "source": "Simon Willison",
+      "published": "2026-11-24T16:53:59+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "The Pragmatic Engineer Essay Challenge: Category Winners (Part 1)",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-11-24T19:16:38+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Three LLM inflection points in twelve months",
+      "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "source": "Simon Willison",
+      "published": "2026-11-24T23:02:07+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
+      "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-25T00:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "[AINews] Gemini 4 Neon marks GDM's full return as a Frontier Lab",
+      "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
+      "source": "Latent.Space",
+      "published": "2026-11-25T04:29:07+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "An Indic Voice Agent with CUGA",
+      "url": "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-25T10:22:09+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Anthropic builds software in 2026 with Katelyn Lesse",
+      "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-11-25T17:31:32+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "datasette-charts 0.3a0",
+      "url": "https://simonwillison.net/2026/Nov/25/datasette-charts/",
+      "source": "Simon Willison",
+      "published": "2026-11-25T18:16:50+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Where scientists draw the line on AI agents",
+      "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-25T18:52:55+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "[AINews] Math Proofs Are Landing Faster Than We Can Read Them",
+      "url": "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
+      "source": "Latent.Space",
+      "published": "2026-11-25T22:23:41+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "The Revolution vs The Renaissance \u2014 Thariq Shihipar, OpenAI",
+      "url": "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
+      "source": "Latent.Space",
+      "published": "2026-11-25T22:28:01+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Scott Aaronson",
+      "url": "https://simonwillison.net/2026/Nov/25/scott-aaronson/",
+      "source": "Simon Willison",
+      "published": "2026-11-25T23:26:32+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+      "url": "https://huggingface.co/blog/training-swarms",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-26T00:00:00+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
+      "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-26T05:05:36+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "The New York Times warns photographers not to update Photoshop over AI features",
+      "url": "https://simonwillison.net/2026/Nov/26/hn-50651685/",
+      "source": "Simon Willison",
+      "published": "2026-11-26T05:08:46+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "sqlite3_rsync: Database Remote-Copy Tool For SQLite",
+      "url": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
+      "source": "Simon Willison",
+      "published": "2026-11-26T06:08:25+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-26T11:37:17+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Quoting Jack Despain Zhou",
+      "url": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
+      "source": "Simon Willison",
+      "published": "2026-11-26T15:09:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Clay Builds GTM Agents \u2014 Jeff Barg, Head of AI",
+      "url": "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
+      "source": "Latent.Space",
+      "published": "2026-11-26T23:02:48+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+      "url": "https://huggingface.co/blog/video-trainium3",
+      "source": "Hugging Face - Blog",
+      "published": "2026-11-27T00:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "datasette-mcp 0.4",
+      "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+      "source": "Simon Willison",
+      "published": "2026-11-27T00:26:17+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Inside the AI Training Data Market \u2014 Gabe Greenberg, G2i",
+      "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+      "source": "Latent.Space",
+      "published": "2026-11-27T22:19:18+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "datasette-charts 0.4a0",
+      "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+      "source": "Simon Willison",
+      "published": "2026-11-27T23:57:17+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Inside the exploding Coding Data Market",
+      "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+      "source": "Latent.Space",
+      "published": "2026-11-28T03:45:59+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "datasette-charts-pie 0.1a0",
+      "url": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
+      "source": "Simon Willison",
+      "published": "2026-11-28T06:28:23+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Simon Willison",
+      "published": "2026-11-28T17:45:40+00:00",
+      "cluster": null,
+      "story": 7
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

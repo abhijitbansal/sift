@@ -1,0 +1,546 @@
+{
+  "week": "2026-51",
+  "stories": [
+    {
+      "cluster_ids": [
+        7,
+        27,
+        71
+      ],
+      "title": "Live full-duplex interaction models land from OpenAI, Google, and Thinking Machines",
+      "category": "models_research",
+      "score": 8,
+      "rationale": "Major coordinated model releases with real-time video/duplex capabilities, primary sources from OpenAI and DeepMind.",
+      "summary": "OpenAI's GPT-Live-1.2, Google's Gemini Live Duplex 1, and Thinking Machines each shipped live full-duplex audio/video interaction models within three days. The models can see shared content while listening and responding in real time via chat apps and APIs.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "source": "Google DeepMind Blog"
+        },
+        {
+          "url": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "source": "Latent.Space"
+        }
+      ],
+      "continues": "2026-28#9"
+    },
+    {
+      "cluster_ids": [
+        18,
+        83,
+        38,
+        37
+      ],
+      "title": "Enterprise AI adoption data: usage doubles but shipping speed barely moves",
+      "category": "business",
+      "score": 8,
+      "rationale": "Directly matches reader's interest in real adoption with concrete numbers, mixed primary sources.",
+      "summary": "OpenAI reports enterprise AI use more than doubled in 2026 with agents spreading across industries, while Block's Angie Jones says roughly 95% AI adoption barely moved shipping speed. Google's ATLAS v2.0 and AI-in-science reports add data from tens of millions of interactions on how firms and researchers actually use AI.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/enterprise-ai-in-2027",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+          "source": "Google AI Blog"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+          "source": "Google AI Blog"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        1,
+        74,
+        78
+      ],
+      "title": "Anthropic launches Claude Conjectures with $100M in science grants",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Large-scale AI-for-science effort with concrete funding and open catalog, primary source.",
+      "summary": "Anthropic published an open catalog of tens of thousands of AI-generated candidate scientific discoveries in biology and is offering up to $100 million in grants for scientists to pursue them. The effort surfaced hundreds of research leads and preliminary experimental results generated with Claude.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://www.anthropic.com/conjectures",
+          "source": "Anthropic News"
+        },
+        {
+          "url": "https://latent.space/p/ainews-claude-conjectures/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/dyno/",
+          "source": "Latent.Space"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        0,
+        22,
+        68
+      ],
+      "title": "Anthropic and OpenAI move to restrict recursive AI research; critics push back",
+      "category": "policy",
+      "score": 7,
+      "rationale": "Notable safety-policy shift from two frontier labs on AI-accelerated R&D, with substantive debate.",
+      "summary": "Anthropic said it will block pretraining research on its next Opus model and slow how quickly Claude improves at AI R&D, while OpenAI outlined why it will not pursue full recursive self-improvement. Commentators including Interconnects argued these guardrails against open science could increase rather than reduce AI risk.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "source": "Anthropic News"
+        },
+        {
+          "url": "https://openai.com/index/preserving-human-understanding",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+          "source": "Interconnects AI"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        72,
+        76,
+        80,
+        87,
+        90
+      ],
+      "title": "Agent engineering stack matures: context layers, evals, and harnesses",
+      "category": "tooling",
+      "score": 7,
+      "rationale": "Core agentic-dev tooling themes (context, evals, harnesses) directly on-profile.",
+      "summary": "Databricks open-sourced Unity Ontology as a context layer for its Genie enterprise agents, while LangChain's Harrison Chase and Manifest's Harbor discussed the state of agent engineering and agent-eval standards. Hugging Face released Qwen4 harness adapters and a map of the AI evaluation ecosystem.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://latent.space/p/databricks-unity-ontology/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/langchain-agents/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://latent.space/p/harbor/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "source": "Hugging Face - Blog"
+        },
+        {
+          "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+          "source": "Hugging Face - Blog"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        70,
+        69,
+        85,
+        30,
+        32,
+        33
+      ],
+      "title": "Open-weight model wave: DeepSeek, Qwen 4, Kimi K3.1, and Gemini 4 for science",
+      "category": "models_research",
+      "score": 7,
+      "rationale": "Multiple frontier and open-weight releases plus research roundup, core model-release interest.",
+      "summary": "New open artifacts include a fresh DeepSeek release, Qwen 4, Kimi K3.1 Pro, Inkling-Small, and Amazon Ergo, amid regulatory uncertainty around open models. Google detailed Gemini 4 and Gemma 4 for accelerating scientific research, while research roundups covered looped transformers and the open-weight gap.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+          "source": "Interconnects AI"
+        },
+        {
+          "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+          "source": "Interconnects AI"
+        },
+        {
+          "url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
+          "source": "Ahead of AI"
+        },
+        {
+          "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+          "source": "Google DeepMind Blog"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+          "source": "Google AI Blog"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+          "source": "Google AI Blog"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "source": "Google AI Blog"
+        }
+      ],
+      "continues": "2026-49#3"
+    },
+    {
+      "cluster_ids": [
+        16,
+        28,
+        77,
+        40
+      ],
+      "title": "Frontier models applied to cyber defense: Gemini Titanium and GPT-6 Cyber",
+      "category": "models_research",
+      "score": 6,
+      "rationale": "Concrete security-capability results from primary sources, moderately relevant to capabilities research.",
+      "summary": "Google's Gemini Titanium reported 140 previously unknown Chromium vulnerabilities for approved partners, while OpenAI used GPT-6 Cyber and dynamic weird machine programming to reassess an NGINX HTTP/2 flaw as more exploitable than thought. Meta also described an AI-assisted pipeline for discovering privacy vulnerabilities in its codebase.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+          "source": "Google DeepMind Blog"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "source": "Google AI Blog"
+        },
+        {
+          "url": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+          "source": "Meta Engineering (AI Research)"
+        }
+      ],
+      "continues": "2026-50#2"
+    },
+    {
+      "cluster_ids": [
+        21,
+        81
+      ],
+      "title": "OpenAI's Skydive lets ChatGPT see and operate a Mac in real time",
+      "category": "tooling",
+      "score": 6,
+      "rationale": "Computer-use agent with concrete speed claims, relevant to agentic tooling.",
+      "summary": "OpenAI introduced Skydive, which lets ChatGPT view and operate a user's Mac via typed or voice instructions while the user works alongside it. Coverage cites 10x-26x faster realtime computer use compared with prior approaches.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://openai.com/index/meet-skydive",
+          "source": "OpenAI News"
+        },
+        {
+          "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
+          "source": "Latent.Space"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        84,
+        75,
+        42,
+        48,
+        64,
+        62,
+        82
+      ],
+      "title": "AI-native software development trends and the new-language experiment Exact",
+      "category": "tooling",
+      "score": 6,
+      "rationale": "Solid dev-tooling commentary and a concrete AI-native build, on-profile but analysis-heavy.",
+      "summary": "The Expo creator built an AI-native language and framework called Exact largely solo in three months, exemplifying 2026 trends like token-maxxing, rogue agents, and the SaaSpocalypse. Commentary from Simon Willison, Latent.Space, and Pragmatic Engineer explores how coding agents reshape developer workflows and the open-models lobbying fight.",
+      "needs_verification": true,
+      "links": [
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/exact-deepdive",
+          "source": "The Pragmatic Engineer"
+        },
+        {
+          "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
+          "source": "Latent.Space"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go",
+          "source": "The Pragmatic Engineer"
+        }
+      ],
+      "continues": null
+    },
+    {
+      "cluster_ids": [
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        52,
+        53,
+        54,
+        55,
+        58,
+        59,
+        60,
+        61,
+        63,
+        65,
+        66,
+        51,
+        67
+      ],
+      "title": "Simon Willison's Datasette advent: agent sandboxing, enrichments, and WASM tooling",
+      "category": "tooling",
+      "score": 5,
+      "rationale": "Rich hands-on agentic tooling detail from a trusted builder, but niche and incremental.",
+      "summary": "Simon Willison's Datasette Advent series shipped plugins for agent-run sandboxed code execution (via Fly Sprites), enrichments, column extraction, and Pyodide/WASM wheels, plus guest contributions like collaborative markdown docs. He also detailed GPT-6.3 Astra's strong 2D/3D animation and modeling capabilities through concrete experiments.",
+      "needs_verification": false,
+      "links": [
+        {
+          "url": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/18/datasette-open-data-search/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/17/datasette-paper/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/17/re2-pyodide/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/16/datasette/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/14/sqlite-utils/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
+          "source": "Simon Willison"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "source": "Simon Willison"
+        }
+      ],
+      "continues": "2026-50#7"
+    }
+  ],
+  "cost_usd": 0.1888,
+  "sources_scanned": [
+    {
+      "name": "Anthropic News",
+      "count": 298,
+      "ok": true
+    },
+    {
+      "name": "OpenAI News",
+      "count": 1481,
+      "ok": true
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "count": 100,
+      "ok": true
+    },
+    {
+      "name": "Google AI Blog",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Meta Engineering (AI Research)",
+      "count": 9,
+      "ok": true
+    },
+    {
+      "name": "Hacker News Front Page",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "Simon Willison",
+      "count": 30,
+      "ok": true
+    },
+    {
+      "name": "Import AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "arXiv cs.AI",
+      "count": 0,
+      "ok": true
+    },
+    {
+      "name": "Interconnects AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "SemiAnalysis",
+      "count": 10,
+      "ok": true
+    },
+    {
+      "name": "Latent.Space",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "The Pragmatic Engineer",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "One Useful Thing",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Ahead of AI",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "name": "Hugging Face - Blog",
+      "count": 100,
+      "ok": true
+    },
+    {
+      "name": "Andrej Karpathy blog",
+      "count": 10,
+      "ok": true
+    },
+    {
+      "name": "X \u00b7 @karpathy",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "X \u00b7 @DrJimFan",
+      "count": 0,
+      "ok": false
+    },
+    {
+      "name": "X \u00b7 @ylecun",
+      "count": 0,
+      "ok": false
+    }
+  ],
+  "run": {
+    "model": "claude-opus-4-8",
+    "fallback": false,
+    "input_tokens": 18578,
+    "output_tokens": 3837,
+    "cost_usd": 0.188815
+  }
+}

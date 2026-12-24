@@ -1,0 +1,936 @@
+{
+  "week": "2026-26",
+  "items": [
+    {
+      "title": "[Exclusive] $250 off AI Engineer tix til Monday",
+      "url": "https://www.latent.space/p/exclusive-250-off-ai-engineer-tix",
+      "source": "Latent.Space",
+      "published": "2026-06-21T15:01:23+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Temporary Cloudflare Accounts for AI agents",
+      "url": "https://simonwillison.net/2026/Jun/21/temporary-cloudflare-accounts/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-21T22:01:04+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Samsung Electronics brings ChatGPT and Codex to employees",
+      "url": "https://openai.com/index/samsung-electronics-chatgpt-codex-deployment",
+      "source": "OpenAI News",
+      "published": "2026-06-21T23:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "sqlite-utils 4.0rc1",
+      "url": "https://simonwillison.net/2026/Jun/21/sqlite-utils/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-21T23:30:04+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "sqlite-utils 4.0rc1 adds migrations and nested transactions",
+      "url": "https://simonwillison.net/2026/Jun/21/sqlite-utils-40rc1/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-21T23:35:47+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "We got local models to triage the OpenClaw repo for FREE!*",
+      "url": "https://huggingface.co/blog/local-models-pr-triage",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-22T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Codex-maxxing for long-running work",
+      "url": "https://openai.com/index/codex-maxxing-long-running-work",
+      "source": "OpenAI News",
+      "published": "2026-06-22T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Daybreak: Tools for securing every organization in the world",
+      "url": "https://openai.com/index/daybreak-securing-the-world",
+      "source": "OpenAI News",
+      "published": "2026-06-22T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Patch the Planet: a Daybreak initiative to support open source maintainers",
+      "url": "https://openai.com/index/patch-the-planet",
+      "source": "OpenAI News",
+      "published": "2026-06-22T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 462: Superpersuasion; self-sustaining AI; paths to ASI",
+      "url": "https://importai.substack.com/p/import-ai-462-superpersuasion-self",
+      "source": "Import AI",
+      "published": "2026-06-22T12:31:45+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "PP-OCRv6 on Hugging Face: 50-Language OCR from 1.5M to 34.5M Parameters",
+      "url": "https://huggingface.co/blog/PaddlePaddle/pp-ocrv6",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-22T13:18:56+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GLM-5.2 is the step change for open agents",
+      "url": "https://www.interconnects.ai/p/glm-52-is-the-step-change-for-open",
+      "source": "Interconnects AI",
+      "published": "2026-06-22T14:52:45+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Red-Teaming after Mythos \u2014 Zico Kolter & Matt Fredrikson, Gray Swan",
+      "url": "https://www.latent.space/p/gray-swan",
+      "source": "Latent.Space",
+      "published": "2026-06-22T21:06:55+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Porting the Moebius 0.2B image inpainting model to run in the browser with Claude Code",
+      "url": "https://simonwillison.net/2026/Jun/22/porting-moebius/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-22T23:43:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Prompt Injection as Role Confusion",
+      "url": "https://simonwillison.net/2026/Jun/22/prompt-injection-as-role-confusion/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-22T23:59:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Experimenting with the proposed Cross-Origin Storage API in Transformers.js",
+      "url": "https://huggingface.co/blog/cross-origin-storage",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-23T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Shipping huggingface_hub every week with AI, open tools, and a human in the loop",
+      "url": "https://huggingface.co/blog/huggingface-hub-release-ci",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-23T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Omio is building the future of conversational travel",
+      "url": "https://openai.com/index/omio",
+      "source": "OpenAI News",
+      "published": "2026-06-23T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing Claude Tag",
+      "url": "https://www.anthropic.com/news/introducing-claude-tag",
+      "source": "Anthropic News",
+      "published": "2026-06-23T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] SpaceX is already a $28B/yr Neocloud",
+      "url": "https://www.latent.space/p/ainews-spacex-is-already-a-28byr",
+      "source": "Latent.Space",
+      "published": "2026-06-23T06:19:49+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Build real agentic apps using CUGA: two dozen working examples on a lightweight harness",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-apps",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-23T12:51:55+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Helping build shared standards for advanced AI",
+      "url": "https://openai.com/index/helping-build-shared-standards-for-advanced-ai",
+      "source": "OpenAI News",
+      "published": "2026-06-23T13:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Slow down to speed up: so much has changed in 6 months\u2019 time",
+      "url": "https://newsletter.pragmaticengineer.com/p/slow-down-to-speed-up",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-06-23T15:30:26+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How GPT-5 helped immunologist Derya Unutmaz solve a 3-year-old mystery",
+      "url": "https://openai.com/index/gpt-5-immunology-mystery",
+      "source": "OpenAI News",
+      "published": "2026-06-23T17:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @karpathy: Introducing Engram: Scaling compute on your context",
+      "url": "https://nitter.net/EngramLab/status/2069465879696576844#m",
+      "source": "X \u00b7 @karpathy",
+      "published": "2026-06-23T17:01:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OPFS + Pyodide test harness",
+      "url": "https://simonwillison.net/2026/Jun/23/opfs-pyodide/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-23T18:58:54+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette 1.0a35",
+      "url": "https://simonwillison.net/2026/Jun/23/datasette/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-23T21:34:37+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "This is a new paradigm for interacting with Claude that is significantly more \"inline\" with all the other human activity org-wide. Once you do all of the under the hood engineering work to make this \"just work\" (e.g. across tools, integrations, compute environments, memory, security, etc.), Claude basically joins the team in a seamless way - you can talk to it as you would talk to a person and it can help with a very large variety of workloads. Imo this is the 3rd major redesign of LLM UIUX. The first paradigm was that the LLM is a website you go to, the second was that it is an app you download to your computer. This third one is that it is a self-contained, persistent, asynchronous entity with org-wide tools and context, working alongside teams of humans. It really takes a while to wrap your head around it, but it works and it is awesome.",
+      "url": "https://nitter.net/karpathy/status/2069547676849557725#m",
+      "source": "X \u00b7 @karpathy",
+      "published": "2026-06-23T22:26:31+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Introducing the FFASR Leaderboard: Benchmarking ASR in the Real World",
+      "url": "https://huggingface.co/blog/ffasr-leaderboard",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-24T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI and Broadcom unveil LLM-optimized inference chip",
+      "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip",
+      "source": "OpenAI News",
+      "published": "2026-06-24T06:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Claude Tag: Multiplayer, Proactive, Persistent Agents in Slack",
+      "url": "https://www.latent.space/p/ainews-claude-tag-multiplayer-proactive",
+      "source": "Latent.Space",
+      "published": "2026-06-24T07:14:26+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Accelerating Transformers Fine-Tuning with NVIDIA NeMo AutoModel",
+      "url": "https://huggingface.co/blog/nvidia/accelerating-fine-tuning-nvidia-nemo-automodel",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-24T16:00:13+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing computer use in Gemini 3.5 Flash",
+      "url": "https://deepmind.google/blog/introducing-computer-use-in-gemini-3-5-flash/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-06-24T16:30:01+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Elon Musk built one of the largest AI compute clusters on earth. Yann LeCun just explained why xAI now rents it out to rivals instead of winning with it. Musk has antagonized so much AI talent he structurally cannot hire the people he needs. LeCun is not a critic on the sidelines. He won the Turing Award and ran AI at Meta for a decade. When he talks about who can and cannot build a frontier lab, he is describing his own world. His verdict on xAI was blunt. He called it kind of a failure and did not soften it. His reasoning had nothing to do with money. The founding team left or was fired. There is some uncertainty about which. Either way, the people who started the company are gone. That is the part that matters. A frontier lab is its researchers. Lose them and the compute is just hardware. By March, all eleven co-founders Musk recruited in 2023 had walked out. Researchers who came from DeepMind, Google, and OpenAI. Musk himself posted that xAI was not built right the first time and had to be rebuilt from the foundations up. So Musk is left with one of the biggest clusters on earth and no way to win with it. He rents it out to other companies to recoup the cost. The most expensive infrastructure in AI, built by someone who can no longer staff it. Asked directly if xAI can compete at the frontier, LeCun gave a one word answer. No. What do you guys think about this? Source: CNBC International Live",
+      "url": "https://nitter.net/ihtesham2005/status/2069827998271099365#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-24T17:00:24+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Tech interviews with NeetCode",
+      "url": "https://newsletter.pragmaticengineer.com/p/tech-interviews-with-neetcode",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-06-24T17:32:34+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Tom MacWright",
+      "url": "https://simonwillison.net/2026/Jun/24/tom-macwright/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-24T18:13:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Why the Frontier Ecosystem must be Open \u2014 Matei Zaharia and Reynold Xin, Databricks",
+      "url": "https://www.latent.space/p/databricks",
+      "source": "Latent.Space",
+      "published": "2026-06-24T18:53:16+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "RT by @ylecun: Image",
+      "url": "https://nitter.net/rodneyabrooks/status/2069883158787498289#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-24T20:39:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "simonw/browser-compat-db",
+      "url": "https://simonwillison.net/2026/Jun/24/browser-compat-db/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-24T23:59:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How agents are transforming work",
+      "url": "https://openai.com/index/how-agents-are-transforming-work",
+      "source": "OpenAI News",
+      "published": "2026-06-25T02:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] It's Meta-Harness Summer",
+      "url": "https://www.latent.space/p/ainews-its-meta-harness-summer",
+      "source": "Latent.Space",
+      "published": "2026-06-25T02:14:08+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "RT by @ylecun: \ud83c\udf89 Our paper MJEPA has been accepted at #ECCV2026 !! Huge thanks to my awesome collaborators @AdrienBardes, @michaelrabbat , Sumit Chopra @mattmucklm and Nicolas Ballas Paper: https://arxiv.org/abs/2606.25225 Code + checkpoints coming soon See you at ECCV!",
+      "url": "https://nitter.net/RevantTeotia/status/2070170580947497042#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-25T15:41:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Our latest Google Finance upgrades, including a new app",
+      "url": "https://blog.google/products-and-platforms/products/search/google-finance-updates-june-2026/",
+      "source": "Google AI Blog",
+      "published": "2026-06-25T16:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Which tokens does a hybrid model predict better?",
+      "url": "https://huggingface.co/blog/allenai/hybrid-token-prediction",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-25T16:11:42+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-export-database 0.3a2",
+      "url": "https://simonwillison.net/2026/Jun/25/datasette-export-database/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-25T17:21:09+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Independent analyses estimate that your actions to dismantle USAID and drastically reduce lifesaving foreign aid have already killed 700,000 people. Here are some of those people. \ud83e\uddf5",
+      "url": "https://nitter.net/Atul_Gawande/status/2070205735263244390#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-25T18:01:24+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: It\u2019s time for everyone to realize that the fight against data centers has nothing to do with data centers. They have become a proxy for the hate towards AI and the concentration and accumulation of wealth it\u2019s creating. Until those running the big LLMs understand this and start a community tour, not to explain the benefits of AI, it\u2019s too late for that, but to help towns and cities that may be impacted by job losses (and I\u2019m a believer their will be a net gains in a few years), this battle is only going to get more intense and let me tell you now , no matter how much money you pay to buy politicians and races, you will lose. One thing I have learned is being hated is not good for business. How can they help ? They will tell you. You will need to do what they ask. Billions of dollars is a lot of money across towns and city programs. Across the major LLMs, it\u2019s a cost of doing business. At the same time, I would go to LA and NYC and ask the arts and creative unions what kind of programs would help and protect their artists. DO NOT GO TO THE MUSIC OR FILM COMPANIES. that will make it worse. Don\u2019t try to pay famous people to endorse what you are doing. That\u2019s dumb. Talk to artists and ask them what you can do to provide financial and creative support. Every creative I know is TERRIFIED about what AI will do to their profession. You must meet them face to face and basically do what they say. The big LLMs have lost the PR battle. Why ? Because they all suck at putting people first. They have an SV attitude that makes them all think they are John Galt saving the world Given the number of data centers and power that is needed, today and going forward , If you don\u2019t kiss the asses of the people that go to work every day, and are just trying to pay their bills, you will fall far far short of the capacity you need to make your business work.",
+      "url": "https://nitter.net/mcuban/status/2070211760196587534#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-25T18:25:20+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "AI and Liability",
+      "url": "https://simonwillison.net/2026/Jun/25/ai-and-liability/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-25T22:28:46+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Run a vLLM Server on HF Jobs in One Command",
+      "url": "https://huggingface.co/blog/vllm-jobs",
+      "source": "Hugging Face - Blog",
+      "published": "2026-06-26T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: something has definitely shifted in the past few weeks. seeing a huge uptick in large enterprises wanting to secure compute and post-train their own models in house, frequently on top of GLM-5.2. everyone is starting to understand how open source wins.",
+      "url": "https://nitter.net/willccbb/status/2070298418262721008#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-26T00:09:41+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "[AINews] OpenAI reports median internal Codex output tokens grew 56x in Research, 32x in Customer Support, 27x in Engineering, and 13x in Legal since November 2025.",
+      "url": "https://www.latent.space/p/ainews-openai-reports-median-internal",
+      "source": "Latent.Space",
+      "published": "2026-06-26T01:12:30+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "RT by @ylecun: There will be more and more pressure and more money and lobbying behind open soon. It is not a \"two big companies have all the power in AI\" situation like some imagine. The financial incentives are shifting away from single monopoly ownership and those companies will have a lot of power to push back against regulatory capture and overreach. We need this to happen a lot faster before the barriers are setup and destroy us. That's because the opposite is also possible if we keep going down the road of closed. The more our companies and governments gate and close off, the worse we compete in the world. We are single handedly killing our own economy and competitiveness with stupidity right now. Slowing rollouts. Half baked orders and laws. Outright stupid laws. Fear Mongering. NIMBYs. Luddites running rampant. Regulatory capture. The future is ugly if we keep going down this path. We're speed running dystopia. But the economic winds are shifting. American business will have a lot of say in what comes next. They need to wake up and see that the regulatory capture and populism is not in their favor and that if we have to beg companies and governments for access and submit to face scans and upload our birth certificate, it will work briefly and then it will really start to hurt us, and then we simply will not be able to compete and we'll incentivize the rest of the world to run fast in the another direction.",
+      "url": "https://nitter.net/Dan_Jeffries1/status/2070407070180892973#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-26T07:21:26+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "RT by @ylecun: It doesn't take much skill to game this out and see where we're going if we keep this up. Kneecap our own companies. Gate everything. Let regulatory capture and fear mongering win. Have our people and companies beg for access to models from AI labs and Big Daddy government. It spells the end of our competitiveness, destroys trust, wrecks our economy, destroys beneficial second order effects and gift wraps a turbo booster for China, their economy, and their tech stack. I have never seen such short-sightedness and stupidity in the county I love more than anything in my entire fifty years. And I've never seen more morons pushing for this and cheering it on. We've got to wake the hell up fast.",
+      "url": "https://nitter.net/Dan_Jeffries1/status/2070423958902456795#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-26T08:28:33+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "RT by @ylecun: Because Dario sees himself as the high priest of the AI era, the only one qualified to stand between the most advanced models and users. But this is all his fantasy, arrogance, greed, and foolishness.",
+      "url": "https://nitter.net/williamswjt/status/2070428521420185869#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-26T08:46:40+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Previewing GPT-5.6 Sol: a next-generation model",
+      "url": "https://openai.com/index/previewing-gpt-5-6-sol",
+      "source": "OpenAI News",
+      "published": "2026-06-26T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: My friend the brilliant @kevin_volpp dropped dead He survived (read abt it: https://tinyurl.com/ypcpdzpz) But every year 300-400,000 in the US don't This week: our @nature article (+A.Schubert J.Ross @m_sendhil M.Lingman) applies AI to this medical mystery https://www.nature.com/articles/s41586-026-10674-6",
+      "url": "https://nitter.net/oziadias/status/2070474367213903923#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-26T11:48:51+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Quoting OpenAI",
+      "url": "https://simonwillison.net/2026/Jun/26/openai/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-26T17:10:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Incident Report: CVE-2026-LGTM",
+      "url": "https://simonwillison.net/2026/Jun/26/incident-report/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-26T17:58:54+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "What happened after 2,000 people tried to hack my AI assistant",
+      "url": "https://simonwillison.net/2026/Jun/26/hack-my-ai-assistant/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-26T18:33:14+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Timothy B. Lee",
+      "url": "https://simonwillison.net/2026/Jun/26/timothy-b-lee/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-26T21:15:09+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Dean W. Ball",
+      "url": "https://simonwillison.net/2026/Jun/26/dean-w-ball/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-26T22:25:46+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: The decades-long prison sentences imposed on a group of Texas activists who were protesting against ICE, using the guise of \"terrorism,\" are an outrage clearly designed to suppress such activism. https://trib.al/OzfJuFw",
+      "url": "https://nitter.net/KenRoth/status/2070641468553695430#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-26T22:52:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Step 1: Invent a new extra-bad category of crime, like \"hate crime\" or \"terrorism\", with extra-harsh punishments. Step 2: Expand the definition of the new kind of crime to include anything, or anyone, that you want to punish extra harshly.",
+      "url": "https://nitter.net/paulg/status/2070652798698492317#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-26T23:37:52+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: The Trump administration claims that mass deportations will free millions of jobs for Americans by reducing foreigner competiton. In fact, in the first nine months of 2025, ICE operations led to at least 668,000 lost jobs across 86 US metropolitan areas. https://trib.al/3wB3dd9",
+      "url": "https://nitter.net/KenRoth/status/2070703799727952228#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-27T03:00:32+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] OpenAI GPT-5.6 Sol / Terra / Luna \u2014 restricted to trusted partners",
+      "url": "https://www.latent.space/p/ainews-openai-gpt-56-sol-terra-luna",
+      "source": "Latent.Space",
+      "published": "2026-06-27T05:23:22+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Using Local Coding Agents",
+      "url": "https://magazine.sebastianraschka.com/p/using-local-coding-agents",
+      "source": "Ahead of AI",
+      "published": "2026-06-27T11:21:58+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Nox Metals (YC S25) Is Hiring SWE",
+      "url": "https://www.ycombinator.com/companies/nox-metals/jobs/M1f1enD-software-engineer",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T12:01:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenRA",
+      "url": "https://www.openra.net/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T12:10:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Asian AI startups launch Mythos-like models",
+      "url": "https://techcrunch.com/2026/06/27/asian-ai-startups-launch-mythos-like-models-as-anthropics-export-ban-drags-on/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T13:10:21+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Suspicious Discontinuities (2020)",
+      "url": "https://danluu.com/discontinuities/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T13:32:20+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Post-Mythos Cybersecurity: Keep calm and carry on",
+      "url": "https://cephalosec.com/blog/cybersecurity-in-the-post-mythos-era-keep-calm-and-carry-on/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T14:23:40+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Anonymous GitHub account mass-dropping undisclosed 0-days",
+      "url": "https://github.com/bikini/exploitarium",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T14:31:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Supabase (YC S20) Is Hiring for Multigres",
+      "url": "https://jobs.ashbyhq.com/supabase/2e718684-4f75-4a99-8d6b-3b6bd44e4228",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T17:00:15+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Turn your site into a place people can bump into each other",
+      "url": "https://cauenapier.com/blog/townsquare_release/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T17:11:20+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Enhancing X11 Application Security with LXC",
+      "url": "https://dobrowolski.dev/article/enhancing-x11-application-security-with-lxc/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T21:27:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Choosing a Public DNS Resolver",
+      "url": "https://evilbit.de/dns-resolver-guide.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T22:11:28+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "WAL-RUS: a Rust Rewrite of WAL-G for PostgreSQL Backups",
+      "url": "https://clickhouse.com/blog/walrus-postgres-backups-in-rust",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-27T23:32:58+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "AMD Strix Halo RDMA Cluster Setup Guide",
+      "url": "https://github.com/kyuz0/amd-strix-halo-vllm-toolboxes/blob/main/rdma_cluster/setup_guide.md",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T00:46:52+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Decomp Academy \u2013 Learn to decompile GameCube games into matching C",
+      "url": "https://decomp-academy.dev",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T01:21:20+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Turning music into a chore is how I became a musician",
+      "url": "https://the.scapegoat.dev/turning-music-into-a-chore-is-what-made-me-an-artist/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T01:22:30+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Response to AI slop is from Robin Williams",
+      "url": "https://jayacunzo.com/blog/your-move-chief",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T01:28:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Feds Killed Polestar and Spared Volvo. That Should Terrify You",
+      "url": "https://www.thedrive.com/news/feds-killed-polestar-and-spared-volvo-that-should-terrify-you",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T01:55:21+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Marfa Public Radio Puts You to Sleep",
+      "url": "https://www.marfapublicradio.org/podcast/marfa-public-radio-puts-you-to-sleep",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T02:23:08+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Ford hired AI and sacked humans. It backfired badly",
+      "url": "https://www.the-independent.com/tech/ford-ai-automation-human-workers-b3003787.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T03:09:13+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Wayfinder Router: deterministic routing of queries between local and hosted LLM",
+      "url": "https://github.com/itsthelore/wayfinder-router",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T04:31:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Bashblog \u2013 a single bash script to create blogs",
+      "url": "https://github.com/cfenollosa/bashblog",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T04:48:32+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Putin's cannon fodder: \"The average life expectancy of a new recruit\u2014from arrival at a training ground to death in a combat zone\u2014lies...between 10 days and 3 weeks. Once...sent onto the battlefield, Russian fighters survive an average of 20 to 35 minutes.\" https://trib.al/pJQZmLY",
+      "url": "https://nitter.net/KenRoth/status/2071116349699436749#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-28T06:19:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Trump's Board of Peace plans to grant itself legal immunity for itself from \u201cany arrest, detention or legal proceeding,\" according to a draft resolution. The draft language would also let the organization obtain public property in Gaza \u201cfree of charge.\u201d https://trib.al/kFjVySj",
+      "url": "https://nitter.net/KenRoth/status/2071216962110116157#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-28T12:59:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: New research from @nytimes finds that the US government is actively doing \"critical minerals\" deals with FOURTEEN different companies that have financial ties to the Trump and/or Lutnick families - deals worth around $9 billion in all:",
+      "url": "https://nitter.net/scottlincicome/status/2071226953240133641#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-28T13:39:21+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: It's quite rational to regulate frontier API models, especially to get more transparency for the government, without regulating open-source AI. Here's why: 1. The most dangerous AI systems right now aren't open models. They're the large frontier LLM APIs distributed through coding tools and assistants, because: - They're built in secret behind closed doors and stay total black boxes. Zero transparency on what they can or can't do, with \"safeguards\" that blur everyone's ability to even analyze them. - They're built and controlled by a few profit-maximizing megacorps, concentrating unprecedented power in very few hands, with every incentive to downplay risks and overstate their safeguards. - They're distributed to hundreds of millions, maybe billions, of people and trivially easy to run. 2. Open-weight models are orders of magnitude less risky: - They're not as massively distributed or as easy to use, especially the big ones, as APIs and assistants. - We (including governments) can quickly and accurately analyze what they're capable of, and for now everyone confirms they're not as good as the APIs at doing bad things. - They're distributed to everyone, so defenders and law enforcement get as much access as attackers. The cost-benefit analysis of regulation is completely different too. Regulating frontier APIs is relatively easy and low risk while regulating open source would be much more complex, less efficient, and orders of magnitude more costly. Regulating frontier APIs would only potentially hurt a few megacorps, if it even hurts them, given all the marketing that it is already generating for them. They can afford armies of lawyers and absorb losing a few billion dollars, especially given they're on track to become some of the most valuable companies in history. Regulating open source, by contrast, would hurt the very people regulation is supposed to protect: small businesses, startups, researchers, nonprofits, universities, independent developers, and the broader public, while risking killing competition, slowing AI progress, and reducing transparency even more!",
+      "url": "https://nitter.net/ClementDelangue/status/2071247445204369625#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-28T15:00:47+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Tokenmaxxing is dead, long live tokenmaxxing",
+      "url": "https://12gramsofcarbon.com/p/agentics-tech-things-tokenmaxxing",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T16:24:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Daisugi, the Japanese technique of growing trees out of other trees (2020)",
+      "url": "https://www.openculture.com/2020/10/daisugi.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T16:28:50+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "I used Claude Code to get a second opinion on my MRI",
+      "url": "https://antoine.fi/mri-analysis-using-claude-code-opus",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T16:35:19+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Professor denounces mass AI fraud on an exam at Brown",
+      "url": "https://english.elpais.com/education/2026-06-28/ai-fraud-at-brown-university-academic-integrity-is-at-risk.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T16:41:12+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: In any normal administration, the self-dealing by Trump and the officials around him would be scandalous. But Trump has normalized the corruption. https://trib.al/LanOhZb",
+      "url": "https://nitter.net/KenRoth/status/2071274014786429290#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-28T16:46:22+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: DRM-Free Books",
+      "url": "https://frequal.com/Perspectives/DrmFreeAuthors.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T16:58:56+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Working around dragons with the Lemote Yeeloong laptop and OpenBSD",
+      "url": "http://oldvcr.blogspot.com/2026/06/working-around-dragons-with-lemote.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T16:58:59+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "HP Inc. launches Frontier strategic partnership with OpenAI",
+      "url": "https://openai.com/index/hp-frontier-partnership",
+      "source": "OpenAI News",
+      "published": "2026-06-28T17:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Latest open artifacts (#22): Zyphra, Cohere, and Poolside are expanding the breadth of the ecosystem",
+      "url": "https://www.interconnects.ai/p/artifacts-22-zyphra-cohere-and-poolside",
+      "source": "Interconnects AI",
+      "published": "2026-06-28T17:03:07+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "GLM 5.2 beats Claude in our benchmarks",
+      "url": "https://semgrep.dev/blog/2026/we-have-mythos-at-home-glm-52-beats-claude-in-our-cyber-benchmarks/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T17:50:47+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "RT by @ylecun: Let me tell you what just got reported, because you will not believe it until you see it laid out. The Trump administration cut a billion-dollar tungsten deal with Kazakhstan. Tungsten is the metal we need for missile warheads, fighter jets, and computer chips. Trump himself got on the phone to close it. Commerce Secretary Howard Lutnick worked it from the inside, sending letters, leaning on the Kazakh president, lining up as much as $1.6 billion in federal financing. Within weeks of those negotiations, investors tied to a firm partly owned by Donald Trump Jr. and Eric Trump took a 20% stake in an entity connected to the very same Kazakhstan project their father was negotiating. Around that same time, Cantor Fitzgerald, the firm run by Lutnick\u2019s own sons, raised $210 million for a partner in the deal and pocketed the fees. The fathers set the policy. The sons cashed in. Six days after the Trump sons and their partners moved their money, Lutnick signed the final deal. The reporting found one or both families have financial ties to at least 14 companies working with the government on critical mining deals. The total federal funding flowing toward those companies tops $8.9 billion. This is your tax money. It is supposed to secure our supply chains and protect our troops, not pad the portfolios of the President\u2019s children and the Commerce Secretary\u2019s children. This is the most corrupt administration in American history. It is not close. We must keep digging, and keep asking the questions they do not want asked. Republicans in Congress are unwilling to lift a finger. Mike Johnson is running a protection racket. Either we will end the corruption, or the corruption will be the end of us. https://www.google.com/url?q=https://www.nytimes.com/2026/06/28/world/europe/trump-lutnick-sons-kazakhstan.html?unlocked_article_code%3D1.tlA.qIg2.aqgKx_c-fyWu%26smid%3Dnytcore-ios-share&source=gmail-imap&ust=1783260157000000&usg=AOvVaw08aex7rVxuowBx-iPxKrwV",
+      "url": "https://nitter.net/MikeLevin/status/2071290309799989427#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-06-28T17:51:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Historical memory prices 1960-2026",
+      "url": "https://dam.stanford.edu/memory-prices.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T18:32:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Librepods: AirPods liberated",
+      "url": "https://github.com/librepods-org/librepods",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T18:48:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "British Origami: the 1955 exhibition by Akira Yoshizawa (2005)",
+      "url": "https://www.britishorigami.org/cp-lister-list/the-1955-exhibition-by-akira-yoshizawa/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T18:56:46+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Computer-Aided Language Development in Nonspeaking Children (1968) [pdf]",
+      "url": "https://archive.org/details/colby1968-computer-aided-language-development-in-non-speaking-children",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T18:59:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Hack Your Summer",
+      "url": "https://simonwillison.net/2026/Jun/28/hack-your-summer/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-28T19:26:11+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "TOP500 at ISC\u201926: We have a New Number 1 Supercomputer",
+      "url": "https://chipsandcheese.com/p/top500-at-isc26-we-have-a-new-number",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T19:38:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: NanoEuler \u2013 GPT-2 scale model in pure C/CUDA from scratch",
+      "url": "https://github.com/JustVugg/nanoeuler",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T19:38:14+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Bash4LLM+ \u2013 A lightweight, dependency-free Bash wrapper for LLM APIs",
+      "url": "https://github.com/kamaludu/bash4llm/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T19:43:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "POSIX Is Not a Shell",
+      "url": "https://alganet.github.io/blog/2026-06-28-12-POSIX-Is-Not-A-Shell.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T20:39:50+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Jon Udell",
+      "url": "https://simonwillison.net/2026/Jun/28/jon-udell/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-06-28T21:57:41+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Xonaly \u2013 Canada's Independent Search Engine",
+      "url": "https://xonaly.com/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T22:20:56+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Knowledge Distillation of Black-Box Large Language Models (2024)",
+      "url": "https://arxiv.org/abs/2401.07013",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T22:32:04+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "We need tech news sources which exclude AI",
+      "url": "https://news.ycombinator.com/item?id=48713041",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T23:49:50+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Better Images of AI",
+      "url": "https://betterimagesofai.org/",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-28T23:50:58+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Sophon PFG-1: a monolithic-3D AI ASIC with 330 GB of on-die DRAM and no HBM",
+      "url": "https://www.phantafield.com/whitepaper",
+      "source": "Hacker News Front Page",
+      "published": "2026-06-29T01:23:38+00:00",
+      "cluster": null,
+      "story": null
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

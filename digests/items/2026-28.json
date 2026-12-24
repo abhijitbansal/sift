@@ -1,0 +1,752 @@
+{
+  "week": "2026-28",
+  "items": [
+    {
+      "title": "Government of Alberta uses Claude to find and fix cybersecurity vulnerabilities across government systems",
+      "url": "https://www.anthropic.com/news/alberta-government-claude-cybersecurity",
+      "source": "Anthropic News",
+      "published": "2026-07-06T00:00:00+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "sqlite-utils 4.0rc3",
+      "url": "https://simonwillison.net/2026/Jul/6/sqlite-utils/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-06T05:40:08+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 464: Fable writes GPU kernels; AI automation; and analog computation",
+      "url": "https://importai.substack.com/p/import-ai-464-fables-writes-gpu-kernels",
+      "source": "Import AI",
+      "published": "2026-07-06T12:31:05+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "PRX Part 4: Our Data Strategy",
+      "url": "https://huggingface.co/blog/Photoroom/prx-part4-data",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-06T15:30:55+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "tencent/Hy3",
+      "url": "https://simonwillison.net/2026/Jul/6/hy3/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-06T23:57:35+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "LeRobot v0.6.0: Imagine, Evaluate, Improve",
+      "url": "https://huggingface.co/blog/lerobot-release-v060",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-07T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Run AI workloads on any cloud, store on Hugging Face: zero-egress storage with SkyPilot",
+      "url": "https://huggingface.co/blog/skypilot-hf-storage",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-07T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Australian Payments Plus moves faster with ChatGPT and Codex",
+      "url": "https://openai.com/index/australian-payments-plus",
+      "source": "OpenAI News",
+      "published": "2026-07-07T00:00:00+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "MUFG aims to become AI-native with OpenAI",
+      "url": "https://openai.com/index/mufg",
+      "source": "OpenAI News",
+      "published": "2026-07-07T00:00:00+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "[AINews] The Field Guide to Fable",
+      "url": "https://www.latent.space/p/ainews-the-field-guide-to-fable",
+      "source": "Latent.Space",
+      "published": "2026-07-07T04:44:53+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "sqlite-utils 4.0rc4",
+      "url": "https://simonwillison.net/2026/Jul/7/sqlite-utils-2/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-07T05:36:15+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Expanding Managed Agents in Gemini API: background tasks, remote MCP and more",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/expanding-managed-agents-gemini-api/",
+      "source": "Google AI Blog",
+      "published": "2026-07-07T08:54:00+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Hugging Face Models on Foundry Managed Compute",
+      "url": "https://huggingface.co/blog/microsoft/foundry-managed-compute",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-07T15:20:06+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "sqlite-utils 4.0",
+      "url": "https://simonwillison.net/2026/Jul/7/sqlite-utils/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-07T15:42:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "github-code Web Component",
+      "url": "https://simonwillison.net/2026/Jul/7/github-code-component/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-07T16:18:16+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "sqlite-migrate 0.2",
+      "url": "https://simonwillison.net/2026/Jul/7/sqlite-migrate/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-07T16:33:55+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Tech jobs market in 2026, part 3: hiring managers & job seekers",
+      "url": "https://newsletter.pragmaticengineer.com/p/tech-jobs-market-in-2026-part-3-hiring",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-07-07T17:25:41+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "sqlite-utils 4.0, now with database schema migrations",
+      "url": "https://simonwillison.net/2026/Jul/7/sqlite-utils-4/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-07T19:32:57+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "From Hugging Face to Amazon SageMaker Studio in one click",
+      "url": "https://huggingface.co/blog/amazon/one-click-to-sagemaker-studio",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-07T21:15:33+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Native-speed vLLM transformers modeling backend",
+      "url": "https://huggingface.co/blog/native-speed-vllm-transformers-backend",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-08T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing GPT-Live",
+      "url": "https://openai.com/index/introducing-gpt-live",
+      "source": "OpenAI News",
+      "published": "2026-07-08T00:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "[AINews] Lilian Weng summarizes 35 papers on Harness Engineering for RSI",
+      "url": "https://www.latent.space/p/ainews-lilian-weng-summarizes-35",
+      "source": "Latent.Space",
+      "published": "2026-07-08T02:20:25+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Helping K\u201312 educators build practical AI skills",
+      "url": "https://openai.com/index/k-12-educators-practical-skills",
+      "source": "OpenAI News",
+      "published": "2026-07-08T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Separating signal from noise in coding evaluations",
+      "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
+      "source": "OpenAI News",
+      "published": "2026-07-08T13:00:00+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Our approach to government and national security partnerships",
+      "url": "https://openai.com/index/government-national-security-partnerships",
+      "source": "OpenAI News",
+      "published": "2026-07-08T13:30:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Pragmatic Engineer AMA",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-ama",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-07-08T16:38:49+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Data for Agents",
+      "url": "https://huggingface.co/blog/nvidia/open-data-for-agents",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-08T17:16:05+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Quoting Kenton Varda",
+      "url": "https://simonwillison.net/2026/Jul/8/kenton-varda/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-08T20:03:34+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @karpathy: Rewriting Bun in Rust https://bun.com/blog/bun-in-rust",
+      "url": "https://nitter.net/jarredsumner/status/2074973674332123157#m",
+      "source": "X \u00b7 @karpathy",
+      "published": "2026-07-08T21:47:29+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Why AI Infrastructure must evolve for Agent Experience \u2014 Akshat Bubna, Modal CTO",
+      "url": "https://www.latent.space/p/modal2026",
+      "source": "Latent.Space",
+      "published": "2026-07-08T22:55:07+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Introducing GPT\u2011Live",
+      "url": "https://simonwillison.net/2026/Jul/8/introducing-gptlive/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-08T23:20:48+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Rewriting Bun in Rust",
+      "url": "https://simonwillison.net/2026/Jul/8/rewriting-bun-in-rust/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-08T23:57:21+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Ben Bernanke appointed to Anthropic\u2019s Long-Term Benefit Trust",
+      "url": "https://www.anthropic.com/news/ben-bernanke",
+      "source": "Anthropic News",
+      "published": "2026-07-09T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Inviting hard questions",
+      "url": "https://www.anthropic.com/news/hard-questions",
+      "source": "Anthropic News",
+      "published": "2026-07-09T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing a way to reflect on how you use Claude",
+      "url": "https://www.anthropic.com/news/reflect-with-claude",
+      "source": "Anthropic News",
+      "published": "2026-07-09T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "UST is bringing Claude to physical AI",
+      "url": "https://www.anthropic.com/news/ust-claude",
+      "source": "Anthropic News",
+      "published": "2026-07-09T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] SpaceXAI launches Grok 4.5, first Opus-class model post Cursor acquisition",
+      "url": "https://www.latent.space/p/ainews-spacexai-launches-grok-45",
+      "source": "Latent.Space",
+      "published": "2026-07-09T06:05:41+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GPT-5.5 Bio Bug Bounty",
+      "url": "https://openai.com/index/bio-bug-bounty",
+      "source": "OpenAI News",
+      "published": "2026-07-09T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "ChatGPT is now a partner for your most ambitious work",
+      "url": "https://openai.com/index/chatgpt-for-your-most-ambitious-work",
+      "source": "OpenAI News",
+      "published": "2026-07-09T10:00:00+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
+      "url": "https://openai.com/index/gpt-5-6",
+      "source": "OpenAI News",
+      "published": "2026-07-09T10:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "RT by @ylecun: I am coining a new word - Yanntificate. To espouse and communicate sensible AI policy.",
+      "url": "https://nitter.net/d_comfe/status/2075192626408575317#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-09T12:17:32+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GPT-5.6 is now the preferred model in Microsoft 365 Copilot",
+      "url": "https://openai.com/index/gpt-5-6-preferred-model-microsoft-365-copilot",
+      "source": "OpenAI News",
+      "published": "2026-07-09T13:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: We stand at a critical crossroads in the debate over AI governance in the United States, and it feels like we are inching closer to a very serious battle over whether or not open source models will even be allowed in an environment where a new de facto licensing regime has been taking shape. Lacking formal congressional statutory frameworks or clear administration rules (like the diffusion rule revision), we appear to be left with a sporadic, arbitrary, non-transparent process for model review. The fiction of \u201cvoluntary\u201d agreements hangs over this debate, and some large model developers are already showing an incredible willingness to bend over backwards to accommodate national security-related officials / orders that the rest of us are not privy to. It's a very opaque process. And those model developers are expected to play ball with those officials, or else their models get pulled from the market or held up for long periods. Or they will lose any government procurement contracts they have. There is nothing \u201cvoluntary\u201d about it when that Sword of Damocles hangs in the room. As this mess worsens, at some point the question of how to handle open source models will come into sharper focus because it will have to. I've even heard some rumors lately that something may be coming from the admin on this front to address this. Needless to say, if this informal new AI model review regime expands and takes on more pre-vetting characteristics / requirements, it is hard to see how open source players could comply with such quasi-licensing of AI models. Specifically, if this ambiguous new regime is accompanied by a general presumption of \u2018restrict-until-permitted,\u2019 then that would spell doom for open source. That is a very dark path for our country. Worse yet, of course, would be a move by national security officials to more directly restrict open source models and capabilities. If that happens, then we would be right back in the thick of a Clipper Chip-like battle along the lines of what we saw in the late 1990s. That is a much darker path for America. Meanwhile, open source developers have no \u201cgolden shares\u201d or other goodies to offer the government to make their problems go away. Let\u2019s be clear: If our government takes the dark path, it will become the single most important battle over computational freedom of modern times. It is time for people to make a stand in defense of open source before it is too late.",
+      "url": "https://nitter.net/AdamThierer/status/2075237102099251371#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-09T15:14:15+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "llm 0.31.1",
+      "url": "https://simonwillison.net/2026/Jul/9/llm/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-09T16:06:15+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "llm-meta-ai 0.1",
+      "url": "https://simonwillison.net/2026/Jul/9/llm-meta-ai/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-09T16:12:20+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Introducing Muse Spark 1.1",
+      "url": "https://simonwillison.net/2026/Jul/9/muse-spark-1-1/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-09T16:24:09+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "The Pulse: What can we learn from Bun\u2019s rapid Rust rewrite with AI?",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-what-can-we-learn-from",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-07-09T16:32:18+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "The new GPT-5.6 family: Luna, Terra, Sol",
+      "url": "https://simonwillison.net/2026/Jul/9/gpt-5-6/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-09T19:46:38+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Profiling in PyTorch (Part 3): Attention is all you profile",
+      "url": "https://huggingface.co/blog/torch-attention-profile",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-10T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting OpenAI",
+      "url": "https://simonwillison.net/2026/Jul/10/openai/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-10T01:05:57+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "RT by @ylecun: NEW: Donald Trump has terminated the remaining members of the independent, federal commission that assists election administration officials nationwide just a few months before the midterm elections \u201cIt is \u2060irresponsible and dangerous that this Administration remains dead set on causing chaos for our election officials across this country,\u201d Arizona secretary of state Adrian Fontes said in a Thursday statement. \u201cThis \u200cmove undermines the integrity of nonpartisan election administration.\u201d https://www.theguardian.com/us-news/2026/jul/09/trump-fires-election-commissioners",
+      "url": "https://nitter.net/RpsAgainstTrump/status/2075424377907052734#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T03:38:25+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] OpenAI launches GPT 5.6 Sol/Terra/Luna, Codex becomes ChatGPT superapp",
+      "url": "https://www.latent.space/p/ainews-openai-launches-gpt-56-solterraluna",
+      "source": "Latent.Space",
+      "published": "2026-07-10T06:19:40+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "How Deutsche Telekom is rewiring telecommunications with AI",
+      "url": "https://openai.com/index/deutsche-telekom",
+      "source": "OpenAI News",
+      "published": "2026-07-10T07:00:00+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "RT by @ylecun: Typical NYT understatement for what is an apocalyptic destruction of the American innovation ecosystem. I can't understand how the Trump administration is doing this while boasting about American technology leadership. Don't they realize that a nation can't get technological innovations without scientists, and that scientists are former PhD students?",
+      "url": "https://nitter.net/ylecun/status/2075496863327817910#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T08:26:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: It's incredible to me that 9 months ago we didnt have an office, and now we have a fully functional humanoid and an efficient AI! So proud of the team \ud83e\udd20",
+      "url": "https://nitter.net/RemiCadene/status/2075502895257022508#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T08:50:25+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Today, together with @kyutai_labs, we\u2019re introducing our new Audio-to-MIDI model. It takes a finished recording, identifies the instruments playing, and returns separate MIDI tracks for each \u2014 voice, drums, bass, keys, and more. Unlike most existing solutions, our model works directly from the full mix rather than requiring separate stems. It also detects chords, key, and tempo, giving producers broader musical context. We\u2019ve written more about the model, the problem, and how it works here: http://mirelo.ai/blog/turning-audio-to-midi",
+      "url": "https://nitter.net/MireloAI/status/2075536492177354771#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T11:03:55+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: We're releasing MuScriptor, the best open model for multi-instrument transcription to date, created in collaboration with @MireloAI. Give it a recording in any genre: pop, classical, metal, jazz, whatever, and it transcribes the individual instruments into MIDI. Link in \ud83e\uddf5",
+      "url": "https://nitter.net/kyutai_labs/status/2075540047613276197#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T11:18:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Music is missing its \"openai-whisper\". It's time that we can turn any music into notes, the same way transcribing speech is now a given. Are we there yet? Let us know after testing MuScriptor \ud83c\udfb6 Work by @simonrouard (@kyutai_labs, @Ircam) and Michael Krause (@MireloAI).",
+      "url": "https://nitter.net/honualx/status/2075560798684873052#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T12:40:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Tired of winning",
+      "url": "https://nitter.net/ylecun/status/2075574336656994736#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T13:34:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: \ud83c\udfaf If Trump were actively trying to destroy American advantages, to create chaos and strife that he and his ilk could exploit, what would he do differently?",
+      "url": "https://nitter.net/Kasparov63/status/2075604270552932762#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T15:33:15+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Nilay Patel",
+      "url": "https://simonwillison.net/2026/Jul/10/nilay-patel/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-10T17:05:26+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: All foundation models are in fact models of knowledge, mainly based on open knowledge already developed by mainkind. Obviously knowledge (models) of mankind should be open sourced! (Again, please do not confuse knowledge with intelligence.)",
+      "url": "https://nitter.net/YiMaTweets/status/2075644501222367375#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-10T18:13:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Moss (YC F25) Is Hiring",
+      "url": "https://www.ycombinator.com/companies/moss/jobs/52LnqLQ-software-engineer-sdk",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-10T21:11:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: History has seen this movie before. 1880s Late Imperial Russia: Fear of dissent led to tighter control over universities. That alienated students and scholars, weakened trust in the state, and produced more dissent. 1930s Nazi Germany: Fear of disloyalty led to purges, banned ideas, and loyalty tests. That drove out talent, weakened universities, and made the regime even more dependent on loyalty over truth. 1960s China\u2019s Cultural Revolution: Fear of independent thought led to attacks on teachers, schools, and universities. The result was an entire Lost Generation. The spiral: Fear brings control. Control drives out talent. Lost talent weakens education. Weaker education weakens the state. A weaker state becomes more fearful\u2014and tightens control again.",
+      "url": "https://nitter.net/pentagoniac/status/2075732481173844347#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T00:02:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: outstanding essay from Seb: \"A cadre of elites decides which research directions are permissible, caps global compute and robotics, and creates state-administered scarcity rents. I shouldn\u2019t need to explain why this is bad and dangerous, anyone can study History and Economics in their free time. [...] Building an entire apparatus tasked with maximally empowering the government and its grip on research, knowledge, and technology is dangerous.\" Read every word of it \ud83d\udc49",
+      "url": "https://nitter.net/AdamThierer/status/2075744163933380741#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T00:49:08+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] not much happened today",
+      "url": "https://www.latent.space/p/ainews-not-much-happened-today-f5c",
+      "source": "Latent.Space",
+      "published": "2026-07-11T02:53:08+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "RT by @ylecun: This is total insanity. Words fail to explain how anyone let alone a plurality of voters thought giving an obviously demented person control of the most powerful government in the world was a good idea. We will be lucky to come out the other side of this alive.",
+      "url": "https://nitter.net/atrupar/status/2075831487400644766#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T06:36:08+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: If you wished @suno offered finer controls for music production, you can now pipe its songs through MuScriptor and import them in your favorite DAW \ud83c\udfb9",
+      "url": "https://nitter.net/honualx/status/2075894629728154054#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T10:47:02+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: AI 2040 and other similar policy proposals for dystopian AI control are evil. If I had the time machine in Terminator, I would send every one of these people back in time to live in Stalin's Russia, or Mao's China, or Berlin with the Wall and then bring them back after a year cured of their stupidity. Let's just make it clear. As Ramez says, the proposal warns against centralization of AI by proposing radically dangerous authoritarian surveillance powers that are infinitely more dangerous than the fake danger they propose to defend against. We've reached a point where people who spent too much time huffing glue and reading Dune or watching Terminator and thinking it was a documentary are now proposing some of the most dangerous and horrific policies imaginable. They must be stopped from infecting politicians with this kind of logic disease. Their policies cannot be taken seriously unless you have no sense of history, no sense of the actual dangers of history, no sense of what handing draconian powers to governments will do to a society, and frankly, no critical thinking ability or self awareness whatsoever. I don't care that the \"authors mean well.\" Dunning Kruger policies get no pass from me because someone means well.",
+      "url": "https://nitter.net/Dan_Jeffries1/status/2075901143171948894#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T11:12:55+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Donald Trump is mentally deranged. He\u2019s a danger to the U.S. He\u2019s a danger to the globe. He does not belong in this position of power\u2014in control of the massive U.S. military\u2014and he should be removed from office. This is not a joke. And his GOP enablers are responsible for abdicating their duty.",
+      "url": "https://nitter.net/StevenBeschloss/status/2075926011233833199#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T12:51:44+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Learn by rebuilding Redis, Git, a database from scratch",
+      "url": "https://shipthatcode.com",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T13:40:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: An embarrassed Trump falsely claims that his shocking $2.2 billion in revenue in 2025 came from the stock market when it mostly came from his sleazy cryptocurrency dealings. https://trib.al/TNSg9lb",
+      "url": "https://nitter.net/KenRoth/status/2075946088368902307#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T14:11:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: So military troops under the direct control of Trump and Hegseth will be on the streets of our nation\u2019s capital for the rest of Trump\u2019s term. The rationale\u2014they\u2019re here to help with a crime emergency\u2014is laughable. But of course the real reason is ominous. https://cbs4local.com/news/nation-world/national-guard-washington-dc-pentagon-donald-trump-dc-safe-and-beautiful-mission-metropolitan-police-department-mpd-anti-crime-freedom-250-crime-federal-law-enforcement-emergency-executive-order-7news-district-of-columbia",
+      "url": "https://nitter.net/BillKristol/status/2075954690211148171#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T14:45:42+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The early History of the Singular Value Decomposition (1993) [pdf]",
+      "url": "https://www.math.ucdavis.edu/~saito/courses/229A/stewart-svd.pdf",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T15:26:12+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "We scaled PgBouncer to 4x throughput",
+      "url": "https://clickhouse.com/blog/pgbouncer-clickhouse-managed-postgres",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T15:28:02+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Modern decor may be straining people's brains",
+      "url": "https://studyfinds.com/modern-decor-may-be-straining-peoples-brains/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T16:28:48+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "UPI: Anatomy of a Payment Transaction",
+      "url": "https://timeseriesofindia.com/economy/reads/upi-architecture/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T16:33:42+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Sixtyfour (YC P25) Is Hiring",
+      "url": "https://www.ycombinator.com/companies/sixtyfour/jobs/bIbgQkL-operations-associate-data-samples-customer-success",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T17:00:35+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Nvidia, CoreWeave, and Nebius: Inside the Circular Financing of the GPU Boom",
+      "url": "https://io-fund.com/ai-stocks/nvidia-coreweave-nebius-circular-financing-gpu-boom",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T17:21:49+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Prefer strict tables in SQLite",
+      "url": "https://evanhahn.com/prefer-strict-tables-in-sqlite/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T17:33:55+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Ant \u2013 A JavaScript runtime and ecosystem",
+      "url": "https://antjs.org",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T20:07:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: As I wrote a year ago, watch the actions of the Trump admin through the eyes of someone who has watched democracy turn into autocracy. Centralizing election authority, expanding federalized troops and putting them in the streets, cracking down on the press. It's not original.",
+      "url": "https://nitter.net/Kasparov63/status/2076044328003084437#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-11T20:41:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RISCBoy is an open-source portable games console, designed from scratch",
+      "url": "https://github.com/Wren6991/RISCBoy",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T21:58:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Mesh LLM: distributed AI computing on iroh",
+      "url": "https://www.iroh.computer/blog/mesh-llm",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T22:38:57+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Doctors die. It\u2019s not like the rest of us (2016)",
+      "url": "https://archive.cancerworld.net/featured/how-doctors-die/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-11T23:15:06+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "sqlite-utils 4.1",
+      "url": "https://simonwillison.net/2026/Jul/11/sqlite-utils/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-11T23:50:20+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Autopsy Study Finds Replicating SARS-CoV-2 in the Hearts of Long Covid",
+      "url": "https://my.uscap.org/uscap/program/S0tc675/index.cfm?pgid=5167&sid=14770&abid=51228",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-12T00:38:02+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "A dock that wakes up reliably",
+      "url": "https://fabiensanglard.net/tb4/index.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-12T00:48:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Energetic Costs of Cellular Computation (2012)",
+      "url": "https://arxiv.org/abs/1203.5426",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-12T01:59:35+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Unexpected Solidlike Fracture in Simple Liquids",
+      "url": "https://www.quantamagazine.org/we-know-simple-fluids-can-flow-turns-out-some-can-fracture-20260710/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-12T02:13:46+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Under federal rule, colleges must leave grads better off or lose financial aid",
+      "url": "https://www.npr.org/2026/06/30/nx-s1-5835631/turner-camhi-do-no-harm-college-loans",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-12T04:00:14+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Why Write Code in 2026",
+      "url": "https://softwaredoug.com/blog/2026/07/09/write-code.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-12T04:15:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Mindwalk \u2013 Replay coding-agent sessions on a 3D map of your codebase",
+      "url": "https://github.com/cosmtrek/mindwalk",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-12T05:51:32+00:00",
+      "cluster": null,
+      "story": null
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

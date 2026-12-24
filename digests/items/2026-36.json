@@ -1,0 +1,496 @@
+{
+  "week": "2026-36",
+  "items": [
+    {
+      "title": "Introducing Hy4 Preview",
+      "url": "https://simonwillison.net/2026/Aug/29/hy4/",
+      "source": "Simon Willison",
+      "published": "2026-08-29T23:53:13+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Understanding ChatGPT Work",
+      "url": "https://simonwillison.net/2026/Aug/30/understanding-chatgpt-work/",
+      "source": "Simon Willison",
+      "published": "2026-08-30T23:59:47+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Improving our alignment and security efforts",
+      "url": "https://www.anthropic.com/news/improving-alignment-security-efforts",
+      "source": "Anthropic News",
+      "published": "2026-08-31T00:00:00+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Agency and Agents",
+      "url": "https://www.oneusefulthing.org/p/agency-and-agents",
+      "source": "One Useful Thing",
+      "published": "2026-08-31T00:24:35+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "A milestone in expanding access to AI",
+      "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads",
+      "source": "OpenAI News",
+      "published": "2026-08-31T04:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Polimill builds Japan's next-generation public AI infrastructure",
+      "url": "https://openai.com/index/polimill",
+      "source": "OpenAI News",
+      "published": "2026-08-31T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI supports California\u2019s bill to advance youth AI safety",
+      "url": "https://openai.com/index/supporting-california-bill-advance-ai-youth-safety",
+      "source": "OpenAI News",
+      "published": "2026-08-31T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 471: Why Hugging Face worries me; space mining; FIve Eyes on AI",
+      "url": "https://importai.substack.com/p/import-ai-471-why-hugging-face-worries",
+      "source": "Import AI",
+      "published": "2026-08-31T13:31:06+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Andrew Digby",
+      "url": "https://simonwillison.net/2026/Aug/31/andrew-digby/",
+      "source": "Simon Willison",
+      "published": "2026-08-31T22:25:02+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing wrapture",
+      "url": "https://simonwillison.net/2026/Aug/31/introducing-wrapture/",
+      "source": "Simon Willison",
+      "published": "2026-08-31T23:59:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing @huggingface/kernels: 200+ WebGPU Kernels for Local AI",
+      "url": "https://huggingface.co/blog/webgpu-kernels",
+      "source": "Hugging Face - Blog",
+      "published": "2026-09-01T00:00:00+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Developing Enterprise Frontier Safeguards with our customers",
+      "url": "https://www.anthropic.com/news/enterprise-frontier-safeguards",
+      "source": "Anthropic News",
+      "published": "2026-09-01T00:00:00+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "How law firm Gilbert + Tobin governs and scales AI with OpenAI",
+      "url": "https://openai.com/index/gilbert-tobin",
+      "source": "OpenAI News",
+      "published": "2026-09-01T01:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Fal\u2019s H3 Max Live breaks the infinite videogen barrier",
+      "url": "https://www.latent.space/p/ainews-fals-h3-max-live-breaks-the",
+      "source": "Latent.Space",
+      "published": "2026-09-01T04:36:54+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Healthcare organizations can now connect EHR and additional industry data to ChatGPT",
+      "url": "https://openai.com/index/chatgpt-connects-health-records-and-healthcare-sources",
+      "source": "OpenAI News",
+      "published": "2026-09-01T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Path to Astra: critical capabilities and frontier safeguards",
+      "url": "https://openai.com/index/path-to-astra",
+      "source": "OpenAI News",
+      "published": "2026-09-01T13:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Python 3.15.0 candidate 2 is here!",
+      "url": "https://simonwillison.net/2026/Sep/1/python-315-rc-2/",
+      "source": "Simon Willison",
+      "published": "2026-09-01T14:59:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-mcp 0.2",
+      "url": "https://simonwillison.net/2026/Sep/1/datasette-mcp/",
+      "source": "Simon Willison",
+      "published": "2026-09-01T15:30:12+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Try Google Pics: Easy image creation and editing in Google Workspace",
+      "url": "https://blog.google/products-and-platforms/products/workspace/google-pics/",
+      "source": "Google AI Blog",
+      "published": "2026-09-01T16:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "PRs NOT Welcome: How Top AI Open Source Projects Are Managing Thousands of Contributors",
+      "url": "https://www.latent.space/p/pr-not-welcome",
+      "source": "Latent.Space",
+      "published": "2026-09-01T16:17:15+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "How AI-native companies turn workflows into operating capability",
+      "url": "https://openai.com/index/ai-native-company-workflows",
+      "source": "OpenAI News",
+      "published": "2026-09-01T17:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Tarn Adams",
+      "url": "https://simonwillison.net/2026/Sep/1/tarn-adams/",
+      "source": "Simon Willison",
+      "published": "2026-09-01T17:01:11+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing agentic video understanding with Gemini",
+      "url": "https://deepmind.google/blog/introducing-agentic-video-in-gemini/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-09-01T17:08:51+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "The Pragmatic Engineer: Five years",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-five-years",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-09-01T17:14:34+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GeoJSON Map Viewer",
+      "url": "https://simonwillison.net/2026/Sep/1/geojson/",
+      "source": "Simon Willison",
+      "published": "2026-09-01T18:05:45+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Codex bundles LibreOffice",
+      "url": "https://simonwillison.net/2026/Sep/1/codex-libreoffice/",
+      "source": "Simon Willison",
+      "published": "2026-09-01T19:03:01+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "The latest AI news we announced in August 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/google-ai-updates-august-2026/",
+      "source": "Google AI Blog",
+      "published": "2026-09-01T20:45:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "BenchMIRT: What are LLM benchmarks actually measuring?",
+      "url": "https://huggingface.co/blog/allenai/benchmirt",
+      "source": "Hugging Face - Blog",
+      "published": "2026-09-01T21:39:07+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Claude Fable 5.1 made me a really nice animated pelican",
+      "url": "https://simonwillison.net/2026/Sep/1/claude-fable-5-1/",
+      "source": "Simon Willison",
+      "published": "2026-09-01T23:57:28+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Quoting Rick Brewster",
+      "url": "https://simonwillison.net/2026/Sep/2/rick-brewster/",
+      "source": "Simon Willison",
+      "published": "2026-09-02T05:50:57+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Claude Fable/Mythos 5.1: new SOTA model, 75% cache price cut but 70% more output tokens",
+      "url": "https://www.latent.space/p/ainews-claude-fablemythos-51-new",
+      "source": "Latent.Space",
+      "published": "2026-09-02T07:46:08+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "An Organizational Second Brain: Building an AI That Learns From Experts",
+      "url": "https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts/",
+      "source": "Meta Engineering (AI Research)",
+      "published": "2026-09-02T09:00:29+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "ATV Big Air Tour turned 3 days of work into 3 hours with ChatGPT",
+      "url": "https://openai.com/index/atv-big-air-tour",
+      "source": "OpenAI News",
+      "published": "2026-09-02T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Real-Time Intelligence with IBM Time Series Models on Confluent",
+      "url": "https://huggingface.co/blog/ibm-research/real-time-intelligence",
+      "source": "Hugging Face - Blog",
+      "published": "2026-09-02T13:49:14+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Claude's new system prompt really doesn't want to reproduce song lyrics",
+      "url": "https://simonwillison.net/2026/Sep/2/claudes-new-system-prompt/",
+      "source": "Simon Willison",
+      "published": "2026-09-02T14:16:42+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Proactive cyber defense for governments and enterprises",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/",
+      "source": "Google AI Blog",
+      "published": "2026-09-02T15:40:00+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Introducing Gemini 3.8 Flash and 3.8 Flash Cyber",
+      "url": "https://deepmind.google/blog/introducing-gemini-3-8-flash-and-38-flash-cyber/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-09-02T16:18:31+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Proactive cyber defense for governments and enterprises",
+      "url": "https://deepmind.google/blog/proactive-cyber-defense-for-governments-and-enterprises/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-09-02T16:24:24+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "llm-gemini 0.34",
+      "url": "https://simonwillison.net/2026/Sep/2/llm-gemini/",
+      "source": "Simon Willison",
+      "published": "2026-09-02T16:39:38+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Give Your Coding Agents a Memory You Own",
+      "url": "https://huggingface.co/blog/funes",
+      "source": "Hugging Face - Blog",
+      "published": "2026-09-03T00:00:00+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Fine-tuning a 350M Model for Better Structured Outputs in 100 GRPO Steps",
+      "url": "https://huggingface.co/blog/grpo-with-trl-ifstruct",
+      "source": "Hugging Face - Blog",
+      "published": "2026-09-03T00:00:00+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Training a coding model to paint watercolours with TRL and OpenEnv",
+      "url": "https://huggingface.co/blog/train-to-paint-with-code",
+      "source": "Hugging Face - Blog",
+      "published": "2026-09-03T00:00:00+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Safety overview: GPT-6 Astra",
+      "url": "https://openai.com/index/safety-overview-gpt-6-astra",
+      "source": "OpenAI News",
+      "published": "2026-09-03T00:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "[AINews] Muse Spark 1.3 matches GPT-5.6-Sol, confirming Meta Superintelligence as the newest Frontier Lab, >90% discount for training",
+      "url": "https://www.latent.space/p/ainews-muse-spark-13-matches-gpt",
+      "source": "Latent.Space",
+      "published": "2026-09-03T04:38:33+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "GPT-6 Astra: A new generation of intelligence",
+      "url": "https://openai.com/index/gpt-6-astra",
+      "source": "OpenAI News",
+      "published": "2026-09-03T11:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Legora reviewed 41 documents in minutes with GPT-6 Astra",
+      "url": "https://openai.com/index/legora-financial-statement-review-with-astra",
+      "source": "OpenAI News",
+      "published": "2026-09-03T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Playco cut manual fixes 50% prototyping games with GPT-6 Astra",
+      "url": "https://openai.com/index/playco-game-prototyping-with-astra",
+      "source": "OpenAI News",
+      "published": "2026-09-03T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "NeoMME: an efficient Multimodal-native and Multilingual Encoder",
+      "url": "https://huggingface.co/blog/Hcompany/neomme",
+      "source": "Hugging Face - Blog",
+      "published": "2026-09-03T13:13:48+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Daybreak for Frontline Defenders: $1B to protect essential services",
+      "url": "https://openai.com/index/daybreak-for-frontline-defenders",
+      "source": "OpenAI News",
+      "published": "2026-09-03T13:15:00+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Introducing WeatherNext 3, our most advanced and accurate global weather AI model",
+      "url": "https://deepmind.google/blog/introducing-weathernext-3-our-most-advanced-and-accurate-global-weather-ai-model/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-09-03T15:02:08+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "The Pulse: tech companies move to open AI models",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-tech-companies-move-to",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-09-03T17:00:14+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "GPT\u20116 Astra",
+      "url": "https://simonwillison.net/2026/Sep/3/gpt6-astra/",
+      "source": "Simon Willison",
+      "published": "2026-09-03T20:18:41+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "GPT-6 Astra: an automated AI Engineer you can hire for <$6 an hour",
+      "url": "https://www.latent.space/p/astra",
+      "source": "Latent.Space",
+      "published": "2026-09-03T21:09:41+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "[AINews] GPT-6 Astra: OpenAI\u2019s biggest LLM launch of all time",
+      "url": "https://www.latent.space/p/ainews-gpt-6-astra-openais-biggest",
+      "source": "Latent.Space",
+      "published": "2026-09-04T05:18:11+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "August newsletter is out",
+      "url": "https://simonwillison.net/2026/Sep/4/august-newsletter/",
+      "source": "Simon Willison",
+      "published": "2026-09-04T05:54:40+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI's rogue agents were caught communicating via public wikis",
+      "url": "https://simonwillison.net/2026/Sep/4/rogue-agent-wikis/",
+      "source": "Simon Willison",
+      "published": "2026-09-04T17:38:48+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "The Pelican comparison grid for Astra is pretty interesting",
+      "url": "https://simonwillison.net/2026/Sep/4/astra-pelicans/",
+      "source": "Simon Willison",
+      "published": "2026-09-04T23:59:05+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenClaw Power, MacBook Simplicity: Five Days With Grok Bot",
+      "url": "https://www.latent.space/p/grok-bot",
+      "source": "Latent.Space",
+      "published": "2026-09-05T15:01:02+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Using Blender with coding agents on macOS",
+      "url": "https://simonwillison.net/2026/Sep/5/blender-coding-agents-macos/",
+      "source": "Simon Willison",
+      "published": "2026-09-05T15:51:09+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Introducing GPT-6 Astra for developers",
+      "url": "https://simonwillison.net/2026/Sep/5/introducing-gpt-6-astra-for-developers/",
+      "source": "Simon Willison",
+      "published": "2026-09-05T23:27:48+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Quoting Zach Kehs",
+      "url": "https://simonwillison.net/2026/Sep/6/zach-kehs/",
+      "source": "Simon Willison",
+      "published": "2026-09-06T08:42:49+00:00",
+      "cluster": null,
+      "story": null
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

@@ -1,0 +1,728 @@
+{
+  "week": "2026-44",
+  "items": [
+    {
+      "title": "Building Reasoning Models from the Ground Up: A Full Video Course",
+      "url": "https://magazine.sebastianraschka.com/p/building-reasoning-models",
+      "source": "Ahead of AI",
+      "published": "2026-10-24T11:14:32+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
+      "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber",
+      "source": "Interconnects AI",
+      "published": "2026-10-25T11:49:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Seam Cutter",
+      "url": "https://simonwillison.net/2026/Oct/25/seam-cutter/",
+      "source": "Simon Willison",
+      "published": "2026-10-25T15:10:19+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing GPT-6.1 Terra",
+      "url": "https://openai.com/index/introducing-gpt-6-1-terra",
+      "source": "OpenAI News",
+      "published": "2026-10-26T00:00:00+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Anthropic files S-1 with the SEC for proposed initial public offering",
+      "url": "https://www.anthropic.com/news/s1-sec",
+      "source": "Anthropic News",
+      "published": "2026-10-26T00:00:00+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "How Fanatics and OpenAI streamline the fan experience",
+      "url": "https://openai.com/index/fanatics-streamline-fan-experience",
+      "source": "OpenAI News",
+      "published": "2026-10-26T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Ultrafast cut incident investigation from hours to minutes at OpenAI",
+      "url": "https://openai.com/index/openai-cut-incident-investigation",
+      "source": "OpenAI News",
+      "published": "2026-10-26T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "ChatGPT\u2019s expanding world of work",
+      "url": "https://openai.com/index/chatgpt-expanding-world-of-work",
+      "source": "OpenAI News",
+      "published": "2026-10-26T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 478: Math for alignment; ProgramBench; and Mirendil shows what RSI means",
+      "url": "https://importai.substack.com/p/import-ai-478-math-for-alignment",
+      "source": "Import AI",
+      "published": "2026-10-26T12:31:52+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GPT-6.1 Sol helps CodeRabbit strengthen security across complex codebases",
+      "url": "https://openai.com/index/gpt-6-1-sol-coderabbit-code-security",
+      "source": "OpenAI News",
+      "published": "2026-10-26T13:45:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Working with academic communities to build scientific understanding",
+      "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities",
+      "source": "OpenAI News",
+      "published": "2026-10-26T14:30:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Our newest AI Quest: Mapping the human brain",
+      "url": "https://blog.google/products-and-platforms/products/education/ai-quests-polar-peaks/",
+      "source": "Google AI Blog",
+      "published": "2026-10-26T16:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "webframe: evaluated as a scraper and a sandbox",
+      "url": "https://simonwillison.net/2026/Oct/26/webframe-evaluation/",
+      "source": "Simon Willison",
+      "published": "2026-10-26T16:15:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Jason Koebler",
+      "url": "https://simonwillison.net/2026/Oct/26/jason-koebler/",
+      "source": "Simon Willison",
+      "published": "2026-10-26T19:00:25+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Greptile takes bug detection beyond code review with GPT-6 Astra",
+      "url": "https://openai.com/index/greptile-code-review-codex-astra",
+      "source": "OpenAI News",
+      "published": "2026-10-26T22:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GPT-6.1 Terra",
+      "url": "https://simonwillison.net/2026/Oct/26/gpt-61-terra/",
+      "source": "Simon Willison",
+      "published": "2026-10-26T23:53:07+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "How Check Point accelerates vulnerability research with Daybreak",
+      "url": "https://openai.com/index/check-point-daybreak",
+      "source": "OpenAI News",
+      "published": "2026-10-27T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Expanding our partnership with GSA to bring Claude to all levels of government",
+      "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+      "source": "Anthropic News",
+      "published": "2026-10-27T00:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Early progress on accelerating drug development with Claude",
+      "url": "https://www.anthropic.com/research/early-progress-drug-development",
+      "source": "Anthropic News",
+      "published": "2026-10-27T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI expands partnership with Oracle to bring its apps to ChatGPT",
+      "url": "https://openai.com/index/oracle-apps-in-chatgpt",
+      "source": "OpenAI News",
+      "published": "2026-10-27T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Anthropic files for $2T IPO in 2 weeks: 1400% growth rate, 48% of revenue through cloud partners, 85% margin, $1B op profit in Q2, $134B cash in bank and $10B lifetime burn",
+      "url": "https://latent.space/p/ainews-anthropic-s1/",
+      "source": "Latent.Space",
+      "published": "2026-10-27T07:24:59+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Coding From the Himalayas With an Offline AI Agent",
+      "url": "https://latent.space/p/offline-coding/",
+      "source": "Latent.Space",
+      "published": "2026-10-27T14:41:25+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Retell uses OpenAI models to help power 100M monthly calls",
+      "url": "https://openai.com/index/retell-ai",
+      "source": "OpenAI News",
+      "published": "2026-10-27T15:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "PrivacyLib: Privacy Controls at the Data Access Boundary",
+      "url": "https://engineering.fb.com/2026/10/27/security/privacylib/",
+      "source": "Meta Engineering (AI Research)",
+      "published": "2026-10-27T16:00:12+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Genie 4: A new generation of world simulation",
+      "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-10-27T16:01:38+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Can we trust LLMs to judge whether a research idea is novel?",
+      "url": "https://huggingface.co/blog/allenai/novelty-bench",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-27T16:12:42+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "AI SRE: what is it, how could it change on-call \u2013 and does it work?",
+      "url": "https://newsletter.pragmaticengineer.com/p/ai-sre",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-27T16:19:22+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Build specialized multimodal models with LFM3",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-27T17:16:52+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "How Anthropic ships the #1 LLM in the World safely: Separating the Brain from the Hands",
+      "url": "https://latent.space/p/how_anthropic_ships_the_1_llm_in_the_world_safely_separating_the_brain_from_the_hands/",
+      "source": "Latent.Space",
+      "published": "2026-10-27T18:40:19+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "How Anthropic ships Claude with Claude: Separating the Brain from the Hands",
+      "url": "https://latent.space/p/opus55/",
+      "source": "Latent.Space",
+      "published": "2026-10-27T18:53:10+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Game Boy Color on My Conference Badge",
+      "url": "https://simonwillison.net/2026/Oct/27/game-boy-color-on-my-conference-badge/",
+      "source": "Simon Willison",
+      "published": "2026-10-27T19:34:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "AI for Science expands to foundations and research institutions",
+      "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+      "source": "Anthropic News",
+      "published": "2026-10-28T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Anthropic ends Coding Interviews: \"Hunger beats tenure\"",
+      "url": "https://latent.space/p/ainews-anthropic-ends-coding-interviews-hunger-beats-tenure/",
+      "source": "Latent.Space",
+      "published": "2026-10-28T08:50:30+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Legora is building the agentic operating system for legal work",
+      "url": "https://openai.com/index/legora",
+      "source": "OpenAI News",
+      "published": "2026-10-28T09:30:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The future of the firm",
+      "url": "https://openai.com/index/the-future-of-the-firm",
+      "source": "OpenAI News",
+      "published": "2026-10-28T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Terk Terkowitz",
+      "url": "https://simonwillison.net/2026/Oct/28/terk-terkowitz/",
+      "source": "Simon Willison",
+      "published": "2026-10-28T10:09:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Artificial Analysis v5 and the benchmarker's dilemma",
+      "url": "https://www.interconnects.ai/p/artificial-analysis-v5-and-the-benchmarkers",
+      "source": "Interconnects AI",
+      "published": "2026-10-28T12:58:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI and ServiceNow expand partnership across enterprise workflows",
+      "url": "https://openai.com/index/openai-servicenow-partnership-expansion",
+      "source": "OpenAI News",
+      "published": "2026-10-28T13:15:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The October inflection point for vibe game development",
+      "url": "https://simonwillison.net/2026/Oct/28/vibe-game-development/",
+      "source": "Simon Willison",
+      "published": "2026-10-28T13:55:15+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GitHub Octoverse 2026",
+      "url": "https://simonwillison.net/2026/Oct/28/github-octoverse-2026/",
+      "source": "Simon Willison",
+      "published": "2026-10-28T16:45:23+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Gemini 4 Carbon: Our next frontier model",
+      "url": "https://deepmind.google/blog/gemini-4-carbon-our-next-frontier-model/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-10-28T17:00:58+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Why Agents Love Supabase",
+      "url": "https://latent.space/p/supabase/",
+      "source": "Latent.Space",
+      "published": "2026-10-28T19:48:05+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Ted Sanders",
+      "url": "https://simonwillison.net/2026/Oct/28/ted-sanders/",
+      "source": "Simon Willison",
+      "published": "2026-10-28T23:23:21+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Announcing Project ProtoStar: Making Publicly Funded Science AI-Ready",
+      "url": "https://huggingface.co/blog/announcing-project-protostar",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-29T00:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Introducing AnySpeechRecognizer and AnyDecisionModel: Open Models for Speech and Decisions on Apple Platforms",
+      "url": "https://huggingface.co/blog/anydecisionmodel",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-29T00:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Welcome Le Chonk: Mistral Large 4 on Hugging Face",
+      "url": "https://huggingface.co/blog/mistral-large4",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-29T00:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Credit Saison achieves 954% ROI in a ChatGPT Enterprise pilot",
+      "url": "https://openai.com/index/credit-saison",
+      "source": "OpenAI News",
+      "published": "2026-10-29T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Gemini 4 Carbon tops leaderboards, launches for cyber defenders",
+      "url": "https://latent.space/p/ainews-gemini-4-carbon/",
+      "source": "Latent.Space",
+      "published": "2026-10-29T05:55:19+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "How Ropes & Gray is developing AI for transactional diligence",
+      "url": "https://openai.com/index/ropes-gray-ai-diligence",
+      "source": "OpenAI News",
+      "published": "2026-10-29T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How we detect frontier model misalignment",
+      "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment",
+      "source": "OpenAI News",
+      "published": "2026-10-29T09:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Granite Switch 4.1.1 \u2014 Update models like you update software",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-1",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-29T13:37:07+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Software engineering at Google & CS education with Titus Winters",
+      "url": "https://newsletter.pragmaticengineer.com/p/software-engineering-at-google-and",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-29T13:37:13+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Ben Hylak",
+      "url": "https://simonwillison.net/2026/Oct/29/ben-hylak/",
+      "source": "Simon Willison",
+      "published": "2026-10-29T14:06:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Can Frontier Models See Past a Decoy? Elorian Tests Visual Reasoning",
+      "url": "https://latent.space/p/elorian/",
+      "source": "Latent.Space",
+      "published": "2026-10-29T16:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Catching Bugs Before They Land: JiTTesting\u2019s Human-on-the-Loop Approach at Full Scale",
+      "url": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/",
+      "source": "Meta Engineering (AI Research)",
+      "published": "2026-10-29T16:00:12+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "An updated Model Spec for more capable and beneficial AI",
+      "url": "https://openai.com/index/updated-model-spec",
+      "source": "OpenAI News",
+      "published": "2026-10-29T17:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Building a multiplayer game world with autonomous Fable-class models",
+      "url": "https://simonwillison.net/2026/Oct/29/how-i-built-the-most-ai-pilled-company-in-the-world/",
+      "source": "Simon Willison",
+      "published": "2026-10-29T17:00:26+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "API credits benefit for eligible ChatGPT subscriptions",
+      "url": "https://simonwillison.net/2026/Oct/29/api-credits/",
+      "source": "Simon Willison",
+      "published": "2026-10-29T22:48:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Fair use benefits everyone",
+      "url": "https://openai.com/index/fair-use-benefits-everyone",
+      "source": "OpenAI News",
+      "published": "2026-10-30T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Building AIE CODE: The top Coding Agent Conference",
+      "url": "https://latent.space/p/ainews-building-aie-code-the-top-coding-agent-conference/",
+      "source": "Latent.Space",
+      "published": "2026-10-30T08:24:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Community safety report and new protections for teens",
+      "url": "https://openai.com/index/community-safety-report-and-new-protections-for-teens",
+      "source": "OpenAI News",
+      "published": "2026-10-30T09:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Making it easier for websites to express AI training preferences",
+      "url": "https://openai.com/index/helping-websites-express-ai-training-preferences",
+      "source": "OpenAI News",
+      "published": "2026-10-30T09:30:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Pulse: Anthropic kills the coding interview",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-kills-the-coding",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-30T16:37:51+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Was I wrong about open models & cyber risks?",
+      "url": "https://www.interconnects.ai/p/was-i-wrong-about-open-models-and",
+      "source": "Interconnects AI",
+      "published": "2026-10-30T17:36:56+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "nemotron-halloween",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-halloween",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-30T17:57:24+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "dbreunig/nesformer",
+      "url": "https://simonwillison.net/2026/Oct/30/nesformer/",
+      "source": "Simon Willison",
+      "published": "2026-10-30T21:59:22+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Google admits AI Mode hurts Search revenue; -15% $500B drop worst since 2004 IPO. AI Bear Market coming?",
+      "url": "https://latent.space/p/ainews-google-admits-ai-mode-hurts-search-revenue-15-500b-drop-worst-since-2004-ipo-ai-bear-market-c/",
+      "source": "Latent.Space",
+      "published": "2026-10-31T05:00:48+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Do the math: How we took over ChatGPT accounts",
+      "url": "https://www.parameter.ai/labs/we-found-a-gap-at-openai",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T10:30:11+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Jepsen: ParticleDB 1.1.4",
+      "url": "https://jepsen.io/analyses/particledb-1.1.4",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T13:39:52+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Agents Prompt People: Using Agents for Long-Horizon Financial Work",
+      "url": "https://latent.space/p/arca/",
+      "source": "Latent.Space",
+      "published": "2026-10-31T16:05:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "It's the memory latency, stupid",
+      "url": "https://pivotlake.io/blog/its-the-memory-latency-stupid/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T18:38:16+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Duty of a Scholar",
+      "url": "https://www.daemonology.net/blog/2026-10-31-The-Duty-of-a-Scholar.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T19:07:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Electrification Could Cut Global Energy Use in Half",
+      "url": "https://fullycharged.show/podcasts/podcast-361-why-electrification-could-cut-global-energy-use-in-half/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T19:13:34+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "TCP Use-After-Free: CVE-2026-98432 / CVSS 9.8",
+      "url": "https://atlasum.net/blog/cve-2026-98432-linux-ipv4-tcp-uaf",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T19:16:30+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Anthropic blocks users for anything touching training larger models",
+      "url": "https://twitter.com/jiahaoshao1/status/2116475922190922088",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T19:39:19+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "HackerTube: YouTube built from videos recommended by HN",
+      "url": "https://karpathy.bearblog.dev/hacker-tube/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T19:56:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Surviving \"The Graduate\"",
+      "url": "https://www.newyorker.com/culture/the-weekend-essay/dustin-hoffman-on-surviving-the-graduate",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T20:02:06+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "ChatGPT and Codex usage limits merging",
+      "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T21:49:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-llm 0.1a9",
+      "url": "https://simonwillison.net/2026/Oct/31/datasette-llm/",
+      "source": "Simon Willison",
+      "published": "2026-10-31T22:10:01+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "An Italian farmer found some unknown seeds in his attic and planted them",
+      "url": "https://www.smithsonianmag.com/science-nature/italian-farmer-found-unknown-seeds-attic-with-nothing-lose-planted-them-result-biblical-180989644/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T22:41:06+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Memdoor: A team of 5 Qwen3.8-27B models beats Fable 5 on LiveCodeBench Hard",
+      "url": "https://github.com/guregodevo/memdoor/tree/main/examples/workflows/team-solve",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T22:46:12+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Altoids Project",
+      "url": "https://uvdn7.github.io/altoids-project/",
+      "source": "Hacker News Front Page",
+      "published": "2026-10-31T22:54:55+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How We Took Over ChatGPT Accounts",
+      "url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
+      "source": "Simon Willison",
+      "published": "2026-10-31T23:15:22+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Show HN: BBRouter \u2013 Ben Eater's 8-bit computer, simulated on 3D breadboards",
+      "url": "https://bbrouter.com/bbrouter/ben-eater-sap-1",
+      "source": "Hacker News Front Page",
+      "published": "2026-11-01T00:10:30+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Leaking Secrets from Air-Gap Computers by Spelling Radio Signals from RAM (2024)",
+      "url": "https://arxiv.org/abs/2409.02292",
+      "source": "Hacker News Front Page",
+      "published": "2026-11-01T01:46:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Brazilian Court Sanctions Lawyers for Prompt Injection in Court Filing",
+      "url": "https://jetstream.security/insights/brazilian-court-sanctions-prompt-injection-filing/",
+      "source": "Hacker News Front Page",
+      "published": "2026-11-01T02:19:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The AI cost of JavaScript frameworks",
+      "url": "https://nolanlawson.com/2026/10/28/the-ai-cost-of-javascript-frameworks/",
+      "source": "Hacker News Front Page",
+      "published": "2026-11-01T06:06:19+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Pac-Man's Siren Call",
+      "url": "https://unsung.aresluna.org/pac-mans-siren-call/",
+      "source": "Hacker News Front Page",
+      "published": "2026-11-01T06:29:49+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenIDEA: The IDE you know, rebuilt in Rust",
+      "url": "https://github.com/l0ng-ai/openidea",
+      "source": "Hacker News Front Page",
+      "published": "2026-11-01T09:15:26+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "A tiny Pacific country rolls out universal basic income",
+      "url": "https://www.economist.com/asia/2026/10/29/a-tiny-pacific-country-rolls-out-universal-basic-income",
+      "source": "Hacker News Front Page",
+      "published": "2026-11-01T10:05:09+00:00",
+      "cluster": null,
+      "story": null
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

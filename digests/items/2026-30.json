@@ -1,0 +1,744 @@
+{
+  "week": "2026-30",
+  "items": [
+    {
+      "title": "Apply for Anthropic\u2019s AI for Science rare disease research grants",
+      "url": "https://www.anthropic.com/news/rare-disease-research-grants",
+      "source": "Anthropic News",
+      "published": "2026-07-20T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Sam Altman",
+      "url": "https://simonwillison.net/2026/Jul/20/sam-altman/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-20T03:47:59+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Safety and alignment in an era of long-horizon models",
+      "url": "https://openai.com/index/safety-alignment-long-horizon-models",
+      "source": "OpenAI News",
+      "published": "2026-07-20T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 465: Open vs closed gaps; Kimi K3; Demis' big policy plan",
+      "url": "https://importai.substack.com/p/import-ai-465-open-vs-closed-gaps",
+      "source": "Import AI",
+      "published": "2026-07-20T12:31:45+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Kimi K3: The open-weights escalation",
+      "url": "https://www.interconnects.ai/p/kimi-k3-the-open-weights-escalation",
+      "source": "Interconnects AI",
+      "published": "2026-07-20T15:48:28+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Who\u2019s Afraid of Chinese Models?",
+      "url": "https://simonwillison.net/2026/Jul/20/afraid-of-chinese-models/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-20T17:09:19+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Reverse-engineering is cheap now",
+      "url": "https://simonwillison.net/2026/Jul/20/cheap-reverse-engineering/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-20T19:24:05+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Grabette: an open system to record robot-manipulation data",
+      "url": "https://huggingface.co/blog/grabette",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-21T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "David V\u00e9lez and Robin Vince join the boards of the OpenAI Foundation and OpenAI Group PBC",
+      "url": "https://openai.com/index/david-velez-robin-vince-join-openai-boards",
+      "source": "OpenAI News",
+      "published": "2026-07-21T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Anthropic is donating another $20 million to Public First Action",
+      "url": "https://www.anthropic.com/news/donation-public-first-action",
+      "source": "Anthropic News",
+      "published": "2026-07-21T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] not much happened today",
+      "url": "https://www.latent.space/p/ainews-not-much-happened-today-173",
+      "source": "Latent.Space",
+      "published": "2026-07-21T03:58:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI and Hugging Face partner to address security incident during model evaluation",
+      "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident",
+      "source": "OpenAI News",
+      "published": "2026-07-21T07:00:00+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "A Fireside Chat with Cat and Thariq from the Claude Code team",
+      "url": "https://simonwillison.net/2026/Jul/21/cat-and-thariq/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-21T12:54:02+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Nativ: Run AI models locally on your Mac",
+      "url": "https://simonwillison.net/2026/Jul/21/nativ/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-21T14:22:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing Gemini 3.6 Flash, 3.5 Flash-Lite, and 3.5 Flash Cyber",
+      "url": "https://deepmind.google/blog/introducing-gemini-36-flash-35-flash-lite-and-35-flash-cyber/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-07-21T15:16:30+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "Pushing software engineering limits with \u201cnapkin math\u201d",
+      "url": "https://newsletter.pragmaticengineer.com/p/pushing-software-engineering-limits",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-07-21T16:52:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "One pattern I find useful for working with LLMs is a nice long ramble session. Sometimes the LLM needs more bits to understand what you're trying to achieve, but you're too lazy to type them. In these cases I like to lean back, switch to /voice and just ramble for like 10 minutes, total mess, anything goes, full stream of consciousness. Sometimes I declare it up top, something like \"switching to speech recognition sorry for any typos...\". Sometimes I turn it into a small interview of a few turns. But I find that the LLMs are somehow very good at reconstructing long incoherent rambles and often their echo of your own tangle of thoughts comes out quite a bit cleaner than what you started with. The result is that you improve the mind meld and have to correct things less from that point on.",
+      "url": "https://nitter.net/karpathy/status/2079610838143623371#m",
+      "source": "X \u00b7 @karpathy",
+      "published": "2026-07-21T16:53:55+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing the ChatGPT for small business program",
+      "url": "https://openai.com/index/introducing-chatgpt-small-business-program",
+      "source": "OpenAI News",
+      "published": "2026-07-21T17:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "\ud83d\udd2cCausal Models Need Causal Data - Xaira\u2019s X-Cell model for Drug Discovery (Bo Wang & Ci Chu, Chief Discovery Officer & Chief AI Scientist)",
+      "url": "https://www.latent.space/p/xaira",
+      "source": "Latent.Space",
+      "published": "2026-07-21T19:34:06+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "California Sea Lion",
+      "url": "https://simonwillison.net/2026/Jul/21/sighting-383713864/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-21T19:51:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The State of Simulation for Physical AI: An Overview",
+      "url": "https://huggingface.co/blog/nvidia/state-of-simulation-for-physical-ai",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-21T20:00:27+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "NTT DATA Group cuts incident analysis to 30 minutes with Codex",
+      "url": "https://openai.com/index/ntt-data",
+      "source": "OpenAI News",
+      "published": "2026-07-22T00:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Ask Claude about the Anthropic Economic Index",
+      "url": "https://www.anthropic.com/news/anthropic-economic-index-connector",
+      "source": "Anthropic News",
+      "published": "2026-07-22T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "A research agenda for the Economic Futures Research Fund",
+      "url": "https://www.anthropic.com/news/economic-futures-research-fund-agenda",
+      "source": "Anthropic News",
+      "published": "2026-07-22T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] AI Cybersecurity becomes top of mind",
+      "url": "https://www.latent.space/p/ainews-ai-cybersecurity-becomes-top",
+      "source": "Latent.Space",
+      "published": "2026-07-22T03:27:29+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Introducing OpenAI Presence",
+      "url": "https://openai.com/index/introducing-openai-presence",
+      "source": "OpenAI News",
+      "published": "2026-07-22T05:30:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Advancing the next era of national science",
+      "url": "https://openai.com/index/advancing-the-next-era-of-national-science",
+      "source": "OpenAI News",
+      "published": "2026-07-22T12:00:00+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "3 Google updates from Galaxy Unpacked 2026",
+      "url": "https://blog.google/products-and-platforms/platforms/android/galaxy-unpacked-2026/",
+      "source": "Google AI Blog",
+      "published": "2026-07-22T13:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Building AI infrastructure with the Effingham County community",
+      "url": "https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community",
+      "source": "OpenAI News",
+      "published": "2026-07-22T13:00:00+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "How news organizations are using AI to advance their vital missions",
+      "url": "https://openai.com/index/how-news-organizations-are-using-ai",
+      "source": "OpenAI News",
+      "published": "2026-07-22T13:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Accelerating the frontiers of scientific discovery: Google\u2019s $40M commitment to the Genesis Mission",
+      "url": "https://deepmind.google/blog/accelerating-the-frontiers-of-scientific-discovery-googles-40m-commitment-to-the-genesis-mission/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-07-22T13:38:54+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Open models recap: more on Kimi K3, Qwen 3.8, Xi's WAIC speech, distillation, the open-closed gap, and what's next",
+      "url": "https://www.interconnects.ai/p/open-models-recap-more-on-kimi-k3",
+      "source": "Interconnects AI",
+      "published": "2026-07-22T14:09:04+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Orchestrions",
+      "url": "https://simonwillison.net/2026/Jul/22/all-the-orchestrions/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-22T14:48:52+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Are AI labs pelicanmaxxing?",
+      "url": "https://simonwillison.net/2026/Jul/22/are-ai-labs-pelicanmaxxing/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-22T23:01:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI\u2019s accidental cyberattack against Hugging Face is science fiction that happened",
+      "url": "https://simonwillison.net/2026/Jul/22/openai-cyberattack/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-22T23:51:33+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Quoting Thomas Ptacek",
+      "url": "https://simonwillison.net/2026/Jul/22/thomas-ptacek/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-22T23:59:01+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Bringing Nunchaku 4-bit Diffusion Inference to Diffusers",
+      "url": "https://huggingface.co/blog/nunchaku-diffusers",
+      "source": "Hugging Face - Blog",
+      "published": "2026-07-23T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Launching Health in ChatGPT",
+      "url": "https://openai.com/index/health-in-chatgpt",
+      "source": "OpenAI News",
+      "published": "2026-07-23T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Seth Larson",
+      "url": "https://simonwillison.net/2026/Jul/23/seth-larson/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-23T04:50:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Inside the Model Factory \u2014 Eiso Kant, Poolside AI",
+      "url": "https://www.latent.space/p/poolside",
+      "source": "Latent.Space",
+      "published": "2026-07-23T05:09:14+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "[AINews] \"Laguna S 2.1 Released: Cheaper than Deepseek v4 Flash, Better than V4 Pro\"",
+      "url": "https://www.latent.space/p/ainews-laguna-s-21-released-cheaper",
+      "source": "Latent.Space",
+      "published": "2026-07-23T05:18:47+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "RT by @ylecun: World Modeling with JEPA has recently gained traction thanks to a novel anti-collapse mechanism called \"SIGReg\" (by @ylecun and @randall_balestr). The math is clean, but it is rarely explained from first principles, so I broke it down in a detailed blog post \ud83d\udcf0 Here is the summary (\ud83e\uddf5): The problem: in JEPA, both sides of the prediction loss go through the same encoder. Map every input to a single constant point, the predictor matches it trivially, and the loss hits exactly zero. Perfect score, zero information. Gradient descent finds this solution by default. Prior work patched around it with stop-gradients, EMA teacher-student models, frozen pretrained encoders, and VICReg-style losses with 6+ hand-tuned coefficients. Each adds instability, hyperparameters, or a dependency on someone else's pretraining. --- SIGReg replaces all of that with one regularizer built on a single claim: force the batch of embeddings to look like samples from an isotropic Gaussian, N(0, I). LeJEPA proves this isn't arbitrary. It's the distribution that minimizes worst-case downstream risk across linear and nonlinear probes. But \"make the embeddings Gaussian\" is easy to say and hard to compute. You can't estimate a density in 200+ dimensions from a small batch. The fix is a chain of four classical results: compare Fourier transforms instead of densities, turn that comparison into a single scalar, approximate the integral with ~16 points, and lift the whole thing from 1D to any dimension with a theorem from 1936. Each step is simple. The stack is what makes it work. Read the subsequent posts in this thread to understand each step. --- But why it provably works: the only distribution for which SIGReg = 0 is N(0, I), which is full rank by construction, with every eigenvalue equal to 1. A collapsed low-rank encoder cannot be a minimum. It's not just unlikely to converge there\u2014it's mathematically excluded. And the training loop stays boring: total loss = prediction + \u03bb\u00b7SIGReg The encoder gets gradients from both terms; the predictor gets gradients from the prediction term only. No alternating updates, no stop-gradients, no two-timescale tricks. Now check out the breakdown below. \ud83d\udc47",
+      "url": "https://nitter.net/reza_byt/status/2080291982115479668#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-23T14:00:33+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Pulse: Quitting Spotify Podcasts over reliability",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-quitting-spotify-podcasts",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-07-23T15:59:37+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "RT by @ylecun: it\u2019s just for your safety",
+      "url": "https://nitter.net/Hesamation/status/2080324351782457551#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-23T16:09:10+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "An opinionated guide to which AI to use to do stuff",
+      "url": "https://www.oneusefulthing.org/p/an-opinionated-guide-to-which-ai-b22",
+      "source": "One Useful Thing",
+      "published": "2026-07-23T18:05:24+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The first known runaway AI agent - or a very bad marketing stunt?",
+      "url": "https://simonwillison.net/2026/Jul/23/the-first-known-runaway-ai-agent/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-23T22:53:08+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Introducing Claude Opus 5",
+      "url": "https://www.anthropic.com/news/claude-opus-5",
+      "source": "Anthropic News",
+      "published": "2026-07-24T00:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "[AINews] Black Forest Labs FLUX 3 - Multimodal Flow Models that beat Seedance 2.0, Gemini Omni and Grok Imagine, and FLUX-mimic video-action robotics model",
+      "url": "https://www.latent.space/p/ainews-black-forest-labs-flux-3-multimodal",
+      "source": "Latent.Space",
+      "published": "2026-07-24T04:30:12+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "RT by @ylecun: Jensen Huang on \"distillation\" On his new interview with axios, he was asked this question \"Should open source model companies be allowed to distill closed models\" \"Distillation\u2014learning from AI, learning from other people, and learning from other sources of knowledge, is fundamental to intelligence. We are constantly learning from other people. I am learning from you through the questions you are asking, and you are learning from me. All day long, we are learning from one another. AI also has to learn from something. The original AI models, whether they were open or closed, were trained on previously created knowledge from the internet. Now, AI is generating more content than humans. In a few more years, the internet could be 99% AI-generated content, and that content will have been created by some form of AI. As a result, AI systems will constantly be distilling knowledge and intelligence from other AI systems. The fact that AI can learn is a good thing. We want AI systems to be intelligent because a smarter AI can also be a safer AI.\" ---- From \"Axios\" YouTube channel, (full video link in comment)",
+      "url": "https://nitter.net/rohanpaul_ai/status/2080526596847587839#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T05:32:49+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Tired of winning",
+      "url": "https://nitter.net/ylecun/status/2080588168781336630#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T09:37:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: NVIDIA, Palantir, Replit, Microsoft, Crowdstrike, Dell and others send a strong message to congress to keep open access to open weights models. \"Our AI leadership will be judged not by one frontier AI model, but whether the United States builds a strong, open ecosystem that diffuses into every sector.\" \"Open weights also strengthen competition and competition is what keeps the gains of AI broadly shared rather than concentrated in a few hands.\" \"Openness may be one of the most important paths to AI safety and security.\"",
+      "url": "https://nitter.net/Dan_Jeffries1/status/2080637367468073321#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T12:52:59+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "RT by @ylecun: For my first post, I\u2019m sharing a letter @NVIDIA signed on why open models matter. AI will transform every industry, power every company, and be built by every country. Open models strengthen safety and cybersecurity, accelerate innovation and diffusion, and enable sovereignty. The world needs both frontier closed models and frontier open models. https://images.nvidia.com/pdf/Open-Weights-and-American-AI-Leadership.pdf",
+      "url": "https://nitter.net/JensenHuang/status/2080643682408321103#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T13:18:05+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "RT by @ylecun: Open-weight models are essential to a healthy AI ecosystem. Together with others across our industry, we are outlining a path for open-weight models to strengthen American competitiveness and expand economic opportunity, while protecting national security. https://www.microsoft.com/en-us/corporate-responsibility/topics/open-weight/",
+      "url": "https://nitter.net/satyanadella/status/2080646162483417097#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T13:27:56+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "RT by @ylecun: Wow. NVIDIA just dropped the clearest, strongest letter yet on open-weight models \u2014 co-signed by Microsoft, Palantir, ServiceNow, Box, me and a growing list of real builders. Read it. Internalize it. Share it. Open weights are not a risk to American leadership. They are American leadership. They expand access so startups, universities, hospitals, factories and main-street businesses can actually use frontier capabilities instead of renting them from three closed labs. They create real competition. They give companies sovereignty over their own models and data. They strengthen security through transparency instead of hoping a handful of black-box providers never get breached or decide to gatekeep. The letter says it perfectly: \u201cPolicymakers have an important opportunity to act\u2026 keeping the frontier plural by avoiding premature restrictions on open models that stifle competition or drive innovation overseas.\u201d Exactly. Which is why we have to push back hard and now on Dario Amodei and Sam Altman. Both have spent the last two years lobbying Washington for exactly the kind of restrictions this letter warns against \u2014 framing open weights as an existential danger while their own closed models sit behind high walls and high prices. Their solution always somehow ends with fewer competitors, higher barriers, and more control concentrated in the same few labs that already dominate. That is not safety. That is moat protection dressed up as safety. NVIDIA and its partners just put the opposite case on the table in public: openness is how America wins. Diffusion is how America wins. A plural frontier is how America wins. If we let the closed-lab lobby write the rules, the only \u201copen\u201d models left will be the ones coming from overseas. The letter is out. The case is clear. Push back now. Open weights. American leadership. No premature restrictions. NONE!",
+      "url": "https://nitter.net/BrianRoemmele/status/2080654859217629484#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T14:02:29+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "GOAT",
+      "url": "https://nitter.net/DrJimFan/status/2080660454184226908#m",
+      "source": "X \u00b7 @DrJimFan",
+      "published": "2026-07-24T14:24:43+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "RT by @ylecun: As Trump returns to tariffs, it's worth checking out what we've gotten from the trade war so far.",
+      "url": "https://nitter.net/JustinWolfers/status/2080672258385748037#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T15:11:38+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Learning causality from internet videos in latent space first, and then using RL to teach the foundation model how to act. This approach is 30\u00d7 cheaper than Gemini 3.1 Flash on pretraining and achieves a better result. JEPA is all you need! However, actions are still learned during post-training. Figuring out how to automatically learn actions without action labels is still very important!",
+      "url": "https://nitter.net/HaiyuWu1/status/2080693034354933814#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T16:34:11+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: I still remember the days when it was basically us & a few other people pushing this topic (on the top of my head @allen_ai @ylecun @jeremyphoward @soumithchintala @BlancheMinerva @fchollet @GuillaumeLample,\u2026). We\u2019ve gone a long way for it to be the ceo of the most valuable company in the world\u2019s first tweet!",
+      "url": "https://nitter.net/ClementDelangue/status/2080708625635614971#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T17:36:08+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: I previously reported that the growth rate and composition of Trump's wealth gain in office are unprecedented in recent history. Upon request, here is the data on the relative size of Trump's presidential windfall. The extent of his self-enrichment is even more striking.",
+      "url": "https://nitter.net/SteveRattner/status/2080714225165496503#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T17:58:23+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Breaking News: Federal officials acknowledged in court documents that they canceled grants to states that didn\u2019t vote for President Trump in 2024. https://nyti.ms/4pIbybQ",
+      "url": "https://nitter.net/nytimes/status/2080729910415393105#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T19:00:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Open source is a positive and important force for both empowering people and preventing centralization. Proud to support this.",
+      "url": "https://nitter.net/finkd/status/2080733191237771648#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T19:13:45+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "RT by @ylecun: Preparation in progress for the San Francisco Open Weights mini-march tomorrow. Hope all these big tech CEOs won\u2019t show up otherwise I might end up in jail (haven\u2019t had time to ask for a permit \ud83d\ude05)",
+      "url": "https://nitter.net/ClementDelangue/status/2080782086907281409#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-24T22:28:03+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Stay hungry, stay foolish. Absolute legend",
+      "url": "https://nitter.net/DrJimFan/status/2080798306566045756#m",
+      "source": "X \u00b7 @DrJimFan",
+      "published": "2026-07-24T23:32:30+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Introducing Claude Opus 5",
+      "url": "https://simonwillison.net/2026/Jul/24/introducing-claude-opus-5/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-24T23:48:50+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Quoting Boris Cherny",
+      "url": "https://simonwillison.net/2026/Jul/25/boris-cherny/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-25T00:42:59+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "RT by @ylecun: Wonderful to have a broad base acknowledgement of the need for open weights. We are delighted to support as signatories. Open weights is the key to ensuring security, research, innovation and competition. And let's not confuse misappropriation with openness.",
+      "url": "https://nitter.net/martin_casado/status/2080861634961326279#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-25T03:44:08+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "RT by @ylecun: January: Trump\u2019s account buys $1\u20135 million of Nvidia in a single trade. April: He bans Nvidia from selling its chips to China. The stock craters, Nvidia takes a $4.5 billion write-down. Through the spring: his accounts keep buying the dip, over a dozen Nvidia purchases. August: He reverses his own ban. Nvidia can sell to China again, if it pays the U.S. government 15% of the revenue. A deal he cut personally. August 18: his account buys $5\u201325 million of Nvidia, the single biggest stock purchase of his entire year. December: He greenlights the even more powerful H200 chips for China, now at a 25% cut. The President banned the stock, bought the crash, un-banned the stock, then made his biggest purchase of the year. He controls the switch. He owns the stock. He flips the switch.",
+      "url": "https://nitter.net/TrumpsPortfolio/status/2080894479934845335#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-25T05:54:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Claude Opus 5: Fable-level performance at Opus price (half Fable)",
+      "url": "https://www.latent.space/p/ainews-claude-opus-5-fable-level",
+      "source": "Latent.Space",
+      "published": "2026-07-25T07:25:38+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "RT by @ylecun: America\u2019s Quiet Exodus! Neil deGrasse Tyson has been unusually blunt lately: he compared federal science cuts to an act of war, arguing that if a foreign rival gutted American research budgets this way, Washington would call it sabotage. Instead, it\u2019s self-inflicted. The numbers back him up. NSF grant awards recently hit their slowest pace in decades, with physics funding down over 80 percent and biology nearly halved. A Nature poll found roughly three-quarters of US researchers now considering leaving the country entirely. The beneficiaries are obvious. France, Canada, and Australia are actively recruiting displaced American talent, dangling stable funding and political neutrality. China, meanwhile, has overtaken the US in total research spending, a shift analysts warn could cost America a trillion dollars in lost competitiveness over time. Tyson\u2019s warning isn\u2019t nostalgia. It\u2019s a balance-sheet argument: brains, once they leave, rarely come back. https://youtu.be/dYiUI6y1nKg?is=gZ0jdubmLC9mtCt",
+      "url": "https://nitter.net/Microinteracti1/status/2080924098230706310#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-25T07:52:21+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: The Gemma series is an amazing set of highly performant open-weight models. They have proven extremely effective in industrial settings where site-deployed agents need exactly this as a base for domain-specific fine-tuning that even Fable-class models cannot match in accuracy. Presumably the Gemma team has been excellent at \u201cdistilling\u201d from the Gemini-class models to get such capabilities. This is a $25T category. Remember, the \u201cfrontier\u201d is not spherical. It is extremely jagged, and it isn\u2019t just among the trillion-parameter group.",
+      "url": "https://nitter.net/pentagoniac/status/2080991933011550711#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-25T12:21:54+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Memory safety absolutists",
+      "url": "https://itsallaboutthebit.com/memory-safety-absolutists/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T18:08:52+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Running a 28.9M parameter LLM on an $8 microcontroller",
+      "url": "https://github.com/slvDev/esp32-ai",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T18:59:50+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Producing ammonia and fertiliser using wind power in Morris, Minnesota",
+      "url": "https://ammoniaenergy.org/articles/flexible-renewable-ammonia-demonstrator-now-operational-in-minnesota/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T19:30:24+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "LLM Usage in Debian: Three Proposals",
+      "url": "https://www.debian.org/vote/2026/vote_002",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T19:44:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The new rules of context engineering for Claude 5 generation models",
+      "url": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T20:42:35+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "GM Backs Sodium Ion Batteries for U.S. Grid Storage",
+      "url": "https://spectrum.ieee.org/sodium-ion-battery-peak-energy",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T21:48:22+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Ruff v0.16.0",
+      "url": "https://simonwillison.net/2026/Jul/25/ruff/#atom-everything",
+      "source": "Simon Willison",
+      "published": "2026-07-25T22:44:05+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Cloudflare's new AI traffic options for customers",
+      "url": "https://blog.cloudflare.com/content-independence-day-ai-options/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T22:50:49+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "What is happening to jobs? Separating AI hype from reality",
+      "url": "https://siepr.stanford.edu/publications/policy-brief/what-really-happening-jobs-separating-ai-hype-reality",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T22:51:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Clinical failure rates over the decades: yikes",
+      "url": "https://www.science.org/content/blog-post/clinical-failure-rates-over-decades-yikes",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T22:57:17+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "DeepSeek pause fundraise after comments on compute gap to US leaked (transcript) [pdf]",
+      "url": "https://github.com/demo-zexuan/liang-wenfeng-investor-meeting-2026-7-22/blob/master/%E6%A2%81%E6%96%87%E9%94%8B%E6%8A%95%E8%B5%84%E8%80%85%E4%BA%A4%E6%B5%81%E4%BC%9A-%E6%96%87%E5%AD%97%E7%A8%BF_1_18_translate_20260723201651.pdf",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-25T23:32:50+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Inflect-Micro-v2: complete voice in 9.36M parameters",
+      "url": "https://huggingface.co/owensong/Inflect-Micro-v2",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T00:36:30+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Systems and Delays",
+      "url": "https://martin.janiczek.cz/2026/07/24/systems-and-delays.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T00:37:30+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Git rebase -I is not that scary",
+      "url": "https://cachebag.sh/journal/interactive-rebasing/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T00:37:54+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Alien World Chemistry Found Inside Meteorite That Struck New Jersey Home",
+      "url": "https://www.seti.org/news/alien-world-chemistry-found-inside-meteorite/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T01:35:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Recent discussions about open-sourcing make me feel that I should go back and revisit these important open-source works in representation learning that pushed the field forward and eventually made vision foundation models so useful in applications. These are the papers that come to mind. Feel free to correct my opinions and share any important papers that I may have missed. MoCo v1 (2019-11) \u2013 ResNet Method: contrastive loss + a queue of samples from previous batches for negative pairing + EMA-based weight updates # of training branches: 2 Effect: EMA-based weight updates became an important training paradigm in later representation learning algorithms, but this work used EMA only to produce stable embeddings for negative samples. SimCLR (2020-02) \u2013 ResNet Method: contrastive loss + more augmentations + an MLP projector to capture the effects of augmentations # of training branches: 2 Effect: An MLP projector became the gold standard in representation learning algorithms. BYOL (2020-06) \u2013 ResNet Method: positive pairs only + an asymmetric architecture + stop-gradient + SimCLR augmentations + EMA # of training branches: 2 Effect: Probably the first representation learning method without negative pairs. It inspired DINO and probably JEPA in terms of architectural design. SwAV (2020-06) \u2013 ResNet Method: global/local views + SimCLR augmentations + class prototypes # of training branches: 2 Effect: Its global/local-view training became the standard setting in later representation learning methods. SimSiam (2020-11) \u2013 ResNet Method: BYOL without EMA + a constant learning rate for the predictor # of training branches: 2 Barlow Twins (2021-03) \u2013 ResNet Method: global views + SimCLR augmentations + batch-level covariance optimization # of training branches: 2 Effect: The optimization target changed. Previous works used cosine similarity, but this work uses covariance, which explicitly regularizes the latent space. MoCo v3 (2021-04) \u2013 ViT Method: MoCo v1 - memory bank + SimCLR augmentations and an MLP + a frozen first layer # of training branches: 2 Effect: The first work to show that ViT can be used for representation learning. DINO (2021-04) \u2013 ViT Method: BYOL - the predictor + global/local views + softmax distillation + centering + temperature sharpening # of training branches: 2 Effect: Enabled the era of large-scale vision foundation models. VICReg (2021-05) \u2013 ViT Method: Barlow Twins \u2192 branch-level covariance + variance + sample-level invariance # of training branches: 2 or 1 Effect: The first representation learning method to support stable one-branch training without EMA, centering, layer freezing, temperature sharpening, or stop-gradient. MAE (2021-11) \u2013 ViT Method: learning representations through pixel reconstruction # of training branches: 1 Effect: A simple, simple, and simple training strategy that is widely used in medical imaging, from what I have heard. I-JEPA (2023-01) \u2013 ViT Method: learning representations through latent prediction # of training branches: 2 Effect: The first representation learning method in the spirit of JEPA. It is also the basis of V-JEPAs, VL-JEPA, and so on. DINOv2 (2023-04) \u2013 ViT Method: DINO v1 + SK centering + KoLeo + LayerScale # of training branches: 2 Effect: The first large vision foundation model to show superior performance across a wide range of downstream tasks. DINOv3 (2025-08) \u2013 ViT Method: DINO v2 + Gram anchoring + flattened schedules # of training branches: 2 Effect: The first large vision foundation model to show superior performance on fine-grained tasks, such as segmentation and depth estimation, and to achieve accuracy comparable to supervised learning methods on ImageNet-1K. LeJEPA (2025-11) \u2013 ViT + others Method: VICReg \u2192 full-distribution regularization. It provides mathematical proofs of why an isotropic distribution is the ideal target for the latent space and proposes SIGReg, a method that is linear in the scaling factors. # of training branches: 1 Effect: No heuristics are needed for training stability. It provides a simple solution for various tasks, including world models, such as the LeWM series; multimodal learning, such as LeVLJEPA; drone applications, such as SkyJEPA; and so on. VISReg (2026-06) \u2013 ViT Method: SIGReg \u2192 a faster and stronger anti-collapse method that can form an isotropic Gaussian distribution more efficiently. It decomposes the regularization into center, variance, and shape losses, allowing the model to begin introducing isotropy at an early stage of training. # of training branches: 1 Effect: It is too new to summarize concretely.",
+      "url": "https://nitter.net/HaiyuWu1/status/2081195134688116960#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-07-26T01:49:21+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: I mapped every US golf course",
+      "url": "https://golfcoursebrowser.com/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T02:22:26+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "An ESP32 based plane radar for my desk",
+      "url": "https://blog.ktz.me/esp32-plane-radar/",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T02:35:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "JetZero",
+      "url": "https://www.jetzero.aero",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T02:55:50+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "W4ME Station \u2013 a WASM-4 runtime for Java ME phones",
+      "url": "https://github.com/mulfyx/w4me-station",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T04:19:59+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GrapheneOS protections against data extraction from locked devices",
+      "url": "https://discuss.grapheneos.org/d/40700-grapheneos-protections-against-data-extraction-from-locked-devices",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T05:57:22+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Ruff v0.16.0 \u2013 Significant new updates \u2013 413 default rules up from 59",
+      "url": "https://astral.sh/blog/ruff-v0.16.0",
+      "source": "Hacker News Front Page",
+      "published": "2026-07-26T09:01:39+00:00",
+      "cluster": null,
+      "story": 10
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

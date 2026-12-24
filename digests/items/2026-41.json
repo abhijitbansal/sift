@@ -1,0 +1,544 @@
+{
+  "week": "2026-41",
+  "items": [
+    {
+      "title": "Qwen3.8 27B addition in words",
+      "url": "https://simonwillison.net/2026/Oct/4/qwen38-addition-in-words/",
+      "source": "Simon Willison",
+      "published": "2026-10-04T23:34:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Building advertising for the way people use AI",
+      "url": "https://openai.com/index/new-chatgpt-ads-format-and-measurement",
+      "source": "OpenAI News",
+      "published": "2026-10-05T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Import AI 475: Swarm scaling; Google DeepMind watermarks biology; and the AI science economy",
+      "url": "https://importai.substack.com/p/import-ai-475-swarm-scaling-google",
+      "source": "Import AI",
+      "published": "2026-10-05T12:32:30+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Our approach to EU text provenance rules",
+      "url": "https://openai.com/index/eu-text-provenance",
+      "source": "OpenAI News",
+      "published": "2026-10-05T15:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Felix Rieseberg",
+      "url": "https://simonwillison.net/2026/Oct/5/felix-rieseberg/",
+      "source": "Simon Willison",
+      "published": "2026-10-05T23:56:47+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Expanding the Cyber Verification Program",
+      "url": "https://www.anthropic.com/news/cyber-verification-program",
+      "source": "Anthropic News",
+      "published": "2026-10-06T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Reflection Beam - 501B-A23B American Open Model",
+      "url": "https://www.latent.space/p/ainews-reflection-beam-501b-a23b",
+      "source": "Latent.Space",
+      "published": "2026-10-06T06:28:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Advancing computer use with Ironclad",
+      "url": "https://openai.com/index/advancing-computer-use-with-ironclad",
+      "source": "OpenAI News",
+      "published": "2026-10-06T10:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "How Jump Trading is scaling quant research with ChatGPT",
+      "url": "https://openai.com/index/jump-trading",
+      "source": "OpenAI News",
+      "published": "2026-10-06T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Sharing AI progress in mathematics",
+      "url": "https://openai.com/index/sharing-ai-progress-in-mathematics",
+      "source": "OpenAI News",
+      "published": "2026-10-06T12:00:00+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "The Cyber Risk Discourse is Broken",
+      "url": "https://www.interconnects.ai/p/the-cyber-risk-discourse-is-broken",
+      "source": "Interconnects AI",
+      "published": "2026-10-06T14:22:41+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Scrimshaw Jukebox",
+      "url": "https://simonwillison.net/2026/Oct/6/scrimshaw-jukebox/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T15:17:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Atlassian and OpenAI expand partnership to turn enterprise knowledge into action",
+      "url": "https://openai.com/index/atlassian-partnership",
+      "source": "OpenAI News",
+      "published": "2026-10-06T16:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "The state of the tech industry in 2026",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-state-of-the-tech-industry-in",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-06T16:25:03+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-atom 0.11a0",
+      "url": "https://simonwillison.net/2026/Oct/6/datasette-atom/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T17:35:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Mistral Large 4",
+      "url": "https://simonwillison.net/2026/Oct/6/hn-49982139/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T18:20:58+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Using Parseable with Datasette for OpenTelemetry traces",
+      "url": "https://simonwillison.net/2026/Oct/6/datasette-parseable-opentelemetry/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T19:07:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "EmbeddingGemma 2: an open, lightweight multimodal embedding model",
+      "url": "https://deepmind.google/blog/embeddinggemma-2-an-open-lightweight-multimodal-embedding-model/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-10-06T19:57:04+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Introducing Mistral Large 4: Le chonk",
+      "url": "https://simonwillison.net/2026/Oct/6/le-chonk/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T20:18:19+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "EmbeddingGemma 2",
+      "url": "https://simonwillison.net/2026/Oct/6/hn-49983751/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T20:37:53+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "llm-mistral 0.16",
+      "url": "https://simonwillison.net/2026/Oct/6/llm-mistral/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T21:32:34+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "llm-openai-decisions 0.1a0",
+      "url": "https://simonwillison.net/2026/Oct/6/llm-openai-decisions/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T23:04:13+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Victoria Kim",
+      "url": "https://simonwillison.net/2026/Oct/6/victoria-kim/",
+      "source": "Simon Willison",
+      "published": "2026-10-06T23:58:56+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "GPT-6 and Intelligent UI for everyone",
+      "url": "https://openai.com/index/gpt-6-for-everyone",
+      "source": "OpenAI News",
+      "published": "2026-10-07T00:00:00+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "OpenAI \u201crogue\u201d agent activities found on Wikimedia projects",
+      "url": "https://simonwillison.net/2026/Oct/7/openai-rogue-agents-wikimedia/",
+      "source": "Simon Willison",
+      "published": "2026-10-07T00:16:45+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Quoting Jake Boggan",
+      "url": "https://simonwillison.net/2026/Oct/7/jake-boggan/",
+      "source": "Simon Willison",
+      "published": "2026-10-07T04:47:55+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Quasi-Riemann-Hypothesis: OpenAI publishes 722 math papers solving 90 of the top 500 open math problems; \u201cthe most significant moment\u201d in >100 years of mathematics",
+      "url": "https://www.latent.space/p/ainews-quasi-riemann-hypothesis-openai",
+      "source": "Latent.Space",
+      "published": "2026-10-07T04:55:44+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Radisson Hotel Group brings hotel discovery into ChatGPT",
+      "url": "https://openai.com/index/radisson",
+      "source": "OpenAI News",
+      "published": "2026-10-07T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing Playground: Create and play custom games",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform/",
+      "source": "Google AI Blog",
+      "published": "2026-10-07T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Helping teens learn, plan, and shape the future of AI",
+      "url": "https://openai.com/index/teens-learn-and-plan",
+      "source": "OpenAI News",
+      "published": "2026-10-07T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "One Model Family, Two Gold-Level Results: Fine-Tuning Nemotron for IOI and IMO",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-ioi-and-imo-2026",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-07T12:45:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing Falcon ASR",
+      "url": "https://huggingface.co/blog/tiiuae/falcon-asr",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-07T13:21:03+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Can a Cloud-Native Harness Make Agents Reliable Beyond the Desktop?",
+      "url": "https://www.latent.space/p/stacklok",
+      "source": "Latent.Space",
+      "published": "2026-10-07T14:10:45+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Anti-Patterns in Software Blogging",
+      "url": "https://simonwillison.net/2026/Oct/7/anti-patterns-in-software-blogging/",
+      "source": "Simon Willison",
+      "published": "2026-10-07T14:53:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Multimodal open d1 decision models for the edge",
+      "url": "https://huggingface.co/blog/LiquidAI/open-d1",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-07T16:54:33+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "Building resilient systems with Sam Newman",
+      "url": "https://newsletter.pragmaticengineer.com/p/building-resilient-systems-with-sam",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-07T17:19:58+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Claude Haiku 5.5",
+      "url": "https://simonwillison.net/2026/Oct/7/claude-haiku-5-5/",
+      "source": "Simon Willison",
+      "published": "2026-10-07T20:56:21+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "Quoting Ben Affleck",
+      "url": "https://simonwillison.net/2026/Oct/7/ben-affleck/",
+      "source": "Simon Willison",
+      "published": "2026-10-07T23:14:58+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The model that didn't exist, so you made it yourself",
+      "url": "https://huggingface.co/blog/building-with-ml-intern",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-08T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Disrupting AI-enabled \u201cfalse front\u201d operations",
+      "url": "https://openai.com/index/disrupting-ai-enabled-false-front-operations",
+      "source": "OpenAI News",
+      "published": "2026-10-08T00:00:00+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "2026 Usage Policy update",
+      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+      "source": "Anthropic News",
+      "published": "2026-10-08T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing the Anthropic Cyber Mission",
+      "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
+      "source": "Anthropic News",
+      "published": "2026-10-08T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Building on our commitment to American scientific discovery",
+      "url": "https://www.anthropic.com/news/genesis-mission-commitment",
+      "source": "Anthropic News",
+      "published": "2026-10-08T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Claude Haiku 5.5 \u2014 better than GPT-6 Luna at the same pricing",
+      "url": "https://www.latent.space/p/ainews-claude-haiku-55-better-than",
+      "source": "Latent.Space",
+      "published": "2026-10-08T07:27:51+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "LegalOn halves Codex costs while maintaining development speed",
+      "url": "https://openai.com/index/legalon-halves-codex-costs",
+      "source": "OpenAI News",
+      "published": "2026-10-08T12:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Pollo AI turns creative ideas into campaigns with OpenAI",
+      "url": "https://openai.com/index/pollo-ai",
+      "source": "OpenAI News",
+      "published": "2026-10-08T12:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How Oracle turns days of work into minutes with ChatGPT and Codex",
+      "url": "https://openai.com/index/oracle",
+      "source": "OpenAI News",
+      "published": "2026-10-08T16:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Synthesis Superintelligence: from Semiconductors to Superconductors \u2014 Periodic Labs\u2019 Liam Fedus and Ekin Dogus Cubuk",
+      "url": "https://www.latent.space/p/periodic",
+      "source": "Latent.Space",
+      "published": "2026-10-08T16:27:54+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Pulse: new trend of building \u201cinternal vibe-coding apps\u201d at tech companies",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-new-trend-of-building-internal",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-10-08T16:55:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Carson Gross",
+      "url": "https://simonwillison.net/2026/Oct/8/carson-gross/",
+      "source": "Simon Willison",
+      "published": "2026-10-08T21:05:44+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] not much happened today",
+      "url": "https://www.latent.space/p/ainews-not-much-happened-today-60f",
+      "source": "Latent.Space",
+      "published": "2026-10-08T23:29:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "ttok 0.4",
+      "url": "https://simonwillison.net/2026/Oct/8/ttok/",
+      "source": "Simon Willison",
+      "published": "2026-10-08T23:34:28+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "ttok 1.0",
+      "url": "https://simonwillison.net/2026/Oct/9/ttok/",
+      "source": "Simon Willison",
+      "published": "2026-10-09T00:34:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Asana cuts model costs 76x in browser tests with GPT-6.1 Sol",
+      "url": "https://openai.com/index/asana-browser-agent",
+      "source": "OpenAI News",
+      "published": "2026-10-09T07:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "Sophos cuts threat investigation time by 96% with OpenAI Daybreak",
+      "url": "https://openai.com/index/sophos",
+      "source": "OpenAI News",
+      "published": "2026-10-09T07:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "A new feature for my blog, built using my voice",
+      "url": "https://simonwillison.net/2026/Oct/9/built-using-my-voice/",
+      "source": "Simon Willison",
+      "published": "2026-10-09T12:54:06+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Matthew Green",
+      "url": "https://simonwillison.net/2026/Oct/9/matthew-green/",
+      "source": "Simon Willison",
+      "published": "2026-10-09T15:02:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Impactful scheduling for GPU clusters",
+      "url": "https://huggingface.co/blog/allenai/impactful-scheduling",
+      "source": "Hugging Face - Blog",
+      "published": "2026-10-09T15:20:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "I expect rapid progress but not towards general superintelligence",
+      "url": "https://www.interconnects.ai/p/i-expect-rapid-progress-but-not-towards",
+      "source": "Interconnects AI",
+      "published": "2026-10-09T21:33:47+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Deno is joining Cloudflare",
+      "url": "https://simonwillison.net/2026/Oct/9/deno-is-joining-cloudflare/",
+      "source": "Simon Willison",
+      "published": "2026-10-09T22:48:37+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Why AlphaFold Didn't Solve Protein Folding \u2014 Pushmeet Kohli, Google DeepMind & Sal Candido, Biohub",
+      "url": "https://www.latent.space/p/biohub-deepmind",
+      "source": "Latent.Space",
+      "published": "2026-10-10T00:31:26+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting The New York Times",
+      "url": "https://simonwillison.net/2026/Oct/10/the-new-york-times/",
+      "source": "Simon Willison",
+      "published": "2026-10-10T02:04:12+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "[AINews] TypeSafe/Jev at >$100M ARR, $7.5B valuation 3 weeks after launch",
+      "url": "https://www.latent.space/p/ainews-typesafejev-at-100m-arr-75b",
+      "source": "Latent.Space",
+      "published": "2026-10-10T06:45:57+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Building AI for Reliable Execution: Lessons From Industrial Robotics",
+      "url": "https://www.latent.space/p/standard-bots",
+      "source": "Latent.Space",
+      "published": "2026-10-10T14:04:11+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "[Subscriber Exclusive] NYC Subscriber Meetups!",
+      "url": "https://www.latent.space/p/nyc2026",
+      "source": "Latent.Space",
+      "published": "2026-10-10T22:07:17+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Python 3.15.0 added to actions/python-versions",
+      "url": "https://simonwillison.net/2026/Oct/10/python-actions/",
+      "source": "Simon Willison",
+      "published": "2026-10-10T23:58:04+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Dwarf Fortress uses version control now",
+      "url": "https://simonwillison.net/2026/Oct/11/dwarf-fortress/",
+      "source": "Simon Willison",
+      "published": "2026-10-11T00:52:37+00:00",
+      "cluster": null,
+      "story": null
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}

@@ -1,0 +1,848 @@
+{
+  "week": "2026-33",
+  "items": [
+    {
+      "title": "Now we have a timeline of the OpenAI accidental attack against Hugging Face",
+      "url": "https://simonwillison.net/2026/Aug/8/now-we-have-a-timeline-of-the-openai-accidental-attack-against-h/",
+      "source": "Simon Willison",
+      "published": "2026-08-08T14:06:41+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Auto mode is now the default in Claude Code for Pro, Max, and Team plans",
+      "url": "https://simonwillison.net/2026/Aug/8/auto-mode/",
+      "source": "Simon Willison",
+      "published": "2026-08-08T22:36:03+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Lessons from the hacks",
+      "url": "https://www.interconnects.ai/p/lessons-from-the-hacks",
+      "source": "Interconnects AI",
+      "published": "2026-08-09T14:57:11+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "SQLite compressed text-history prototypes",
+      "url": "https://simonwillison.net/2026/Aug/9/sqlite-text-history-prototype/",
+      "source": "Simon Willison",
+      "published": "2026-08-09T22:05:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GitHub Models is now retired",
+      "url": "https://simonwillison.net/2026/Aug/9/github-models-is-now-retired/",
+      "source": "Simon Willison",
+      "published": "2026-08-09T22:48:05+00:00",
+      "cluster": null,
+      "story": 6
+    },
+    {
+      "title": "Quoting Claude Opus 5 system prompt",
+      "url": "https://simonwillison.net/2026/Aug/9/claude-opus-5-system-prompt/",
+      "source": "Simon Willison",
+      "published": "2026-08-09T23:31:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Meta is back with Muse Glimmer: local, agentic, multimodal, and open source",
+      "url": "https://huggingface.co/blog/muse-glimmer",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-10T00:00:00+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Premium seats are coming to ChatGPT Business",
+      "url": "https://openai.com/index/premium-seats-chatgpt-business",
+      "source": "OpenAI News",
+      "published": "2026-08-10T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Virgin Atlantic sharpens customer journeys with ChatGPT Work",
+      "url": "https://openai.com/index/virgin-atlantic/chatgpt-work",
+      "source": "OpenAI News",
+      "published": "2026-08-10T00:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "How Zapier transformed core marketing processes with ChatGPT Work",
+      "url": "https://openai.com/index/zapier",
+      "source": "OpenAI News",
+      "published": "2026-08-10T00:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "RT by @ylecun: Image",
+      "url": "https://nitter.net/mjfree/status/2086632702531219482#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-10T01:56:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting OpenClaw (running Opus 4.6)",
+      "url": "https://simonwillison.net/2026/Aug/10/openclaw/",
+      "source": "Simon Willison",
+      "published": "2026-08-10T02:05:16+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Expanding Daybreak as the Cyber Defense Window Narrows",
+      "url": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows",
+      "source": "OpenAI News",
+      "published": "2026-08-10T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Putting frontier cyber models in more trusted hands",
+      "url": "https://openai.com/index/putting-frontier-cyber-models-in-more-trusted-hands",
+      "source": "OpenAI News",
+      "published": "2026-08-10T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Making Knowledge Distillation Cheap Enough to Run at Scale",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/efficient-knowledge-distillation",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-10T10:05:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: \ud83d\udd17 Download Muse Glimmer on @huggingface: https://huggingface.co/meta-models \ud83d\udd17 Read the technical blog: https://go.meta.me/museglimmer \ud83d\udd17 Find resources: https://developer.meta.com/ai/models/muse-glimmer/",
+      "url": "https://nitter.net/AIatMeta/status/2086757850790109574#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-10T10:13:36+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Model ML completes finance work more efficiently with GPT-5.6 Sol",
+      "url": "https://openai.com/index/model-ml",
+      "source": "OpenAI News",
+      "published": "2026-08-10T12:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "Import AI 468: 23 RSI ideas; PostTrainBench+; and how trust and transparency interplay with AI racing",
+      "url": "https://importai.substack.com/p/import-ai-468-23-rsi-ideas-posttrainbench",
+      "source": "Import AI",
+      "published": "2026-08-10T12:32:20+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "5 useful things you'll learn in my new post-training textbook (shipping now!)",
+      "url": "https://www.interconnects.ai/p/5-useful-things-youll-learn-in-my",
+      "source": "Interconnects AI",
+      "published": "2026-08-10T13:02:42+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI\u2019s letter to Governor Abbott on responsible AI infrastructure in Texas",
+      "url": "https://openai.com/index/responsible-ai-infrastructure-texas",
+      "source": "OpenAI News",
+      "published": "2026-08-10T14:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Evolve your marketing with new AI tools",
+      "url": "https://blog.google/products/ads-commerce/google-ads-analytics-ai-updates/",
+      "source": "Google AI Blog",
+      "published": "2026-08-10T14:30:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Build Low-Latency Multilingual Voice Agents: Open Weights & Full Deployment Control with NVIDIA Magpie TTS",
+      "url": "https://huggingface.co/blog/nvidia/magpie-tts-multilingual-voice-agents",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-10T16:25:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "What building an AI-native finance function taught me",
+      "url": "https://openai.com/index/building-an-ai-native-finance-function",
+      "source": "OpenAI News",
+      "published": "2026-08-10T17:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "RT by @ylecun: Meta returns to open weights: Muse Glimmer, its first open-weights release since Llama 4, scores 35 on the Artificial Analysis Intelligence Index. It is a 30B-parameter model, and the first from Meta to be released under Apache 2.0 Muse Glimmer (high) arrives 16 months after Llama 4, scoring 21 points above Llama 4 Maverick (14), Meta's last open weights release. It sits alongside Kimi K2.5 (Reasoning, 36) and just behind Qwen3.6 27B (Reasoning, 38) and Ling 3.0 Flash (38), and creates a two-tier Meta lineup together with the proprietary flagship Muse Spark 1.2 (xhigh, 57) @AIatMeta shared access with us ahead of public release for benchmarking. Congratulations to @AIatMeta, @finkd, and @alexandr_wang on the release! Key Takeaways: \u27a4 Meta's open-weights line is back, under its most permissive license yet. Every prior Meta open release shipped under a Llama License; Muse Glimmer uses Apache 2.0, placing almost no restrictions on commercial use or derivatives \u27a4 Strong intelligence for its parameter count. At 30B parameters, Muse Glimmer scores 5 points above Gemma 4 31B (Reasoning, 30) at the same size, and effectively matches 1T total parameter Kimi K2.5 (Reasoning, 36) with 33x fewer parameters. Qwen3.6 27B (Reasoning, 38) remains ahead on the Intelligence vs Parameters frontier at a slightly smaller size \u27a4 Small enough to self-host on a single GPU, even at full context. Muse Glimmer is a 30B dense model (including a ~1.8B vision encoder) with weights at ~60 GB in BF16 and ~18 GB in 4-bit. It features a hybrid-attention mechanism with three sliding-window layers for every global layer, which holds KV cache memory use to ~1.8 GB (minimum) at its pre-extension 128K context. This means the model can run at full context on a single H100 at BF16 precision, or on a higher-spec MacBook or RTX 5090 at 4-bit, with more breathing room if the vision encoder is not required \u27a4 Agentic knowledge work is its weakness relative to its size class. Muse Glimmer scores 953 Elo on GDPval-AA v2, below the 1,000 human baseline and behind other models at its intelligence level, including the similarly sized Qwen3.6 27B (Reasoning, 1141), and Gemini 3.5 Flash-Lite (1141). Knowledge calibration follows the same pattern: its AA-Omniscience Index of -33 is low for its intelligence level, driven by an 82% hallucination rate (Qwen3.6 27B: 49%) rather than accuracy, where it matches its peers. Agentic tool use is the exception, with Muse Glimmer scoring 24% on Tau3-Banking, ahead of Gemini 3.5 Flash-Lite (18%) and Qwen3.6 27B (17%), among the best in its class Other model details: \u27a4 Parameters: 30B Dense \u27a4 Context window: 128K tokens, plus extension \u27a4 License: Apache 2.0 \u27a4 Openness Index: 44, indicating relatively high openness/transparency vs. other major open-weights models \u27a4 Pricing and output speed: at the time of release, Meta is not serving the model on their API; pricing and serving speed are TBC depending on third-party providers",
+      "url": "https://nitter.net/ArtificialAnlys/status/2086916150278111551#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-10T20:42:37+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "RT by @ylecun: This Meta campaign is a case study in strategic reframing, with 4 major examples: 1) REFRAMES THE AI RACE FROM \u201cwho builds it the best\u201d TO \u201cwho distributes it to the most people\u201d: Instead of fighting over who has the most capable models, Meta is framing the race as being won by distribution. With open models, free products, consumer dna, and 3.5 bn users, Meta is best positioned here 2) REFRAMES COMPETITORS FROM \u201cholding the technical lead\u201d TO \u201cholding too much concentrated power\u201d: Classic populist stance, with the insight that hostility to AI is largely hostility to being subjugated by an overlord class of AI perma-elites. The frontier labs\u2019 biggest advantage (lead in capabilities) becomes a liability, while Meta\u2019s huge user base is used to reposition Meta too powerful in its own right to being a check on the power of the frontier labs (the perfect foil) 3) REFRAMES SAFETY DEBATE FROM \u201cmore vs less safe\u201d TO \u201coptimists vs doomers\u201d: OpenAI and Anthropic have spent years focusing on AI risks, and many people see this as noble and responsible. By equating safety focus to doomerism, Meta repositions itself from being less safe to being more optimistic about the future, while making competitors look like tiresome hypocrites 4) REFRAMING META\u2019S PORTFOLIO FROM \u201cunfocused and capricious\u201d TO \u201ca future for everyone\u201d: In jumping between crypto, metaverse, AI, hardware, Meta has been accused of lack of focus and trying to do everything. But now they can position these motley initiatives as being unified by the coherent theme that Meta technology is \u201cfor everyone.\u201d It\u2019s not ADHD, it\u2019s a mission to put frontier technologies into the hands of ordinary people In the process, they\u2019re also tapping into many parts of the zeitgeist: distrust of concentrated power, support for open models, permanent underclass anxiety, doomer fatigue But Meta\u2019s key strategic move here is to change the criteria for the AI race. Under the old criteria (capabilities of frontier models) Meta was seen as behind. Under these new criteria (widespread universal distribution of technology), Meta might actually have the strongest position in the industry",
+      "url": "https://nitter.net/lulumeservey/status/2086939745708634202#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-10T22:16:23+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Introducing Muse Glimmer",
+      "url": "https://simonwillison.net/2026/Aug/10/introducing-muse-glimmer/",
+      "source": "Simon Willison",
+      "published": "2026-08-10T23:56:03+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "[AINews] Muse Glimmer and Spark: Open Weights return Personal Superintelligence promise",
+      "url": "https://www.latent.space/p/ainews-muse-glimmer-and-spark-open",
+      "source": "Latent.Space",
+      "published": "2026-08-11T05:16:41+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Daybreak models are now available on AWS",
+      "url": "https://openai.com/index/daybreak-models-are-now-available-on-aws",
+      "source": "OpenAI News",
+      "published": "2026-08-11T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Testing ads in ChatGPT",
+      "url": "https://openai.com/index/testing-ads-in-chatgpt",
+      "source": "OpenAI News",
+      "published": "2026-08-11T10:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Thinking of ACE? We Can Do It with Fewer Tokens",
+      "url": "https://huggingface.co/blog/ibm-research/altk-evolve-sldd",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-11T13:37:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Yesterday was my 40th birthday, and there is no best gift than Meta turning toward open source again, co-announced with a model release from my fabulous ex-team.",
+      "url": "https://nitter.net/syhw/status/2087175635894473004#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-11T13:53:44+00:00",
+      "cluster": null,
+      "story": 2
+    },
+    {
+      "title": "Software engineering at a proprietary trading company: Optiver",
+      "url": "https://newsletter.pragmaticengineer.com/p/optiver",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-08-11T16:17:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: A story in light of the recent math AI results. Last December I invited Julia Kempe (@KempeLab ) to the podcast and asked her what she wanted to talk about. She said: now that math has fallen, what should researchers run after? This was last December. Models were nowhere near solving open problems. So I asked, do you mean we should talk about what AI can currently solve in math? She said, no, Ravid. Math as we know it has changed forever, and so has the work of mathematicians. The problem is they don't know it yet. Today that sounds obvious. Back then it was just one more example of a brilliant scientist seeing where things were going.",
+      "url": "https://nitter.net/ziv_ravid/status/2087217393923694700#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-11T16:39:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "AMIE, our research medical AI system, demonstrates real-time clinical video consultation capabilities in a first-of-its-kind study.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/amie-video-consultations/",
+      "source": "Google AI Blog",
+      "published": "2026-08-11T17:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "datasette-upload-dbs 0.5a0",
+      "url": "https://simonwillison.net/2026/Aug/11/datasette-upload-dbs/",
+      "source": "Simon Willison",
+      "published": "2026-08-11T20:35:13+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "\ud83d\udd2cThe BioAI Phase Shift - Matthew McPartlon & Neil Patil, Chai Discovery",
+      "url": "https://www.latent.space/p/chai-discovery",
+      "source": "Latent.Space",
+      "published": "2026-08-11T21:03:50+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Stealing Reasoning Traces from Proprietary LLM APIs",
+      "url": "https://simonwillison.net/2026/Aug/11/stealing-reasoning-traces/",
+      "source": "Simon Willison",
+      "published": "2026-08-11T22:40:45+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "There are no lossless transformations of natural-language text",
+      "url": "https://simonwillison.net/2026/Aug/11/there-are-no-lossless-transformations-of-natural-language-text/",
+      "source": "Simon Willison",
+      "published": "2026-08-11T23:48:35+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "How RingCentral builds AI-native work from engineering to ops",
+      "url": "https://openai.com/index/ringcentral",
+      "source": "OpenAI News",
+      "published": "2026-08-12T00:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "From assistance to execution: How enterprises put AI to work",
+      "url": "https://openai.com/index/how-enterprises-put-ai-to-work",
+      "source": "OpenAI News",
+      "published": "2026-08-12T06:00:00+00:00",
+      "cluster": null,
+      "story": 10
+    },
+    {
+      "title": "[AINews] How to steal a Reasoning Trace",
+      "url": "https://www.latent.space/p/ainews-how-to-steal-a-reasoning-trace",
+      "source": "Latent.Space",
+      "published": "2026-08-12T07:11:08+00:00",
+      "cluster": null,
+      "story": 3
+    },
+    {
+      "title": "RT by @ylecun: Why is America's privatized healthcare system often so much inferior to the public healthcare systems offered in Europe? Who is pulling the wool over the eyes of Americans? This is worth a read: https://trib.al/98MllQm",
+      "url": "https://nitter.net/KenRoth/status/2087501288573460555#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-12T11:27:45+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "I wrote an AI textbook \u2014 how long until AI can do it better?",
+      "url": "https://www.interconnects.ai/p/i-wrote-an-ai-textbook-how-long-until",
+      "source": "Interconnects AI",
+      "published": "2026-08-12T13:01:16+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "LFM2.5-VL-3B for Better and Faster Vision Capabilities for the Edge",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm2-5-vl-3b",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-12T14:00:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Putting sign language AI into users\u2019 hands",
+      "url": "https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-08-12T14:01:59+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Just got off the phone with an early Anthropic investor. The situation seems worse than I thought. Morale with investors and employees are at an all time low. Anger is rising at the more and more doctoral leadership that is now isolated. They asked for my advice and opinion on how they survive as an independent company. We talked about the cult they tried to hold on to as the company grew and they had no idea how bad the belief system was inside the core group. I warned them before they invested. What\u2019s really changed is kids grow up and get married and have kids. They mature their political and philosophical views, many leave the cult-like thinking they had as a collage kid. This maturity and new hires that don\u2019t buy into the cult have built a hidden communication system to vent their anger over the increasingly hostile upper priest class. I had them make connections to engineers that work there for more insights. Many feel stuck between losing the equity they built and mental health of the cult. I hate to see this and believe Dario means well in his own mind but unfortunately has not thought out how the real world works. And money has insulted him from anyone that could reach him. It is unfortunately a story as old as time. This is one of the premier AI companies and they are flaming out. It is not good for anyone other than countries that want to see the US fail. The investor conceded I was right about how the philosophy these folks held would be their undoing when they asked long ago. I pray for a good outcome for all.",
+      "url": "https://nitter.net/BrianRoemmele/status/2087548290741273068#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-12T14:34:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Quoting Florian Herrengt",
+      "url": "https://simonwillison.net/2026/Aug/12/florian-herrengt/",
+      "source": "Simon Willison",
+      "published": "2026-08-12T15:08:47+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing OlmoEarth embeddings: Custom embedding exports from OlmoEarth Studio for downstream analysis",
+      "url": "https://huggingface.co/blog/allenai/olmoearth-embeddings",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-12T16:14:36+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Stop being skeptical about AI for development with Charity Majors",
+      "url": "https://newsletter.pragmaticengineer.com/p/stop-being-skeptical-about-ai-for",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-08-12T16:45:07+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Here is a list of government recalls and alerts for contaminated food or skipped inspections during Trump's second term: \u2014August 2026: Jalape\u00f1os, Salmonella contamination - 345 illnesses, 36 hospitalized \u2014August 2026: Pastrami/Corned Beef, Listeria risk \u2014August 2026: Argentinian Beef, skipped inspection \u2014July 2026: Frozen Blueberries/Mixed Berries, E. Coli contamination - 12 illnesses, 4 hospitalized \u2014July 2026: Bacon, skipped inspection \u2014July 2026: Chicken noodle soup, skipped inspection \u2014July 2026: 19 million eggs - Salmonella contamination, 98 illnesses, 26 hospitalized \u2014July 2026: Iceberg lettuce, Cyclospora contamination - 6,358 illnesses, 278 hospitalized, 2 deaths \u2014June 2026: Ready to eat Chicken Caesar wraps, Listeria risk \u2014June 2026: Infant Formula, Botulism - 4 illnesses, 4 hospitalized \u2014June 2026: Soft Cheese, Listeria - 12 illnesses, 10 hospitalized, 1 death \u2014May 2026: Deli meat, Listeria risk \u2014April 2026: Dairy products, Salmonella risk \u2014April 2026: Raw Cheddar cheese, E. Coli contamination - 9 illnesses, 3 hospitalized \u2014April 2026: Powdered milk/buttermilk, Salmonella risk \u2014March 2026: Beef and pork products, skipped inspection \u2014February 2026: Fish products, skipped inspection \u2014Feb 2026: Ground beef, E. Coli risk \u2014January 2026: Grilled chicken breast, Listeria risk \u2014December 2025: Ground Beef, E. Coli risk \u2014December 2025: Quiche, skipped inspection \u2014December 2025: Salted lamb, skipped inspection \u2014November 2025: Infant formula, Botulism - 48 illnesses \u2014October 2025: Breakfast burritos, Listeria risk \u2014October 2025: Cauliflower, Listeria risk \u2014October 2025: Spinach, Listeria risk \u2014 September 2025: Pasta, Listeria risk \u2014 September 2025: Turkey wraps, Listeria risks \u2014 September 2025: Catfish, skipped inspection \u2014 August 2025: Pepperoni pizzas, skipped inspection \u2014August 2025: Meat products, skipped inspection \u2014August 2025: Eggs, Salmonella - 105 illnesses, 19 hospitalized \u2014July 2025: Ham salad, Listeria risk \u2014July 2025: Frozen vegetable products, Salmonella - 12 illnesses, 4 hospitalized \u2014July 2025: Eggs, Salmonella, 134 illnesses, 38 hospitalized, 1 death \u2014July 2025: Turkey bacon, Listeria risk \u2014June 2025: Meat sauce, skipped inspection \u2014June 2025: Beef, E. Coli risk \u2014June 2025: Pork lard and beef tallow, skipped inspection \u2014June 2025: Prepared pasta meals, Listeria - 28 people infected, 27 hospitalized, 7 deaths \u2014June 2025: Pistachio cream, Salmonella - 4 illnesses, 1 hospitalized \u2014May 2025: Chicken products, skipped inspection \u2014May 2025: Smoked sausage, Listeria risk \u2014May 2025: Meat pies, skipped inspection \u2014May 2025: Chicken wraps, Listeria risk \u2014May 2025: Cucumbers, Salmonella - 69 illnesses, 22 hospitalized \u2014May 2025: RTE foods, Listeria - 10 illnesses, 10 hospitalized, 1 death \u2014May 2025: Prosciutto, skipped inspection \u2014May 2025: Ground beef, E. Coli risk \u2014March 2025: White chicken chili, skipped inspection \u2014February 2025: Beef tallow, skipped inspection \u2014February 2025: Frozen shakes, Listeria - 42 illnesses, 41 hospitalized, 14 deaths",
+      "url": "https://nitter.net/HQNewsNow/status/2087595045884985453#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-12T17:40:19+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: The \u201ccovered up\u201d data was published in the New England Journal of Medicine in September 2021, where it has sat, publicly, for five years. It shows vaccinated women miscarried at the same rate as everyone else, about 1 in 8. The 82% figure comes from a denominator error: it counts only pregnancies that had already ended, months into a nine-month process, which at that point meant mostly the losses. The healthy pregnancies were still ongoing. A cover-up conducted by publication in the world\u2019s most-read medical journal is a genuinely novel approach.",
+      "url": "https://nitter.net/jakescottMD/status/2087605520752660544#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-12T18:21:56+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: I can't blame regular, every day folks from being scared or angry about AI. Too many AI execs were out there shouting about how AI would take all the jobs, eat your children, and kill your puppies. If I heard that as I regular person, I'd go, \"Uh, WTF? No way, we don't want that! How do we stop that?\" There are also actual lunatics whose job it is to scare them. They get paid to write books and go on podcasts and the news and talk crazy town about AI killing us all and how only mass authoritarianism can save them. In any other time before social media they would be confined to the lunatic fringe. But today, any crazy train can get 1M followers. Unfortunately, what regular people are worried about with AI is not grounded in reality. They've been terrified by scary bedtime stories by highly neurodivergent folks who read too much sci-fi and thought it was a documentary or who are just hallucinating like Tim Leary on a bad bender that they're rational when they're totally irrational. Let's be clear, there are real fears about AI. But they're not the ones anyone is talking about. They are: Mass surveillance and war. Not one thing is being done about either and it will not be because government will always reserve the right to do both and will never restrict themselves on either front. Full stop. Or how about, privacy? Nothing being done about it. Talk to your AI about your pending divorce and watch it show up in court. We are going in the opposite direction and people are cheering it on like it's a good thing. When you see the complaints about AI, they make no sense because they make no sense at the surface level. They are nonsense arguments but you can't understand those arguments based on the content of the argument. You have to understand that it is a deeper fear that is rising from the well and the person has no context or compass to express it clearly and rationality so they come up with something, anything, to express that fear, even if it makes no sense. In essence, all they are saying is: \"I'm scared and I don't like this.\" The actual complaints are not tethered to reality. But they are real emotions. And that fear was created by an astroturfed info war campaign, deeper fears about powerful people and big business and the very things people in the industry said coming back to haunt them like chickens coming home to roost. It's irrational. But it makes sense. It's understandable. We've got to do much better as an industry and show people a powerful and positive future. Nobody riots against a future they can see themselves in. We've got to show them a better one.",
+      "url": "https://nitter.net/Dan_Jeffries1/status/2087613090955198712#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-12T18:52:01+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: After the pandemic, real wages grew strongly across the board \u2014 and pay rose faster at the bottom and middle than at the top, by the widest margin on record. Under Trump, real wage growth has cratered, and the lowest-paid have fallen furthest behind.",
+      "url": "https://nitter.net/SteveRattner/status/2087621260628906429#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-12T19:24:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "alchemy-utils 0.1a0",
+      "url": "https://simonwillison.net/2026/Aug/12/alchemy-utils/",
+      "source": "Simon Willison",
+      "published": "2026-08-12T19:51:30+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "DeepSeek V4 Pro 0813 (on OpenRouter)",
+      "url": "https://simonwillison.net/2026/Aug/12/deepseek-v4-pro-0813/",
+      "source": "Simon Willison",
+      "published": "2026-08-12T23:59:23+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "What We Learned by Reproducing 2,200 papers from ICML",
+      "url": "https://huggingface.co/blog/icml-2026-open-reproductions",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-13T00:00:00+00:00",
+      "cluster": null,
+      "story": 8
+    },
+    {
+      "title": "[AINews] SpaceXAI Grok 4.6 and Grok @Bot",
+      "url": "https://www.latent.space/p/ainews-spacexai-grok-46-and-grok",
+      "source": "Latent.Space",
+      "published": "2026-08-13T01:53:47+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "alchemy-utils 0.1a1",
+      "url": "https://simonwillison.net/2026/Aug/13/alchemy-utils/",
+      "source": "Simon Willison",
+      "published": "2026-08-13T03:03:17+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: As Trump decimates US aid for poor people around the world, he is sending some of the funds to right-wing think tanks in Europe to promote his ideology. https://trib.al/RJQ8RRZ",
+      "url": "https://nitter.net/KenRoth/status/2087771706219762024#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-13T05:22:18+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: JEPA is one of the hottest buzzwords in machine learning right now. Are you still unsure what that means for video models? Then I've got you covered!\ud83d\ude0c In this week's post, we examine the shift in video self-supervised learning from pixel-space to latent-space modeling.",
+      "url": "https://nitter.net/massiviola01/status/2087778305407959178#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-13T05:48:31+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "OpenAI appoints Dali Rajic as Chief Revenue Officer",
+      "url": "https://openai.com/index/dali-rajic-chief-revenue-officer",
+      "source": "OpenAI News",
+      "published": "2026-08-13T09:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Previewing Ultrafast mode: GPT-5.6 Sol at up to 14X the speed",
+      "url": "https://openai.com/index/previewing-ultrafast",
+      "source": "OpenAI News",
+      "published": "2026-08-13T10:00:00+00:00",
+      "cluster": null,
+      "story": 9
+    },
+    {
+      "title": "The builder\u2019s guide to GPT\u20115.6",
+      "url": "https://openai.com/index/builders-guide-to-gpt-5-6",
+      "source": "OpenAI News",
+      "published": "2026-08-13T11:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: Workers' share of GDP is at its lowest point on record whereas the corporate share is near record highs. This dynamic may exacerbate as Trump's fiscal policies disproportionately benefit corporations and the wealthy.",
+      "url": "https://nitter.net/SteveRattner/status/2087931370836209862#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-13T15:56:45+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Bring your spreadsheet data to life with Sheets canvas",
+      "url": "https://blog.google/products-and-platforms/products/workspace/sheets-canvas-for-google-sheets-spreadsheets/",
+      "source": "Google AI Blog",
+      "published": "2026-08-13T16:45:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Introducing Gemini 3.7 Flash",
+      "url": "https://deepmind.google/blog/introducing-gemini-3-7-flash/",
+      "source": "Google DeepMind Blog",
+      "published": "2026-08-13T17:04:18+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "Record, train, and deploy from one place with Strands Agents, LeRobot, and Hugging Face Storage Buckets",
+      "url": "https://huggingface.co/blog/amazon/strands-lerobot-streaming-data-loop",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-13T17:16:04+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "llm-gemini 0.33",
+      "url": "https://simonwillison.net/2026/Aug/13/llm-gemini/",
+      "source": "Simon Willison",
+      "published": "2026-08-13T19:37:34+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "sqlite-utils 4.2",
+      "url": "https://simonwillison.net/2026/Aug/13/sqlite-utils/",
+      "source": "Simon Willison",
+      "published": "2026-08-13T20:11:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "sqlite-utils 4.2.1",
+      "url": "https://simonwillison.net/2026/Aug/13/sqlite-utils-2/",
+      "source": "Simon Willison",
+      "published": "2026-08-13T23:53:47+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "State of Open Models: Summer 2026 Observations",
+      "url": "https://huggingface.co/blog/state-of-open-models-summer-2026",
+      "source": "Hugging Face - Blog",
+      "published": "2026-08-14T00:00:00+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "How Claude\u2019s text watermark works",
+      "url": "https://www.anthropic.com/news/claude-text-watermark",
+      "source": "Anthropic News",
+      "published": "2026-08-14T00:00:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "[AINews] Gemini 3.7 Flash brings GDM back to the forefront",
+      "url": "https://www.latent.space/p/ainews-gemini-37-flash-brings-gdm",
+      "source": "Latent.Space",
+      "published": "2026-08-14T05:30:39+00:00",
+      "cluster": null,
+      "story": 1
+    },
+    {
+      "title": "RT by @ylecun: The most accurate articles in English about the US are now being published by the British press: Financial Times, Guardian, Telegraph, BBC. The represent different views but they all publish the truth that is now dangerous to publish in the US because of Trump's retribution.",
+      "url": "https://nitter.net/anders_aslund/status/2088281209822388536#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-14T15:06:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "The Pulse: Meta\u2019s self-inflicted resignation-wave",
+      "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-metas-self-inflicted-resignation",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-08-14T16:55:55+00:00",
+      "cluster": null,
+      "story": 7
+    },
+    {
+      "title": "RT by @ylecun: What's wrong with Trump's $1B White House reno? Four biggies. 1) He lied that taxpayers wouldn't be on the hook for it. 2) Trump asked Congress to fund it. Congress declined; Trump is doing it anyway. 3) Trump is robbing other pots of money, including for the Secret Service and Nat'l Parks, to do it again, in defiance of Congress 4) Trump is soliciting money from unknown donors for unknown amounts, opening the door to corruption and influence peddling. So, yes, this is much worse than a home reno gone wrong! It's a massive separation of powers issue, and Congress ought to make clear NO FUNDING means NO FUNDING. https://moneywise.com/news/top-stories/trump-white-house-construction-cost-taxpayers",
+      "url": "https://nitter.net/amandacarpenter/status/2088348360579424701#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-14T19:33:43+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "GLM-5.3: How Chinese labs keep stride with the frontier",
+      "url": "https://www.interconnects.ai/p/glm-53-how-chinese-labs-keep-stride",
+      "source": "Interconnects AI",
+      "published": "2026-08-14T21:23:35+00:00",
+      "cluster": null,
+      "story": 5
+    },
+    {
+      "title": "Don't classify. Hallucinate!",
+      "url": "https://simonwillison.net/2026/Aug/14/dont-classify-hallucinate/",
+      "source": "Simon Willison",
+      "published": "2026-08-14T21:54:35+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Northern Gannet",
+      "url": "https://simonwillison.net/2026/Aug/15/sighting-391300422/",
+      "source": "Simon Willison",
+      "published": "2026-08-15T03:22:00+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Building an AI Text Detector From Scratch",
+      "url": "https://magazine.sebastianraschka.com/p/ai-detector-from-scratch",
+      "source": "Ahead of AI",
+      "published": "2026-08-15T11:54:24+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "CORS Chat",
+      "url": "https://simonwillison.net/2026/Aug/15/cors-chat/",
+      "source": "Simon Willison",
+      "published": "2026-08-15T14:49:54+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "React for Agents: Astro Creator Brings Hooks to his Meta-Harness, Flue",
+      "url": "https://www.latent.space/p/flue-2",
+      "source": "Latent.Space",
+      "published": "2026-08-15T15:46:22+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Semaglutide linked to lower predicted dementia risk",
+      "url": "https://alz-journals.onlinelibrary.wiley.com/doi/10.1002/dad2.70432",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T15:58:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "AI has access to a vastly larger working memory than the human brain",
+      "url": "https://davidepiffer.com/p/ai-isnt-outthinking-mathematicians",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T18:13:02+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Voltair (YC W26) Is Hiring a Test Flight Engineer",
+      "url": "https://www.ycombinator.com/companies/voltair/jobs/sSOD2Ox-flight-test-engineer",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T18:33:25+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Tess's Android Wayland Compositor",
+      "url": "https://github.com/wmww/tawc",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T18:34:26+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "AI in drug discovery \u2013 what it is, where we stand and the path forward",
+      "url": "https://www.science.org/content/blog-post/so-how-ai-drug-discovery-doing-really",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T19:12:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Super El Ni\u00f1o Keeps Growing as New Forecasts Reach Record Territory Ahead Winter",
+      "url": "https://www.severe-weather.eu/long-range-2/super-el-nino-growth-accelerating-to-record-strength-fall-winter-2026-2027-forecast-impact-united-states-canada-europe-fa/",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T19:20:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Cultivating a state of mind where new ideas are born (2023)",
+      "url": "https://www.henrikkarlsson.xyz/p/good-ideas",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T20:54:11+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Abdominal fat predicts heart disease risk better than BMI",
+      "url": "https://www.acc.org/about-acc/press-releases/2026/08/11/14/59/abdominal-fat-predicts-heart-disease-risk-better-than-bmi",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T21:14:34+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Tracking down a Zsh history data loss bug",
+      "url": "https://michael.stapelberg.ch/posts/2026-08-09-zsh-history-truncation-bug/",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T21:39:09+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "SugarTrack \u2013 an offline Android logbook for blood sugar (no account, no cloud)",
+      "url": "https://sugartrack-beta.vercel.app/",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T22:28:14+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Software Engineering fundamentals matter more",
+      "url": "https://rhonabwy.com/2026/08/15/software-engineering-fundamentals-matter-more-than-ever/",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T22:31:09+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "AI-Assisted GPU Porting of a 250k Line Legacy Weather Simulation Code",
+      "url": "https://arxiv.org/abs/2608.13122",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T22:41:51+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Tea5767-Radio-Tuner",
+      "url": "https://github.com/turtushig22-blip/tea5767-radio-tuner",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-15T23:54:35+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Big Pickle on SWE Atlas \u2013 Codebase QnA",
+      "url": "https://github.com/PhillipChaffee/big-pickle-swe-atlas",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-16T00:10:48+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: I am doing my best to stop back from this subject as it should be obvious what we are seeing here. However the arrogance that us commoners are too dumb to catch his grift must be addressed. Receipts: Dario Amodei\u2019s carefully worded reply is a masterclass in having it both ways. He frames regulation as a nuanced force for decentralization while his actual track record and recent actions scream regulatory capture designed to protect Anthropic\u2019s closed, frontier position. The contradictions are not subtle; they are structural. He insists the \u201cconcentrate via regulation or distribute widely\u201d framing is a \u201cfalse choice,\u201d and that Anthropic\u2019s proposals deliberately disadvantage frontier labs while advantaging smaller competitors and open-weights. Look at the evidence. Anthropic was the glaring holdout from Jensen Huang\u2019s open-weights letter\u2014signed by Nvidia, OpenAI, Google, Meta, Microsoft, SpaceX and dozens of others. Amodei\u2019s July 2026 clarification that \u201cAnthropic has never advocated for a ban on open-weight models\u201d arrived only after the absence drew accusations of protectionism. He still rejected the letter\u2019s core claim that open-weights help defenders more than attackers, leaning hard into biology attacker-defender asymmetry instead. Incongruent at best. That is not \u201cleaving room\u201d for open-weights; it is carving out a privileged safety-testing regime for \u201csufficiently capable\u201d models (open or closed) that inevitably raises the bar for anyone trying to catch up. Compute thresholds and mandatory third-party audits favor the labs that already have the capital, talent, and lobbying muscle\u2014i.e., Anthropic. The same pattern appeared with SB 1047: Anthropic was \u201cambivalent,\u201d pushed amendments that safety advocates said weakened preemptive accountability, and later celebrated exemptions that conveniently applied only below certain revenue/compute levels. Calling this \u201churting the business interests of the frontier labs\u201d while Anthropic is one of the largest frontier labs is pure theater. On messaging he claims balance\u2014one major essay on benefits (Machines of Loving Grace), one on risks\u2014and blames negative clips on media incentives. Reality is the opposite. Amodei\u2019s public record is a steady drumbeat of catastrophic framing: AI that will \u201ctest us as a species,\u201d bioweapons capable of millions of casualties, 50% entry-level white-collar job destruction, nation-state-level \u201ccountry of geniuses in a datacenter,\u201d and the explicit call in Policy on the AI Exponential(June 2026) for government power to block or reverse deployment of models that fail third-party tests. The positive essay exists; the dominant, repeated, high-salience output does not. Gavin Baker is right that this rhetoric is now ammunition for anti-datacenter campaigns. Amodei cannot simultaneously warn that the technology is so existentially dangerous it requires FAA-style pre-deployment veto power and act surprised when the public and local activists take him at his word. Dario is the poster boy for that Anti Clanker movement, just ask them. He further claims his preferred path is succeeding under the current administration\u2019s reported testing regime. Yet the industry-wide rejection of broad open-weights restrictions (everyone but Anthropic signed the letter) and the rapid backlash when his own earlier risk language was turned against Anthropic\u2019s models demonstrate the opposite. His own June essay handed policymakers the exact rhetorical and policy tools that later constrained his company. That is not strategic consistency; it is the predictable outcome of maximalist risk rhetoric from a player whose commercial model benefits from higher barriers. Yet plays the game like it\u2019s not his fault like it is 2008. No one of thought buys it outside the Ends-Justifies-The-Means EA/LessWrong club house. The deeper contradiction is the one he never resolves: he admits scaling laws structurally concentrate power in the hands of those with the most compute and chips, then claims the right \u201crules of the road\u201d can simultaneously constrain frontier labs and protect open-weights. Those two statements cannot both be true under the policies he actually advances. Mandatory testing for models \u201cwhen they get closer to the frontier\u201d is a moving gate that keeps the frontier club exclusive. Open-weights that lack \u201cdangerous capabilities\u201d are a public good\u2014until they become competitive, at which point the testing regime kicks in. Even Claude points this out, go check. This is not good-faith institutionalism. It is a closed-lab CEO who has an almost Enron level crisis arguing that the institutions he prefers will benevolently constrain him while the evidence shows those same institutions raise rivals\u2019 costs and keep the most capable systems behind closed APIs. The skepticism is earned. He will return to his ivory tower as he said, he has no time for us commoners on \u201csocial media\u201d. as if X is \u201csocial media\u201d seeing he brought this story to our real town square.",
+      "url": "https://nitter.net/BrianRoemmele/status/2088788243282272509#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-16T00:41:39+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Show HN: Mic Drop, a real-time multiplayer karaoke game",
+      "url": "https://www.micdrop.gg/",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-16T00:46:29+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Guiding Ships with Moire Patterns",
+      "url": "https://tinkerings.org/2018/03/28/guiding-ships-with-moire-patterns/",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-16T01:26:44+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Patterns and problems in emerging multi-agent systems",
+      "url": "https://www.anthropic.com/research/multiagent-systems",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-16T02:12:53+00:00",
+      "cluster": null,
+      "story": 4
+    },
+    {
+      "title": "Zapping Rocks Unlocks Stimulated Geologic Hydrogen",
+      "url": "https://spectrum.ieee.org/stimulated-geologic-hydrogen",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-16T02:36:10+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Falstad Math and Physics Simulations",
+      "url": "https://www.falstad.com/mathphysics.html",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-16T04:19:32+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "RT by @ylecun: For about 10 years now, I have argued that the *only* way forward is for AI technology to be widely available, shared, and open. Like the printing press and the Internet, AI amplifies human intelligence and efficiency by improving access to knowledge. To empower individuals, societies require a high diversity of AI systems with different value systems, linguistic abilities, philosophical/political biases, and specific expertise. We need diverse AIs for same reason we need a diverse press. Given the cost and complexity, this can only be achieved through open foundation models on top of which anyone can build systems with their languages, biases, expertise, and value systems. I have been more vocal about this over the last 4 years, since AI popped into the public discourse. I have made the argument in various forums: corporate C-suites, AI safety discussion groups, professional meeting, the US Senate, the UN Security Council, and the public sphere through media interviews, podcasts and social media posts. I totally agree with @finkd Mark Zuckerberg's recent piece in which he writes: \"the notion that AI is so dangerous that the only safe path is an extreme concentration of power seems inherently problematic. Historically, hoping that an absolute power will benevolently provide for humanity if sufficiently enlightened has not led to safe or positive outcomes.\u201d When @DarioAmodei writes: \u201csome may object that we can simply keep AIs in check with a balance of power between many AI systems, as we do with humans\", he is talking about me, among (thankfully) many others. It is the only good path forward. There will be nefarious uses of AI, as there have been with every technology ever invented. But it will be your Bad AI against my Good AI.",
+      "url": "https://nitter.net/ylecun/status/2088880284129210405#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-16T06:47:23+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "What happens when an LLM never sees material beyond fifth grade?",
+      "url": "https://littlelearner-ll.github.io/",
+      "source": "Hacker News Front Page",
+      "published": "2026-08-16T07:37:53+00:00",
+      "cluster": null,
+      "story": null
+    },
+    {
+      "title": "Only in America. Tired of winning?",
+      "url": "https://nitter.net/ylecun/status/2088924354604040368#m",
+      "source": "X \u00b7 @ylecun",
+      "published": "2026-08-16T09:42:31+00:00",
+      "cluster": null,
+      "story": null
+    }
+  ],
+  "fetched": null,
+  "seen": null,
+  "stale": null
+}
