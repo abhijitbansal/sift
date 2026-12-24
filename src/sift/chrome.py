@@ -7,9 +7,7 @@ from html import escape
 
 from sift import iso, theme
 from sift.config import Config
-from sift.meta import abs_url, og_tags
-
-TAGLINE = "A weekly dispatch of AI signal — curated for one reader"
+from sift.meta import TAGLINE, abs_url, og_tags
 
 # The palette every generated surface reads from. Swapping this one name
 # restyles the site, the digests, the cover cards and the favicon together.
@@ -121,10 +119,7 @@ def wrap(
         + f">{escape(label)}</a>"
         for href, label, slug in NAV
     )
-    footer_links = "".join(
-        f'<a href="{prefix}{href}">{escape(label)}</a>'
-        for href, label, _ in NAV
-    )
+    footer_links = "".join(f'<a href="{prefix}{href}">{escape(label)}</a>' for href, label, _ in NAV)
     cta = (
         f'<a class="btn btn-primary" href="{prefix}digests/{escape(latest_week)}.html">'
         f"Read Week {escape(latest_week)}{ARROW_SVG}</a>"
@@ -136,10 +131,11 @@ def wrap(
         description=TAGLINE,
         url=abs_url(cfg.site_url, rel),
         image=abs_url(cfg.site_url, "assets/og.png"),
-        image_alt="Sift — a weekly dispatch of AI signal",
+        image_alt="Sift — the week in AI",
     )
     return _PAGE.format(
         title=escape(title),
+        description=TAGLINE,
         og=og,
         css=f"{prefix}assets/sift.css",
         favicon=f"{prefix}assets/favicon.svg",
@@ -168,7 +164,7 @@ _PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="A weekly dispatch of AI signal — curated for one reader.">
+<meta name="description" content="{description}">
 <link rel="icon" href="{favicon}" type="image/svg+xml">
 <link rel="icon" href="{ico}" sizes="32x32" type="image/x-icon">
 <link rel="apple-touch-icon" href="{apple}">
@@ -197,9 +193,8 @@ _PAGE = """<!DOCTYPE html>
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
-<p>Sift &mdash; a weekly AI-news curation pipeline for one reader. One Claude call
-per week; everything else local and free.</p>
-<div class="footer-links">{footer_nav}</div>
+<p>Sift &mdash; the week in AI, ranked by one Claude call and published on Sundays.</p>
+<div class="footer-links">{footer_nav}<a href="{feed}">RSS</a></div>
 </div>
 </footer>
 {theme_js}
@@ -218,7 +213,7 @@ def webmanifest() -> str:
         {
             "name": "Sift",
             "short_name": "Sift",
-            "description": "A weekly AI-news digest, curated for one reader.",
+            "description": TAGLINE,
             "theme_color": PALETTE.accent,
             "background_color": PALETTE.bg,
             "display": "minimal-ui",

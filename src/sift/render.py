@@ -19,11 +19,9 @@ from pathlib import Path
 from sift import iso, theme
 from sift.config import DEFAULT_SITE_URL
 from sift.fetch import Item
-from sift.meta import abs_url, og_tags
+from sift.meta import TAGLINE, abs_url, og_tags
 from sift.urls import display_domain, safe_href
 from sift.weeks import week_range
-
-TAGLINE = "A weekly dispatch of AI signal — curated for one reader"
 
 CATEGORY_LABELS = theme.CATEGORY_LABELS
 
@@ -130,7 +128,7 @@ article h3 a:hover {{ color:var(--accent-hi); }}
   border-radius:5px; padding:.15rem .4rem; margin-left:.5rem; white-space:nowrap;
   vertical-align:middle; }}
 .summary {{ margin:.3rem 0; color:var(--text-2); }}
-.rationale {{ margin:.5rem 0 .7rem; font-size:.88rem; color:var(--muted); }}
+.rationale {{ margin:.5rem 0 .7rem; font-size:1rem; color:var(--muted); }}
 .rationale::before {{ content:"› "; color:var(--accent); }}
 .chips {{ display:flex; flex-wrap:wrap; gap:.4rem; }}
 .chip {{ display:inline-flex; align-items:center; gap:.4rem; font-size:.78rem;
@@ -151,7 +149,7 @@ article h3 a:hover {{ color:var(--accent-hi); }}
 .cnt {{ color:var(--text); font-weight:700; }}
 .cnt.dead {{ color:var(--accent-hi); font-style:italic; font-weight:400; }}
 footer {{ margin:3.2rem 0 2.6rem; padding-top:1.3rem; border-top:1px solid var(--line);
-  color:var(--muted); font-size:.85rem; }}
+  color:var(--muted); font-size: 1rem; }}
 :focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }}
 @media (max-width:480px) {{
   .brand {{ font-size:2.1rem; }} article {{ gap:.75rem; }}
@@ -179,7 +177,7 @@ _PAGE = """<!DOCTYPE html>
 <style>{style}</style>
 </head>
 <body>
-<p class="backlink"><a href="index.html">&larr; all issues</a> &middot; <a href="../index.html">about Sift</a></p>
+<p class="backlink"><a href="index.html">&larr; all issues</a> &middot; <a href="../index.html">this week</a> &middot; <a href="../about.html">about Sift</a></p>
 <header class="top">
 <div>
 <h1 class="brand">Sift<span class="dot">.</span></h1>
@@ -191,7 +189,7 @@ _PAGE = """<!DOCTYPE html>
 {glance}
 {sections}
 {scanned}
-<footer>Curated weekly from your feeds — one Claude call, everything else local and free.</footer>
+<footer>Ranked from the week's feeds by one Claude call. Issues are re-rendered when the design changes, but their content is not.</footer>
 </body>
 </html>
 """

@@ -60,7 +60,8 @@ def _write_assets(out: Path) -> None:
         shutil.copyfile(icon, assets / icon.name)
     for script in sorted(_WEB.glob("*.js")):
         shutil.copyfile(script, assets / script.name)
-    card.render_static_card(assets / "og.png")  # best-effort
+    if not card.render_static_card(assets / "og.png"):  # best-effort
+        shutil.copyfile(_WEB / "og.png", assets / "og.png")
 
 
 def _write_digests(archive: Path, out: Path, issues: list[Issue], cfg: Config) -> None:
@@ -100,7 +101,7 @@ def _write_cover_card(path: Path, issue: Issue, cfg: Config) -> bool:
 
 def _write_pages(archive: Path, out: Path, issues: list[Issue], cfg: Config, content: Path) -> int:
     chains = storylines.build_chains(issues)
-    about = pages.render_prose(content / "about.md") + pages.configured_feeds_html(cfg)
+    about = pages.render_prose(content / "about.md", cfg)
     # (path, title, body, nav slug)
     site_pages = [
         ("index.html", "Sift — the week in AI", pages.render_home(archive, cfg), "index"),
@@ -133,7 +134,9 @@ def _write_pages(archive: Path, out: Path, issues: list[Issue], cfg: Config, con
             latest_week=issues[0].week if issues else None,
         )
         _write(out / rel, html)
-    return len(site_pages)
+    for name, target in pages.REDIRECTS.items():
+        _write(out / name, pages.redirect_page(target, cfg))
+    return len(site_pages) + len(pages.REDIRECTS)
 
 
 def _write_agent_files(out: Path, issues: list[Issue], cfg: Config) -> None:
@@ -162,27 +165,39 @@ def _write_agent_files(out: Path, issues: list[Issue], cfg: Config) -> None:
 
 
 LLMS_TXT = """# Sift
-A weekly AI-news digest: many RSS feeds, deduplicated and ranked by one Claude
-call. Static site — scrape freely, but please be polite (cache; it changes once
-a week).
+The week in AI: many RSS feeds, deduplicated and ranked by one Claude call,
+published on Sundays. Static site. Scrape freely, but please be polite (cache;
+it changes once a week).
 
-## Machine-readable API (JSON)
+## Machine-readable files
 Paths are relative to the site root.
-- digests/index.json   Manifest of every weekly digest:
+- digests/index.json   Manifest of every issue:
                         { title, tagline, feeds_scanned, latest,
                           digests: [ { week, range, stories, cost_usd, html, json } ] }
+                        cost_usd is null when the run's cost is unknown.
 - digests/latest.json  The newest digest in full (same schema as a week file).
 - digests/<YYYY-WW>.json  One specific ISO-week digest.
+- assets/search.json   One entry per story: { week, rank, title, summary,
+                        source, category }
+- feed.xml             RSS 2.0, one item per issue.
 
 ## Digest JSON schema
 { "week": "YYYY-WW",
   "stories": [ { "title", "category", "score" (1-10), "rationale",
                  "summary", "needs_verification" (bool),
-                 "links": [ { "url", "source" } ] } ],
-  "sources_scanned": [ { "name", "count", "ok" (bool) } ] }
+                 "links": [ { "url", "source" } ],
+                 "continues": "YYYY-WW#n" or null (optional) } ],
+  "sources_scanned": [ { "name", "count", "ok" (bool),
+                         "live" (bool, optional), "newest" (optional) } ],
+  "run": { "model", "fallback" (bool), "input_tokens", "output_tokens",
+           "cost_usd" (number or null) },
+  "cost_usd": number (optional) }
 
 ## Notes
-- week is ISO year-week in UTC. categories: models_research, tooling, infra,
-  policy, business. score is importance 1-10 for this reader's interest profile.
+- week is ISO year-week in UTC, the week the issue covers. categories:
+  models_research, tooling, infra, policy, business. score is importance 1-10
+  against the publisher's interest profile.
+- "continues" names an earlier story (week and 1-based position) that this one
+  follows on from. Older issues have no such field.
 - needs_verification=true means the central claim is not from a primary source.
 """

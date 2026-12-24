@@ -1,9 +1,9 @@
 """Generate the static-raster OG / cover cards (1200×630 PNG).
 
-Best-effort by design: any failure (Pillow not installed, no usable font, disk
-error) is logged and returns False, so the weekly run never breaks — callers fall
-back to the committed static ``docs/assets/og.png``. Pillow is imported lazily
-inside the functions so a missing dependency surfaces as a caught ImportError."""
+Best-effort by design: any failure (Pillow not installed, disk error) is logged
+and returns False, so a run never breaks. The site build then falls back to the
+committed ``web/og.png``. Pillow is imported lazily inside the functions so a
+missing dependency surfaces as a caught ImportError."""
 
 from __future__ import annotations
 
@@ -89,13 +89,13 @@ def render_static_card(path: Path) -> bool:
         img, draw = _base()
         draw.text(
             (76, 232),
-            "Weekly AI signal — curated for one reader",
+            "The week in AI, every Sunday",
             font=display_font(44),
             fill=MUTED,
         )
         draw.text(
             (76, 520),
-            "one Claude call  ·  everything else local & free",
+            "ten stories  ·  ranked by one Claude call",
             font=mono_font(30),
             fill=ACCENT,
         )

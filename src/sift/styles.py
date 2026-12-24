@@ -107,7 +107,7 @@ main .week-lead h1 { font-size: clamp(2.3rem, 6.5vw, 4.8rem); line-height: 1; ma
 .week-stats { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-family: var(--mono);
   font-size: .85rem; color: var(--muted); }
 .week-stats b { color: var(--accent-hi); font-size: 1.3rem; font-weight: 500; }
-.next-due { font-family: var(--mono); font-size: .8rem; }
+.next-due { font-family: var(--mono); font-size: 1rem; }
 .stale { border: 1px solid var(--accent); border-radius: 12px; padding: .8rem 1rem; }
 .stale[hidden] { display: none; }
 #stories { scroll-margin-top: 1rem; }
@@ -194,7 +194,7 @@ pre code { background: none; padding: 0; color: var(--text-2); }
 blockquote { border-left: 2px solid var(--accent); margin: 1.4rem 0; padding: .2rem 1.2rem;
   color: var(--muted); }
 table { border-collapse: collapse; width: 100%; max-width: 52rem; margin: 1.4rem 0;
-  font-size: .95rem; display: block; overflow-x: auto; }
+  font-size: 1rem; display: block; overflow-x: auto; }
 th, td { border-bottom: 1px solid var(--line); padding: .7rem .8rem; text-align: left;
   vertical-align: top; color: var(--text-2); }
 th { font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .1em;
@@ -212,7 +212,7 @@ td code { white-space: nowrap; }
   color: var(--muted); }
 .pipeline .stage h4 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
 .pipeline .stage.paid h4 { color: var(--accent-hi); }
-.pipeline .stage p { font-size: .9rem; line-height: 1.45; color: var(--text-2); margin: 0; }
+.pipeline .stage p { font-size: 1rem; line-height: 1.45; color: var(--text-2); margin: 0; }
 .pipeline .stage .mod { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
 .pipeline-note { display: flex; align-items: center; gap: .9rem; font-family: var(--mono);
   font-size: .8rem; letter-spacing: .04em; color: var(--muted); margin: 1rem 0 0; }
@@ -275,14 +275,14 @@ ul.feeds li a:hover { color: var(--accent); }
 
 /* Category glyph legend, shared with the digest */
 .glyph-row { display: flex; flex-wrap: wrap; gap: 1.4rem; margin: 1.4rem 0; }
-.glyph-row span { display: inline-flex; align-items: center; gap: .5rem; font-size: .95rem;
+.glyph-row span { display: inline-flex; align-items: center; gap: .5rem; font-size: 1rem;
   color: var(--text-2); }
 .glyph-row svg { width: 1.8rem; height: 1.8rem; }
 
 .site-footer { margin-top: 5rem; padding: 2.2rem 0 3rem; border-top: 1px solid var(--line); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between;
   align-items: center; gap: 2rem; }
-.site-footer p { color: var(--muted); font-size: .9rem; max-width: 34rem; margin: 0; }
+.site-footer p { color: var(--muted); font-size: 1rem; max-width: 34rem; margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1.6rem; }
 .footer-links a { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em;
   text-transform: uppercase; color: var(--muted); min-height: 44px;

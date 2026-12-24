@@ -1,5 +1,7 @@
 """The home page body and the archive's timeline."""
 
+import re
+
 from site_fixtures import build, item, make_cfg, read, seed_week, story
 
 from sift import pages
@@ -161,3 +163,20 @@ def test_new_links_and_controls_meet_the_44px_touch_target(tmp_path):
     ):
         start = css.index(selector)
         assert "44px" in css[start : css.index("}", start)], selector
+
+
+def test_reading_text_is_at_least_16px(tmp_path):
+    seed_week(tmp_path)
+    out = build(tmp_path)
+    css = read(out, "assets/sift.css")
+    issue = read(out, "digests/2026-26.html")
+    rules = [(css, s) for s in (
+        ".pipeline .stage p {", ".site-footer p {", "table {", ".glyph-row span {",
+        ".next-due {", ".story .why {", ".timeline .lead {", ".sources .chip {",
+    )] + [(issue, ".rationale {"), (issue, "footer {")]
+
+    for sheet, selector in rules:
+        start = sheet.index("\n" + selector)
+        rule = sheet[start : sheet.index("}", start)]
+        size = re.search(r"font-size: ?([0-9.]*)rem", rule)
+        assert size is None or float(size.group(1)) >= 1, f"{selector} {size.group(0)}"

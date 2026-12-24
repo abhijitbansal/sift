@@ -17,23 +17,35 @@ from sift.archive import WeekItems
 from sift.chrome import ARROW_SVG, PALETTE
 from sift.config import Config
 from sift.issues import Issue, StoryRef, clean_text, load_issues, load_week_items
+from sift.meta import abs_url
 from sift.urls import safe_href
 from sift.weeks import week_end, week_range
 
 # The seven pipeline steps, drawn by sift.iso.
 PIPELINE_STEPS = (
-    ("fetch", "Fetch", "Pull every configured RSS/Atom feed over HTTP. A dead or slow feed is logged and skipped — it never kills the run.", "fetch.py", False),
-    ("filter", "Filter", "Drop anything already considered or older than the last issue. Most of the firehose disappears here, for free.", "archive.py", False),
-    ("dedup", "Dedup", "Cluster near-identical headlines with local string similarity, so the same story from five feeds collapses into one cluster.", "dedup.py", False),
-    ("rank", "Rank", "One Claude call merges clusters that still cover the same story, assigns a category, scores importance 1–10 against your interest profile, writes a two-sentence summary, and flags non-primary-source claims.", "rank.py", True),
-    ("weight", "Weight & cut", "Apply per-feed trust weights and drop anything below your min_score, then keep the top N.", "filters.py", False),
-    ("render", "Render", "Write a self-contained HTML digest (and JSON), so it also works in email and offline.", "render.py", False),
-    ("deliver", "Publish", "Commit the week to the archive, optionally email it, and rebuild this site.", "deliver.py · site.py", False),
+    ("fetch", "Fetch", "Read every configured RSS and Atom feed. A dead or slow feed is logged and skipped; it never stops the run.", "fetch.py", False),
+    ("filter", "Filter", "Drop anything already considered for an earlier issue, and anything older than the last one published (at most 21 days).", "archive.py", False),
+    ("dedup", "Dedup", "Group near-identical headlines by string similarity, so one story carried by five feeds arrives as one.", "dedup.py", False),
+    ("rank", "Rank", "One Claude call merges what covers the same event, picks the stories, scores and summarises them, and flags claims without a primary source.", "rank.py", True),
+    ("weight", "Weight & cut", "Apply each feed's trust weight, drop weak scores and keep the top stories.", "filters.py", False),
+    ("render", "Render", "Write each issue as a self-contained HTML page and a JSON file.", "render.py", False),
+    ("deliver", "Publish", "Save the week to the archive branch, then build and deploy this site.", "site.py", False),
 )
 
 # Markers a content/*.md file can use to place a generated graphic.
 PIPELINE_MARKER = "<!--sift:pipeline-->"
 GLYPHS_MARKER = "<!--sift:category-glyphs-->"
+SIEVE_MARKER = "<!--sift:sieve-->"
+SOURCES_MARKER = "<!--sift:sources-->"
+
+# Where each retired page's readers are sent.
+REDIRECTS = {
+    "how-it-works.html": "about.html#how-it-works",
+    "features.html": "about.html#how-it-works",
+    "sources.html": "about.html#sources",
+    "guide.html": "about.html#run-your-own",
+    "roadmap.html": "about.html",
+}
 
 # week id -> (storyline page relative to the site root, stories in it)
 StorylineLinks = dict[str, tuple[str, int]]
@@ -235,7 +247,7 @@ def configured_feeds_html(cfg: Config) -> str:
     return '<ul class="feeds">\n' + "\n".join(rows) + "\n</ul>\n"
 
 
-def render_prose(path: Path) -> str:
+def render_prose(path: Path, cfg: Config) -> str:
     """Markdown to HTML, with any ``<!--sift:...-->`` marker replaced by the
     graphic it names."""
     if not path.exists():
@@ -244,10 +256,29 @@ def render_prose(path: Path) -> str:
     for marker, build in (
         (PIPELINE_MARKER, pipeline_html),
         (GLYPHS_MARKER, category_glyphs_html),
+        (SIEVE_MARKER, sieve_html),
+        (SOURCES_MARKER, lambda: configured_feeds_html(cfg)),
     ):
         if marker in html:
             html = html.replace(marker, build())
     return html
+
+
+def sieve_html() -> str:
+    return f'<div class="hero-art">{iso.hero_sieve(PALETTE)}</div>\n'
+
+
+def redirect_page(target: str, cfg: Config) -> str:
+    """What an old address serves now: an immediate move to ``target``."""
+    href = escape(target)
+    return (
+        '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        f'<meta http-equiv="refresh" content="0; url={href}">\n'
+        f'<link rel="canonical" href="{escape(abs_url(cfg.site_url, target))}">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<title>Sift — this page has moved</title>\n</head>\n<body>\n'
+        f'<p>This page is now part of <a href="{href}">About</a>.</p>\n</body>\n</html>\n'
+    )
 
 
 def pipeline_html() -> str:
@@ -265,7 +296,7 @@ def pipeline_html() -> str:
         )
     return (
         f'<div class="pipeline">{"".join(stages)}</div>\n'
-        '<p class="pipeline-note"><i></i>Everything except Rank is local and free.</p>\n'
+        '<p class="pipeline-note"><i></i>Only Rank calls a model. Each issue records what its run cost.</p>\n'
     )
 
 
