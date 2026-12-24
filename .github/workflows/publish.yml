@@ -1,0 +1,110 @@
+name: Publish
+
+# Publishes the weekly issue and deploys the site. Issues live on the `archive`
+# branch; `main` holds code only. Nothing runs until the repository variable
+# SIFT_PUBLISH is "on", and ranking needs the ANTHROPIC_API_KEY secret.
+on:
+  schedule:
+    # Sunday, four tries: a run exits at once if the week is already published.
+    - cron: "17 10,13,17,22 * * 0"
+    # Monday, the last try. If this one fails, an issue is opened.
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main] # rebuild and deploy only; never ranks
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.SIFT_PUBLISH == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # commit the issue to the archive branch
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: archive
+          path: archive
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+
+      - run: uv sync --locked
+
+      - name: Rank and publish
+        if: github.event_name != 'push'
+        timeout-minutes: 20
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: uv run --no-sync sift run --archive archive
+
+      - name: Commit the issue to the archive branch
+        if: github.event_name != 'push'
+        working-directory: archive
+        run: |
+          git add digests
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          week="$(date -u -d "$(date -u +%w) days ago" +%G-%V)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(digest): publish $week"
+          git push origin HEAD:archive
+
+      - name: Build the site
+        run: uv run --no-sync sift site --archive archive --out _site
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  alert:
+    needs: [publish, deploy]
+    # Monday is the last try, so only its failure means the week was missed.
+    if: >-
+      ${{ always() && github.event.schedule == '17 10 * * 1'
+      && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open one issue for the missed week
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          week="$(date -u -d "$(date -u +%w) days ago" +%G-%V)"
+          title="Sift missed week $week"
+          existing="$(gh issue list --state all --limit 200 --json title --jq '.[].title')"
+          if grep -qxF "$title" <<< "$existing"; then
+            echo "Already reported."
+            exit 0
+          fi
+          gh issue create --title "$title" --body "The last scheduled run failed: $RUN_URL"
