@@ -100,33 +100,44 @@ def _attempts_path(archive: Path, week: str) -> Path:
     return archive / "attempts" / f"{week}.json"
 
 
-def failed_runs(archive: Path, week: str) -> list[dict]:
-    """Runs of ``week`` that paid for an answer but published nothing."""
+def attempts(archive: Path, week: str) -> list[dict]:
+    """Every try at ranking ``week``, oldest first. ``status`` is one of:
+
+    started    written before the API is called; still there if the run died
+    failed     an answer was, or may have been, paid for, but nothing came of it
+    unpaid     the API could not be reached or refused the request itself
+    published  this try produced the issue
+    """
     path = _attempts_path(archive, week)
     if not path.exists():
         return []
-    failed = _read_json(path).get("failed")
-    if not isinstance(failed, list) or not all(isinstance(run, dict) for run in failed):
-        raise ArchiveError(f"{path} has no list of failed runs")
-    return failed
+    tries = _read_json(path).get("attempts")
+    if not isinstance(tries, list) or not all(isinstance(entry, dict) for entry in tries):
+        raise ArchiveError(f"{path} has no list of attempts")
+    return tries
 
 
-def record_failed_run(archive: Path, week: str, run: dict) -> None:
-    """Remember a paid failure, so retries can be capped and its cost reported."""
-    failed = [*failed_runs(archive, week), run]
-    _write_json(_attempts_path(archive, week), {"week": week, "failed": failed})
+def save_attempts(archive: Path, week: str, tries: list[dict]) -> None:
+    _write_json(_attempts_path(archive, week), {"week": week, "attempts": tries})
 
 
 def seen_urls(archive: Path, since: date) -> set[str]:
-    """URLs considered by any week that ended on or after ``since``."""
+    """URLs considered by any week that ended on or after ``since``.
+
+    Items files are read directly, so a week whose digest was deleted is still
+    remembered."""
+    published = set(published_weeks(archive))
+    listed = {path.stem for path in (archive / "digests" / "items").glob("*.json")}
     urls: set[str] = set()
-    for week in published_weeks(archive):
+    for week in published | {stem for stem in listed if _WEEK_RE.fullmatch(stem)}:
         ending = week_end(week)
         if ending is None or ending < since:
             continue
         items = load_items(archive, week)
         if items is None:
             raise ArchiveError(f"{week} is published but has no items file")
+        if not items.items:
+            raise ArchiveError(f"The items file of {week} is empty")
         urls.update(item.url for item in items.items)
     return urls
 

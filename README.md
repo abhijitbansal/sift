@@ -21,8 +21,12 @@ archive with search and storylines, an RSS feed and a JSON API.
 On GitHub Actions the job runs on Sunday at 10:17 UTC and retries at 13:17,
 17:17, 22:17 and Monday 10:17. A week that is already published is left alone.
 A run stops without publishing if fewer than half the feeds answer, and after two
-paid runs of the same week have failed. If Monday's attempt fails the workflow
-opens a GitHub issue. A week with no issue shows as a gap on the site.
+tries at the same week that may have cost money and produced nothing. Each try is
+recorded in `attempts/<week>.json` before the API is called; delete that file from
+the `archive` branch to allow more. If Monday's attempt fails the workflow opens a
+GitHub issue; if GitHub never starts it, nothing does. If ranking failed, start the
+workflow again; if only a later job failed, use "Re-run failed jobs". A week with no
+issue shows as a gap on the site.
 
 Each issue is saved as `digests/<week>.json` and `digests/items/<week>.json`.
 The workflow commits them to the repository's `archive` branch; a local run

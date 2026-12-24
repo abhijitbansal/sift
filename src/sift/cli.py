@@ -10,19 +10,20 @@ import logging
 import sys
 import tempfile
 from collections import Counter
-from dataclasses import dataclass
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
-from sift import archive, dedup, fetch, issues, render
+from sift import archive, dedup, fetch, gathered as gathered_mod, issues, render
 from sift import config as config_mod
 from sift.archive import ItemRecord, WeekItems
+from sift.gathered import Gathered
 from sift.weeks import week_end
 
 log = logging.getLogger("sift")
 
-# Paid runs of one week that may fail before retries stop spending. Deleting the
-# week's file under archive/attempts/ allows more.
+# Tries at one week that may cost money and publish nothing before retries stop.
+# Deleting the week's file under archive/attempts/ allows more. The same number is
+# in scripts/archive_branch.sh.
 MAX_PAID_FAILURES = 2
 # The age limit reaches back past the last issue by this much, for items a feed
 # listed late or while it was down. The seen set drops everything already read.
@@ -36,17 +37,6 @@ FIRST_ISSUE_AGE_DAYS = 8
 SEEN_RETENTION_DAYS = 60
 # How many earlier issues a new story may continue.
 RECENT_ISSUES = 6
-
-
-@dataclass(frozen=True)
-class Gathered:
-    """One week's fetch: the clusters to rank and what was dropped on the way."""
-
-    clusters: list[list[fetch.Item]]
-    feed_results: list[fetch.FeedResult]
-    fetched: int
-    seen: int
-    stale: int
 
 
 def _now() -> datetime:
@@ -97,11 +87,8 @@ def _age_cutoff(earlier: list[str], now: datetime) -> datetime:
 def _seen_urls(archive_dir: Path, week: str, now: datetime) -> set[str]:
     """URLs earlier weeks considered. Rebuilding ``week`` must not count its own."""
     seen = archive.seen_urls(archive_dir, now.date() - timedelta(days=SEEN_RETENTION_DAYS))
-    if week in archive.published_weeks(archive_dir):
-        own = archive.load_items(archive_dir, week)
-        if own is not None:
-            seen -= {item.url for item in own.items}
-    return seen
+    own = archive.load_items(archive_dir, week)
+    return seen - {item.url for item in own.items} if own else seen
 
 
 def gather(cfg: config_mod.Config, archive_dir: Path, week: str, now: datetime) -> Gathered:
@@ -127,7 +114,7 @@ def gather(cfg: config_mod.Config, archive_dir: Path, week: str, now: datetime) 
     clusters = dedup.cluster_items(fresh)
     log.info("%d clusters after local dedup", len(clusters))
     return Gathered(
-        clusters, feed_results, len(items), len(items) - len(unseen), len(unseen) - len(fresh)
+        week, clusters, feed_results, len(items), len(items) - len(unseen), len(unseen) - len(fresh)
     )
 
 
@@ -142,14 +129,20 @@ def recent_stories(archive_dir: Path, week: str) -> list[dict]:
     ]
 
 
-def _previous_spend(archive_dir: Path, week: str) -> dict:
-    """What ``week`` has cost so far: failed tries, and the issue being replaced."""
+def _previous_spend(archive_dir: Path, week: str, tries: list[dict]) -> dict:
+    """What ``week`` cost before this try: the issue being replaced, which counts
+    everything up to it, and every try since."""
+    runs = []
     if week in archive.published_weeks(archive_dir):
-        digest = archive.load_digest(archive_dir, week)
-        # A published issue already includes its failed tries.
-        runs = [{"cost_usd": digest.get("cost_usd"), **(digest.get("run") or {})}]
-    else:
-        runs = archive.failed_runs(archive_dir, week)
+        try:
+            digest = archive.load_digest(archive_dir, week)
+            runs.append({"cost_usd": digest.get("cost_usd"), **(digest.get("run") or {})})
+        except archive.ArchiveError as exc:
+            log.warning("The cost of the damaged issue is unknown: %s", exc)
+            runs.append({"cost_usd": None})
+        published = [n for n, entry in enumerate(tries) if entry.get("status") == "published"]
+        tries = tries[published[-1] + 1 :] if published else tries
+    runs += tries
     costs = [run.get("cost_usd") for run in runs]
     return {
         "input_tokens": sum(run.get("input_tokens") or 0 for run in runs),
@@ -158,19 +151,32 @@ def _previous_spend(archive_dir: Path, week: str) -> dict:
     }
 
 
-def _record_failure(archive_dir: Path, week: str, reason: str, paid) -> None:
-    """``paid`` is a RankResult or RankError: both carry tokens and cost."""
-    archive.record_failed_run(
-        archive_dir,
-        week,
-        {
-            "at": _now().isoformat(),
-            "reason": reason,
-            "input_tokens": paid.input_tokens,
-            "output_tokens": paid.output_tokens,
-            "cost_usd": paid.cost_usd,
-        },
-    )
+def _start_attempt(archive_dir: Path, week: str) -> None:
+    """Put a try on record before spending. The workflow's claim does the same."""
+    started = {"at": _now().isoformat(), "status": "started"}
+    archive.save_attempts(archive_dir, week, [*archive.attempts(archive_dir, week), started])
+
+
+def _finish_attempt(archive_dir: Path, week: str, status: str, reason: str, spent) -> None:
+    """``spent`` is a RankResult or RankError: both carry tokens and cost."""
+    *earlier, current = archive.attempts(archive_dir, week)
+    outcome = {
+        "status": status,
+        "reason": reason,
+        "input_tokens": spent.input_tokens,
+        "output_tokens": spent.output_tokens,
+        "cost_usd": spent.cost_usd,
+    }
+    archive.save_attempts(archive_dir, week, [*earlier, {**current, **outcome}])
+
+
+def _too_many_failures(archive_dir: Path, week: str) -> bool:
+    tries = archive.attempts(archive_dir, week)
+    failures = sum(entry.get("status") in ("started", "failed") for entry in tries)
+    if failures < MAX_PAID_FAILURES:
+        return False
+    log.error("Week %s already failed %d paid runs; not paying again.", week, failures)
+    return True
 
 
 def _enough_feeds(results: list[fetch.FeedResult]) -> bool:
@@ -221,37 +227,51 @@ def _week_items(week: str, stories: list[dict], gathered: Gathered) -> WeekItems
     return WeekItems(week, records, gathered.fetched, gathered.seen, gathered.stale)
 
 
-def _publish(
-    cfg: config_mod.Config,
-    archive_dir: Path,
-    week: str,
-    gathered: Gathered,
-    previous: dict,
-) -> int:
-    from sift import filters, rank
+def _publish(cfg: config_mod.Config, archive_dir: Path, gathered: Gathered) -> int:
+    """Rank and write the issue. The try must already be on record as started."""
+    from sift import rank
 
-    recent = recent_stories(archive_dir, week)
+    week = gathered.week
+    previous = _previous_spend(archive_dir, week, archive.attempts(archive_dir, week)[:-1])
     try:
-        result = rank.rank_clusters(gathered.clusters, cfg, recent)
+        result = rank.rank_clusters(gathered.clusters, cfg, recent_stories(archive_dir, week))
     except rank.RankError as exc:
-        _record_failure(archive_dir, week, str(exc), exc)
-        log.error("Ranking failed after a paid answer (cost %s): %s", _money(exc.cost_usd), exc)
+        status = "failed" if exc.paid else "unpaid"
+        _finish_attempt(archive_dir, week, status, str(exc), exc)
+        log.error("Ranking failed (%s, cost %s): %s", status, _money(exc.cost_usd), exc)
         return 1
-    stories = filters.apply_source_weight(result.stories, gathered.clusters, cfg)
-    stories = filters.apply_min_score(stories, cfg.min_score)
-    if not stories:
-        log.error(
-            "None of %d ranked stories reached min_score=%d; no issue published (cost %s).",
-            len(result.stories),
-            cfg.min_score,
-            _money(result.cost_usd),
-        )
-        _record_failure(archive_dir, week, "no story was worth publishing", result)
+    try:
+        digest = _build_issue(cfg, gathered, result, previous)
+        issues.parse_issue(week, digest)  # never publish what the site cannot show
+        items = _week_items(week, digest["stories"], gathered)
+        archive.write_week(archive_dir, digest, items)
+    except Exception as exc:
+        _finish_attempt(archive_dir, week, "failed", str(exc), result)
+        log.error("No issue published (cost %s): %s", _money(result.cost_usd), exc)
         return 1
+    _finish_attempt(archive_dir, week, "published", "", result)
+    log.info(
+        "Published week %s (%d stories); cost %s",
+        week,
+        len(digest["stories"]),
+        _money(digest["run"]["cost_usd"]),
+    )
+    _email_if_enabled(cfg, digest)
+    return 0
 
+
+def _build_issue(cfg: config_mod.Config, gathered: Gathered, result, previous: dict) -> dict:
+    from sift import filters
+
+    stories = filters.apply_source_weight(result.stories, gathered.clusters, cfg)
+    stories = filters.drop_overlaps(filters.apply_min_score(stories, cfg.min_score))
+    if not stories:
+        raise ValueError(
+            f"none of {len(result.stories)} ranked stories reached min_score={cfg.min_score}"
+        )
     run = _run_record(result, previous)
     digest = render.build_digest(
-        week,
+        gathered.week,
         stories,
         gathered.clusters,
         gathered.feed_results,
@@ -259,15 +279,7 @@ def _publish(
         run=run,
     )
     digest["stories"] = digest["stories"][: cfg.max_items_per_digest]
-    archive.write_week(archive_dir, digest, _week_items(week, digest["stories"], gathered))
-    log.info(
-        "Published week %s (%d stories); cost %s",
-        week,
-        len(digest["stories"]),
-        _money(run["cost_usd"]),
-    )
-    _email_if_enabled(cfg, digest)
-    return 0
+    return digest
 
 
 def _money(cost_usd: float | None) -> str:
@@ -297,32 +309,63 @@ def _archive_dir(args: argparse.Namespace) -> Path:
     return args.archive or args.config.parent / "archive"
 
 
-def cmd_run(args: argparse.Namespace) -> int:
-    cfg = config_mod.load_config(args.config)
+def _prepare(args: argparse.Namespace, cfg: config_mod.Config) -> tuple[int, Gathered | None]:
+    """Everything before the API call. Returns an exit code, and the week to rank
+    if there is one."""
     archive_dir = _archive_dir(args)
     now = _now()
     week = week_id(now)
-    published = _is_published(archive_dir, week)
-    if published and not (args.force or args.dry_run):
-        print(f"Week {week} is already published; nothing to do.")
-        return 0
-
-    # Read what a rebuild replaces before spending anything on the API.
-    previous = _previous_spend(archive_dir, week)
-    failures = len(archive.failed_runs(archive_dir, week))
-    if failures >= MAX_PAID_FAILURES and not (args.force or args.dry_run):
-        log.error("Week %s already failed %d paid runs; not paying again.", week, failures)
-        return 1
+    if not args.force:
+        if _is_published(archive_dir, week):
+            print(f"Week {week} is already published; nothing to do.")
+            return 0, None
+        if _too_many_failures(archive_dir, week):
+            return 1, None
+    recent_stories(archive_dir, week)  # a damaged earlier issue must stop us here
     gathered = gather(cfg, archive_dir, week, now)
-    if args.dry_run:
-        return _print_dry_run(cfg, gathered, recent_stories(archive_dir, week))
     if not _enough_feeds(gathered.feed_results):
         log.error("Fewer than half the feeds answered; not publishing a thin issue.")
-        return 1
+        return 1, None
     if not gathered.clusters:
         log.error("Nothing new to rank for week %s; no issue published.", week)
+        return 1, None
+    return 0, gathered
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    cfg = config_mod.load_config(args.config)
+    archive_dir = _archive_dir(args)
+    if args.dry_run:
+        now = _now()
+        gathered = gather(cfg, archive_dir, week_id(now), now)
+        return _print_dry_run(cfg, gathered, recent_stories(archive_dir, gathered.week))
+    code, gathered = _prepare(args, cfg)
+    if gathered is None:
+        return code
+    _start_attempt(archive_dir, gathered.week)
+    return _publish(cfg, archive_dir, gathered)
+
+
+def cmd_prepare(args: argparse.Namespace) -> int:
+    """The part of a run that reads public feeds, for a job without the API key."""
+    code, gathered = _prepare(args, config_mod.load_config(args.config))
+    if gathered is not None:
+        gathered_mod.save(gathered, args.out)
+    return code
+
+
+def cmd_rank(args: argparse.Namespace) -> int:
+    """The part of a run that calls the API, on what ``sift prepare`` saved."""
+    gathered = gathered_mod.load(args.prepared)
+    archive_dir = _archive_dir(args)
+    if _is_published(archive_dir, gathered.week):
+        print(f"Week {gathered.week} is already published; nothing to do.")
+        return 0
+    tries = archive.attempts(archive_dir, gathered.week)
+    if not tries or tries[-1].get("status") != "started":
+        log.error("No unused claim for week %s: run scripts/archive_branch.sh claim.", gathered.week)
         return 1
-    return _publish(cfg, archive_dir, week, gathered, previous)
+    return _publish(config_mod.load_config(args.config), archive_dir, gathered)
 
 
 def _print_dry_run(cfg: config_mod.Config, gathered: Gathered, recent: list[dict]) -> int:
@@ -446,7 +489,7 @@ def cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sift", description="Weekly AI-news digest pipeline.")
     parser.add_argument(
         "--config",
@@ -469,6 +512,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_parser.set_defaults(func=cmd_run)
 
+    prepare_parser = sub.add_parser(
+        "prepare", parents=[archived], help="First half of a run: read the feeds, no API call"
+    )
+    prepare_parser.add_argument("--out", type=Path, required=True, help="File to write")
+    prepare_parser.set_defaults(func=cmd_prepare, force=False)
+
+    rank_parser = sub.add_parser(
+        "rank", parents=[archived], help="Second half of a run: one API call, write the week"
+    )
+    rank_parser.add_argument("prepared", type=Path, help="File written by sift prepare")
+    rank_parser.set_defaults(func=cmd_rank)
+
     add_parser = sub.add_parser("add", help="Add a feed URL to config.toml")
     add_parser.add_argument("url")
     add_parser.set_defaults(func=cmd_add)
@@ -487,7 +542,11 @@ def main(argv: list[str] | None = None) -> int:
     site_parser.add_argument("--out", type=Path, help="Output directory (default: _site)")
     site_parser.set_defaults(func=cmd_site)
 
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
     setup_logging(args.config.parent / "logs")
     try:
         return args.func(args)

@@ -6,6 +6,9 @@ import calendar
 import html
 import logging
 import re
+import threading
+import zlib
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from time import monotonic
@@ -23,8 +26,12 @@ FETCH_TIMEOUT_SECONDS = 30.0
 USER_AGENT = "sift/0.1 (personal RSS digest)"
 SUMMARY_MAX_CHARS = 500
 MAX_REDIRECTS = 5
-# Limits for one page of one feed. The timeout above only bounds each read.
+# The timeout above only bounds each read. These bound one feed, one response,
+# and the whole fetch, after which the remaining feeds count as failed.
 FEED_DEADLINE_SECONDS = 60.0
+FETCH_BUDGET_SECONDS = 480.0
+# For a feed without its own max_items, so one feed cannot swell the paid prompt.
+MAX_ITEMS_PER_FEED = 200
 MAX_FEED_BYTES = 25_000_000
 # A feed counts as live only if it published something this recently.
 LIVE_WINDOW_DAYS = 45
@@ -33,14 +40,14 @@ _ARXIV_ABS_RE = re.compile(r"https?://(?:export\.)?arxiv\.org/abs/(.+?)(?:v\d+)?
 
 
 class FeedTooSlowOrLarge(RuntimeError):
-    """A feed passed the size or time limit for one page."""
+    """A feed passed its size or time limit, or used an encoding we refuse."""
 
 
 class UnsafeURLError(RuntimeError):
     """A feed URL (or one of its redirect hops) is non-http(s) or targets a
     private/internal host (SSRF guard)."""
 
-_TAG_RE = re.compile(r"<[^>]+>")
+_TAG_RE = re.compile(r"<[^<>]+>")  # linear even on a long run of "<"
 _WS_RE = re.compile(r"\s+")
 
 
@@ -95,32 +102,61 @@ def parse_entry(entry: dict, source: str) -> Item | None:
     return Item(title=title, url=url, source=source, published=published, summary=summary)
 
 
-def _fetch_url(client: httpx.Client, url: str) -> httpx.Response:
+def _fetch_url(client: httpx.Client, url: str, deadline: float | None = None) -> httpx.Response:
     """GET ``url``, manually following redirects so EVERY hop's host is
     re-validated against the SSRF allowlist. The client must be created with
     ``follow_redirects=False`` so each redirect surfaces here. The body is read
-    under a size and time limit, so one feed cannot use up the whole run."""
-    current, deadline = url, monotonic() + FEED_DEADLINE_SECONDS
+    under a size limit and a deadline, so one feed cannot use up the whole run."""
+    current = url
+    deadline = monotonic() + FEED_DEADLINE_SECONDS if deadline is None else deadline
     for _ in range(MAX_REDIRECTS + 1):
         if not is_safe_fetch_target(current):
             raise UnsafeURLError(current)
-        with client.stream("GET", current) as response:
+        if monotonic() > deadline:
+            raise FeedTooSlowOrLarge(current)
+        with client.stream("GET", current, headers={"Accept-Encoding": "gzip"}) as response:
             if response.is_redirect and response.next_request is not None:
                 current = str(response.next_request.url)
                 continue
-            body = bytearray()
-            for chunk in response.iter_bytes():
-                body += chunk
-                if len(body) > MAX_FEED_BYTES or monotonic() > deadline:
+            raw = bytearray()
+            for chunk in response.iter_raw():
+                raw += chunk
+                if len(raw) > MAX_FEED_BYTES or monotonic() > deadline:
                     raise FeedTooSlowOrLarge(current)
             return httpx.Response(
-                response.status_code, content=bytes(body), request=response.request
+                response.status_code,
+                content=_decoded(bytes(raw), response.headers.get("content-encoding", ""), current),
+                request=response.request,
             )
     raise UnsafeURLError(f"too many redirects starting at {url}")
 
 
-def _get(client: httpx.Client, url: str) -> httpx.Response:
-    response = _fetch_url(client, url)
+def _decoded(raw: bytes, encoding: str, url: str) -> bytes:
+    """Undo gzip with a cap on the result, so a tiny body cannot unpack to gigabytes."""
+    encoding = encoding.strip().lower()
+    if encoding in ("", "identity"):
+        return raw
+    if encoding not in ("gzip", "x-gzip"):
+        raise FeedTooSlowOrLarge(f"{url} uses an encoding that was not asked for: {encoding}")
+    body = b""
+    while raw:  # a body may hold several gzip members
+        unpacker = zlib.decompressobj(wbits=31)
+        try:
+            body += unpacker.decompress(raw, MAX_FEED_BYTES + 1 - len(body))
+        except zlib.error as exc:
+            raise httpx.DecodingError(f"{url}: {exc}") from exc
+        if len(body) > MAX_FEED_BYTES:
+            raise FeedTooSlowOrLarge(url)
+        if not unpacker.eof:
+            raise httpx.DecodingError(f"{url}: the body was cut off")
+        raw = unpacker.unused_data
+        if not raw.startswith(b"\x1f\x8b"):
+            break  # stray bytes after the last member
+    return body
+
+
+def _get(client: httpx.Client, url: str, deadline: float) -> httpx.Response:
+    response = _fetch_url(client, url, deadline)
     response.raise_for_status()
     return response
 
@@ -138,25 +174,30 @@ def _page_url(feed: Feed, page: int, today: date) -> str:
 
 def fetch_feed(client: httpx.Client, feed: Feed) -> list[Item]:
     today = datetime.now(timezone.utc).date()
+    deadline = monotonic() + FEED_DEADLINE_SECONDS  # for all of its pages together
     papers: list = []
     items: list[Item] = []
     for page in range(1, feed.pages + 1):
         try:
-            response = _get(client, _page_url(feed, page, today))
-        except (httpx.HTTPError, UnsafeURLError, FeedTooSlowOrLarge) as exc:
+            response = _get(client, _page_url(feed, page, today), deadline)
+            if feed.format == "hf_papers":
+                papers += response.json()
+            else:
+                items += _parse_feed(response, feed)
+        except (httpx.HTTPError, UnsafeURLError, FeedTooSlowOrLarge, ValueError, TypeError) as exc:
+            if feed.format == "hf_papers":
+                log.warning("Skipped one day of %s: %s", feed.name, exc)
+                continue  # each page is a separate day
             if page == 1:
                 raise
             log.warning("Stopped at page %d of %s: %s", page, feed.name, exc)
             break
-        if feed.format == "hf_papers":
-            papers += response.json()
-        else:
-            items += _parse_feed(response, feed)
     return items or _parse_papers(papers, feed.name)
 
 
 def _parse_feed(response: httpx.Response, feed: Feed) -> list[Item]:
-    parsed = feedparser.parse(response.content)
+    # feedparser is very slow on long runs of whitespace, and cannot be interrupted.
+    parsed = feedparser.parse(re.sub(rb"\s{64,}", b"\n", response.content))
     return [item for entry in parsed.entries if (item := parse_entry(entry, feed.name))]
 
 
@@ -164,6 +205,8 @@ def _parse_paper(entry: object, source: str) -> tuple[int, Item] | None:
     """One Hugging Face paper with its votes, or None if a field is unusable."""
     try:
         paper = entry["paper"]
+        if not paper["id"] or not paper["title"]:
+            raise ValueError("no id or title")
         published = datetime.fromisoformat(paper["submittedOnDailyAt"])
         if published.tzinfo is None:
             published = published.replace(tzinfo=timezone.utc)
@@ -202,11 +245,11 @@ def select(items: list[Item], feed: Feed) -> list[Item]:
         items = [item for item in items if _matches(item, feed.include)]
     if feed.format == "hf_papers":
         return items[: feed.max_items]
-    if feed.max_items is not None:
-        undated = datetime.min.replace(tzinfo=timezone.utc)
-        items = sorted(items, key=lambda item: item.published or undated, reverse=True)
-        items = items[: feed.max_items]
-    return items
+    limit = MAX_ITEMS_PER_FEED if feed.max_items is None else feed.max_items
+    if feed.max_items is None and len(items) <= limit:
+        return items
+    undated = datetime.min.replace(tzinfo=timezone.utc)
+    return sorted(items, key=lambda item: item.published or undated, reverse=True)[:limit]
 
 
 def _result(feed: Feed, fetched: list[Item], count: int, now: datetime) -> FeedResult:
@@ -214,6 +257,29 @@ def _result(feed: Feed, fetched: list[Item], count: int, now: datetime) -> FeedR
     newest = max((item.published for item in fetched if item.published), default=None)
     live = newest is not None and now - newest <= timedelta(days=LIVE_WINDOW_DAYS)
     return FeedResult(feed.name, feed.url, count, ok=True, newest=newest, live=live)
+
+
+def _within(seconds: float, work: Callable[[], list[Item]]) -> list[Item]:
+    """Run ``work``, giving up on it after ``seconds`` whatever it is stuck on: slow
+    headers, a name lookup, or parsing. The abandoned thread cannot delay exit."""
+    if seconds <= 0:
+        raise FeedTooSlowOrLarge("no time left for this feed")
+    outcome: dict = {}
+
+    def run() -> None:
+        try:
+            outcome["items"] = work()
+        except Exception as exc:
+            outcome["error"] = exc
+
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    thread.join(seconds)
+    if "error" in outcome:
+        raise outcome["error"]
+    if "items" not in outcome:
+        raise FeedTooSlowOrLarge(f"gave up after {seconds:.0f} s")
+    return outcome["items"]
 
 
 def fetch_all(feeds: tuple[Feed, ...]) -> tuple[list[Item], list[FeedResult]]:
@@ -224,6 +290,7 @@ def fetch_all(feeds: tuple[Feed, ...]) -> tuple[list[Item], list[FeedResult]]:
     """
     items: list[Item] = []
     results: list[FeedResult] = []
+    budget = monotonic() + FETCH_BUDGET_SECONDS
     with httpx.Client(
         timeout=FETCH_TIMEOUT_SECONDS,
         follow_redirects=False,  # redirects followed manually in _fetch_url (SSRF guard)
@@ -231,7 +298,13 @@ def fetch_all(feeds: tuple[Feed, ...]) -> tuple[list[Item], list[FeedResult]]:
     ) as client:
         for feed in feeds:
             try:
-                feed_items = fetch_feed(client, feed)
+                left = budget - monotonic()
+                feed_items = _within(
+                    min(left, FEED_DEADLINE_SECONDS + 5), lambda: fetch_feed(client, feed)
+                )
+                if not feed_items:
+                    # A block page or an error page answers, but is not a feed.
+                    raise ValueError("no entries")
             except Exception as exc:
                 log.error("Feed failed, skipping: %s (%s): %s", feed.name, feed.url, exc)
                 results.append(FeedResult(feed.name, feed.url, 0, ok=False))

@@ -2,6 +2,9 @@
 
 from datetime import datetime, timezone
 
+import gzip
+import threading
+from time import monotonic
 import feedparser
 import httpx
 import pytest
@@ -254,8 +257,20 @@ def no_dns(monkeypatch):
     monkeypatch.setattr(fetch, "is_safe_fetch_target", lambda url: True)
 
 
+def _unread(response: httpx.Response) -> httpx.Response:
+    """The same response as it comes off a network: with its body still to read."""
+    headers = {k: v for k, v in response.headers.items() if k != "content-length"}
+    return httpx.Response(
+        response.status_code, headers=headers, stream=httpx.ByteStream(response.content)
+    )
+
+
+def _client(handler) -> httpx.Client:
+    return httpx.Client(transport=httpx.MockTransport(lambda request: _unread(handler(request))))
+
+
 def _transport(pages: dict[str, httpx.Response]) -> httpx.Client:
-    return httpx.Client(transport=httpx.MockTransport(lambda r: pages[str(r.url)]))
+    return _client(lambda request: pages[str(request.url)])
 
 
 def _rss(*links: str) -> httpx.Response:
@@ -291,9 +306,7 @@ def test_papers_come_most_upvoted_first_and_link_to_arxiv(no_dns):
 
     feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", max_items=2)
     body = [paper(1, 5), paper(2, 90), {"paper": {"title": "no id"}}, paper(3, 40)]
-    client = httpx.Client(
-        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=body))
-    )
+    client = _client(lambda request: httpx.Response(200, json=body))
     items = fetch.select(fetch.fetch_feed(client, feed), feed)
     assert [item.url for item in items] == [
         "https://arxiv.org/abs/2612.00002", "https://arxiv.org/abs/2612.00003",
@@ -309,7 +322,7 @@ def test_papers_cover_a_day_per_page(no_dns):
         return httpx.Response(200, json=[])
 
     feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", pages=7)
-    fetch.fetch_feed(httpx.Client(transport=httpx.MockTransport(handler)), feed)
+    fetch.fetch_feed(_client(handler), feed)
     assert len(set(days)) == 7
 
 
@@ -353,3 +366,101 @@ def test_a_feed_that_never_finishes_is_cut_off(no_dns, monkeypatch):
     )
     with pytest.raises(fetch.FeedTooSlowOrLarge):
         fetch.fetch_feed(client, Feed("F", "https://example.com/feed/"))
+
+
+def _gzipped(body: bytes, encoding: str = "gzip") -> httpx.Client:
+    def handler(request):
+        headers = {"content-encoding": encoding}
+        return httpx.Response(200, headers=headers, stream=httpx.ByteStream(body))
+
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+def test_a_gzipped_feed_is_unpacked(no_dns):
+    response = fetch._fetch_url(_gzipped(gzip.compress(b"hello")), "https://example.com/")
+    assert response.content == b"hello"
+
+
+@pytest.mark.parametrize("encoding", ["gzip", "gzip, gzip", "br"])
+def test_a_body_that_unpacks_too_far_or_oddly_is_refused(no_dns, monkeypatch, encoding):
+    monkeypatch.setattr(fetch, "MAX_FEED_BYTES", 10_000)
+    bomb = gzip.compress(b"0" * 1_000_000)
+    assert len(bomb) < 10_000
+    with pytest.raises(fetch.FeedTooSlowOrLarge):
+        fetch._fetch_url(_gzipped(bomb, encoding), "https://example.com/")
+
+
+def test_a_later_page_that_is_not_a_feed_keeps_the_earlier_ones(no_dns):
+    paper = {"id": "2612.1", "title": "Good", "submittedOnDailyAt": "2026-12-21T00:00:00Z"}
+    answers = iter([httpx.Response(200, json=[{"paper": paper}]), httpx.Response(200, text="<html>")])
+    feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", pages=2)
+    assert [i.title for i in fetch.fetch_feed(_client(lambda r: next(answers)), feed)] == ["Good"]
+
+
+def test_a_page_with_no_entries_is_not_an_answer(no_dns, monkeypatch):
+    monkeypatch.setattr(fetch, "fetch_feed", lambda client, feed: [])
+    _, results = fetch.fetch_all((Feed("Blocked", "https://example.com/"),))
+    assert results[0].ok is False
+
+
+def test_feeds_left_when_the_time_is_up_count_as_failed(monkeypatch):
+    clock = iter([0.0, 1.0, fetch.FETCH_BUDGET_SECONDS + 1])
+    monkeypatch.setattr(fetch, "monotonic", lambda: next(clock))
+    monkeypatch.setattr(fetch, "fetch_feed", lambda client, feed: [_item("a")])
+    _, results = fetch.fetch_all((Feed("A", "https://a"), Feed("B", "https://b")))
+    assert [result.ok for result in results] == [True, False]
+
+
+@pytest.mark.parametrize("gap", [{"id": None}, {"id": ""}, {"title": None}, {"title": ""}])
+def test_a_paper_without_an_id_or_title_is_dropped(gap):
+    paper = {"id": "2612.1", "title": "T", "submittedOnDailyAt": "2026-12-21T00:00:00Z", **gap}
+    assert fetch._parse_papers([{"paper": paper}], "Papers") == []
+
+
+def test_a_failed_day_of_papers_does_not_hide_the_other_days(no_dns):
+    paper = {"id": "2612.1", "title": "Good", "submittedOnDailyAt": "2026-12-21T00:00:00Z"}
+    answers = iter([httpx.Response(500), httpx.Response(200, json=[{"paper": paper}])])
+    feed = Feed("Papers", "https://huggingface.co/api/daily_papers", format="hf_papers", pages=2)
+    assert [i.title for i in fetch.fetch_feed(_client(lambda r: next(answers)), feed)] == ["Good"]
+
+
+def test_a_cut_off_body_is_refused_and_several_members_are_joined(no_dns):
+    whole = gzip.compress(b"hello " * 1000)
+    with pytest.raises(httpx.DecodingError):
+        fetch._fetch_url(_gzipped(whole[: len(whole) // 2]), "https://example.com/")
+    two = gzip.compress(b"a") + gzip.compress(b"b")
+    assert fetch._fetch_url(_gzipped(two), "https://example.com/").content == b"ab"
+
+
+def test_a_feed_that_hangs_is_abandoned(monkeypatch):
+    release = threading.Event()
+    monkeypatch.setattr(fetch, "FEED_DEADLINE_SECONDS", -4.9)  # 0.1 s with the grace
+    monkeypatch.setattr(fetch, "fetch_feed", lambda client, feed: release.wait(20))
+    started = monotonic()
+    _, results = fetch.fetch_all((Feed("Stuck", "https://a"),))
+    release.set()
+    assert results[0].ok is False and monotonic() - started < 5
+
+
+def test_stripping_tags_is_quick_on_hostile_text():
+    started = monotonic()
+    fetch.strip_html("<" * 1_000_000)
+    assert monotonic() - started < 5
+
+
+def test_blank_lines_before_a_feed_do_not_stall_parsing(no_dns):
+    body = b"\n" * 500_000 + _rss("https://example.com/1").content
+    client = _transport({"https://example.com/": httpx.Response(200, content=body)})
+    started = monotonic()
+    assert len(fetch.fetch_feed(client, Feed("F", "https://example.com/"))) == 1
+    assert monotonic() - started < 5
+
+
+def test_stray_bytes_after_a_gzipped_body_are_ignored(no_dns):
+    client = _gzipped(gzip.compress(b"hello") + b"\n")
+    assert fetch._fetch_url(client, "https://example.com/").content == b"hello"
+
+
+def test_a_feed_without_a_limit_still_has_one():
+    items = [_item(str(n)) for n in range(fetch.MAX_ITEMS_PER_FEED + 5)]
+    assert len(fetch.select(items, Feed("F", "https://f"))) == fetch.MAX_ITEMS_PER_FEED

@@ -21,7 +21,7 @@ is ordinary code.
 
 **Schedule.** GitHub Actions runs on Sunday at 10:17 UTC and tries again at
 13:17, 17:17, 22:17 and on Monday at 10:17. A run stops at once if the week is
-already published, if fewer than half the feeds answer, or if two paid runs of
+already published, if fewer than half the feeds answer, or if two paid tries at
 that week have failed. If the last attempt fails, the workflow opens a GitHub
 issue. The next issue then reaches back up to 21 days, as far as each feed still
 lists its older items. The missed week still shows as a gap. GitHub can

@@ -122,3 +122,16 @@ def test_items_that_would_blank_the_memory_are_refused(tmp_path, raw):
     path.write_text(json.dumps(raw), encoding="utf-8")
     with pytest.raises(archive.ArchiveError):
         archive.load_items(tmp_path, "2026-51")
+
+
+def test_a_week_is_remembered_after_its_digest_is_deleted(tmp_path):
+    record = ItemRecord("t", "https://e.com/1", "s", None, 0, None)
+    archive.write_week(tmp_path, {"week": "2026-51", "stories": []}, WeekItems("2026-51", (record,)))
+    (tmp_path / "digests" / "2026-51.json").unlink()
+    assert archive.seen_urls(tmp_path, date(2026, 12, 1)) == {"https://e.com/1"}
+
+
+def test_an_empty_items_file_stops_the_run(tmp_path):
+    archive.write_week(tmp_path, {"week": "2026-51", "stories": []}, WeekItems("2026-51", ()))
+    with pytest.raises(ArchiveError):
+        archive.seen_urls(tmp_path, date(2026, 12, 1))

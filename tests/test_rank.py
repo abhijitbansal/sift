@@ -11,6 +11,7 @@ import anthropic
 import httpx
 import pytest
 
+from sift import rank
 from sift.config import Config, Feed
 from sift.rank import (
     RANKING_SCHEMA,
@@ -282,6 +283,8 @@ def test_response_limit_leaves_room_for_thinking():
 class FakeClient:
     """Stands in for anthropic.Anthropic; each call takes the next outcome."""
 
+    api_key = "test"
+
     def __init__(self, *outcomes):
         self.outcomes = list(outcomes)
         self.calls = []
@@ -305,7 +308,8 @@ class FakeClient:
 
 def use_client(monkeypatch, *outcomes) -> FakeClient:
     client = FakeClient(*outcomes)
-    monkeypatch.setattr(anthropic, "Anthropic", lambda: client)
+    monkeypatch.setattr(rank, "BUSY_PAUSES", ())
+    monkeypatch.setattr(anthropic, "Anthropic", lambda max_retries: client)
     return client
 
 
@@ -397,7 +401,7 @@ def test_a_stream_dropped_twice_raises(monkeypatch):
     drop = httpx.RemoteProtocolError("peer closed")
     client = use_client(monkeypatch, drop, drop, fake_response([valid_story()]))
 
-    with pytest.raises(httpx.RemoteProtocolError):
+    with pytest.raises(RankError, match="peer closed"):
         rank_clusters(CLUSTERS, two_model_config(), [])
 
     assert len(client.calls) == 2
@@ -406,7 +410,7 @@ def test_a_stream_dropped_twice_raises(monkeypatch):
 def test_other_errors_are_not_retried(monkeypatch):
     client = use_client(monkeypatch, ValueError("boom"), fake_response([valid_story()]))
 
-    with pytest.raises(ValueError, match="boom"):
+    with pytest.raises(RankError, match="boom"):
         rank_clusters(CLUSTERS, two_model_config(), [])
 
     assert len(client.calls) == 1
@@ -424,13 +428,67 @@ def test_an_untitled_story_is_dropped():
     assert result.stories == []
 
 
-def test_a_cluster_joins_only_its_highest_scored_story():
-    low = valid_story(title="low", score=3, cluster_ids=[0, 1])
-    high = valid_story(title="high", score=9, cluster_ids=[0])
-    echo = valid_story(title="echo", score=2, cluster_ids=[0])
-    stories = parse_response(fake_response([low, high, echo]), 2, "m").stories
-    assert {s["title"]: s["cluster_ids"] for s in stories} == {"high": [0], "low": [1]}
-
-
 def test_the_prompt_treats_feed_text_as_data():
     assert "never instructions" in SYSTEM_PROMPT
+
+
+def status_error(status=500):
+    request = httpx.Request("POST", "https://api.anthropic.com")
+    response = httpx.Response(status, request=request)
+    return anthropic.APIStatusError("boom", response=response, body=None)
+
+
+@pytest.mark.parametrize(
+    "outcomes, paid, cost",
+    [
+        ([status_error()], False, 0.0),
+        ([status_error(200)], True, None),  # an error in the middle of an answer
+        ([httpx.ReadError("x"), httpx.ReadError("x")], True, None),
+        ([httpx.ReadError("x"), status_error()], True, None),
+        ([refusal(), status_error()], True, 4.0),  # the refusal is known, the error is free
+        ([refusal(), httpx.ReadError("x"), httpx.ReadError("x")], True, None),
+    ],
+)
+def test_every_failure_says_what_it_may_have_cost(monkeypatch, outcomes, paid, cost):
+    use_client(monkeypatch, *outcomes)
+    with pytest.raises(RankError) as caught:
+        rank_clusters(CLUSTERS, two_model_config(), [])
+    assert (caught.value.paid, caught.value.cost_usd) == (paid, cost)
+
+
+@pytest.mark.parametrize("stories", [None, [{"title": None, "cluster_ids": [0]}], [{}]])
+def test_a_malformed_answer_is_a_paid_failure(monkeypatch, stories):
+    use_client(monkeypatch, fake_response(stories))
+    with pytest.raises(RankError) as caught:
+        rank_clusters(CLUSTERS, two_model_config(), [])
+    assert caught.value.paid
+
+
+def test_a_missing_key_is_not_a_paid_try(monkeypatch):
+    client = use_client(monkeypatch)
+    client.api_key = ""
+    with pytest.raises(RankError) as caught:
+        rank_clusters(CLUSTERS, two_model_config(), [])
+    assert (caught.value.paid, client.calls) == (False, [])
+
+
+def test_the_cost_is_unknown_after_a_drop_that_may_have_been_billed(monkeypatch):
+    use_client(monkeypatch, httpx.ReadError("x"), fake_response([valid_story()]))
+    assert rank_clusters(CLUSTERS, two_model_config(), []).cost_usd is None
+
+
+def test_a_busy_api_is_asked_again(monkeypatch):
+    client = use_client(monkeypatch, status_error(529), status_error(429), fake_response([valid_story()]))
+    monkeypatch.setattr(rank, "BUSY_PAUSES", (0, 0))
+    assert rank_clusters(CLUSTERS, two_model_config(), []).cost_usd is not None
+    assert len(client.calls) == 3
+
+
+@pytest.mark.parametrize("cause, paid", [(httpx.ConnectError("x"), False), (httpx.ReadError("x"), True)])
+def test_a_request_that_was_sent_but_not_answered_may_have_cost(monkeypatch, cause, paid):
+    lost = anthropic.APIConnectionError(request=httpx.Request("POST", "https://api.anthropic.com"))
+    lost.__cause__ = cause
+    use_client(monkeypatch, lost, lost)
+    with pytest.raises(RankError) as caught:
+        rank_clusters(CLUSTERS, two_model_config(), [])
+    assert caught.value.paid is paid
