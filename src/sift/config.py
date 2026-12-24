@@ -8,7 +8,7 @@ from pathlib import Path
 
 from sift.urls import is_http_url
 
-DEFAULT_MODEL = "claude-opus-4-8"
+DEFAULT_MODEL = "claude-opus-5-6"
 DEFAULT_MAX_ITEMS = 10
 DEFAULT_MIN_SCORE = 1
 DEFAULT_SMTP_PORT = 587
@@ -24,6 +24,9 @@ class Feed:
     url: str
     category_hint: str | None = None
     weight: float = 1.0
+    max_items: int | None = None
+    # Keep only items whose title or summary has one of these, as whole words.
+    include: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -50,20 +53,37 @@ class Config:
     site_url: str = DEFAULT_SITE_URL
     x_bridge_url: str | None = None
     email: EmailConfig | None = None
+    # Asked once if the main model refuses the ranking request.
+    fallback_model: str | None = None
 
 
 def _parse_feeds(feeds_raw: list[dict]) -> tuple[Feed, ...]:
     if not feeds_raw:
         raise ValueError("config.toml must define at least one [[feeds]] entry")
-    feeds = []
-    for entry in feeds_raw:
-        if "name" not in entry or "url" not in entry:
-            raise ValueError(f"Feed entry missing 'name' or 'url': {entry}")
-        weight = float(entry.get("weight", 1.0))
-        if weight <= 0:
-            raise ValueError(f"Feed '{entry['name']}' weight must be > 0, got {weight}")
-        feeds.append(Feed(entry["name"], entry["url"], entry.get("category_hint"), weight))
-    return tuple(feeds)
+    return tuple(_parse_feed(entry) for entry in feeds_raw)
+
+
+def _parse_feed(entry: dict) -> Feed:
+    if "name" not in entry or "url" not in entry:
+        raise ValueError(f"Feed entry missing 'name' or 'url': {entry}")
+    name = entry["name"]
+    weight = float(entry.get("weight", 1.0))
+    if weight <= 0:
+        raise ValueError(f"Feed '{name}' weight must be > 0, got {weight}")
+    max_items = entry.get("max_items")
+    if max_items is not None and (type(max_items) is not int or max_items < 1):
+        raise ValueError(f"Feed '{name}' max_items must be a whole number >= 1, got {max_items!r}")
+    include = entry.get("include", [])
+    if not isinstance(include, list) or not all(isinstance(t, str) and t.strip() for t in include):
+        raise ValueError(f"Feed '{name}' include must be a list of non-empty strings")
+    return Feed(
+        name=name,
+        url=entry["url"],
+        category_hint=entry.get("category_hint"),
+        weight=weight,
+        max_items=max_items,
+        include=tuple(term.strip() for term in include),
+    )
 
 
 def _parse_email(raw: dict | None) -> EmailConfig | None:
@@ -145,6 +165,7 @@ def load_config(path: Path) -> Config:
         site_url=site_url,
         x_bridge_url=x_bridge_url,
         email=_parse_email(raw.get("email")),
+        fallback_model=str(sift_cfg.get("fallback_model", "")).strip() or None,
     )
 
 

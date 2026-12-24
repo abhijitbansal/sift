@@ -4,12 +4,14 @@
 
 [sift]
 # Any current Anthropic model id works here.
-model = "claude-opus-4-8"
-# Extended thinking for the ranking call: "off" (default) or "adaptive".
-# Output is schema-constrained, so "off" is usually plenty and much cheaper.
+model = "claude-opus-5-6"
+# Optional: asked once if the model above refuses the ranking request.
+fallback_model = "claude-opus-4-8"
+# Reasoning depth: low | medium | high | xhigh | max.
+effort = "medium"
+# "off" (default) or "adaptive". Only matters for models that can turn thinking
+# off; claude-opus-5-6 always thinks and is controlled by effort.
 thinking = "off"
-# Optional reasoning depth when thinking = "adaptive": low | medium | high | xhigh | max.
-# effort = "low"
 # How many stories the rendered digest keeps (top-scored first).
 max_items_per_digest = 10
 # Drop any story the model scores below this (1-10). Default 1 keeps everything.
@@ -35,6 +37,10 @@ url = "https://example.com/feed.xml"
 category_hint = "tooling"
 # Optional trust weight (default 1.0). > 1 floats this source's stories up.
 weight = 1.5
+# Optional: keep only the newest N items from this feed.
+# max_items = 25
+# Optional: keep only items whose title or summary has one of these words.
+# include = ["AI", "agents"]
 
 # Optional email delivery of each weekly digest over SMTP.
 # Put the password in the keychain (service name SIFT_SMTP_PASSWORD) or the
