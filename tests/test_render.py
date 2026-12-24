@@ -67,7 +67,8 @@ def test_build_digest_records_scanned_sources():
 
     digest = render.build_digest("2026-26", [story("X", 5, [0])], clusters, results)
 
-    assert digest["sources_scanned"][0] == {"name": "Feed A", "count": 3, "ok": True}
+    first = digest["sources_scanned"][0]
+    assert (first["name"], first["count"], first["ok"]) == ("Feed A", 3, True)
     assert digest["sources_scanned"][1]["ok"] is False
 
 

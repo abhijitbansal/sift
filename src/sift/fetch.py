@@ -7,7 +7,7 @@ import html
 import logging
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import feedparser
 import httpx
@@ -21,6 +21,10 @@ FETCH_TIMEOUT_SECONDS = 30.0
 USER_AGENT = "sift/0.1 (personal RSS digest)"
 SUMMARY_MAX_CHARS = 500
 MAX_REDIRECTS = 5
+# A feed counts as live only if it published something this recently.
+LIVE_WINDOW_DAYS = 45
+# arXiv's API links carry a version and plain http; history stores the bare form.
+_ARXIV_ABS_RE = re.compile(r"https?://(?:export\.)?arxiv\.org/abs/(.+?)(?:v\d+)?")
 
 
 class UnsafeURLError(RuntimeError):
@@ -48,6 +52,8 @@ class FeedResult:
     url: str
     count: int
     ok: bool
+    newest: datetime | None = None
+    live: bool = False
 
 
 def strip_html(text: str) -> str:
@@ -66,6 +72,8 @@ def parse_entry(entry: dict, source: str) -> Item | None:
     if not is_http_url(url):
         log.warning("Dropping item with non-http(s) link (%s): %r", source, url)
         return None
+    if arxiv := _ARXIV_ABS_RE.fullmatch(url):
+        url = f"https://arxiv.org/abs/{arxiv.group(1)}"
 
     published = None
     for key in ("published_parsed", "updated_parsed"):
@@ -101,6 +109,32 @@ def fetch_feed(client: httpx.Client, feed: Feed) -> list[Item]:
     return [item for entry in parsed.entries if (item := parse_entry(entry, feed.name))]
 
 
+def _matches(item: Item, terms: tuple[str, ...]) -> bool:
+    """True if the title or summary has any term as a whole word, in any case."""
+    text = f"{item.title}\n{item.summary}"
+    return any(
+        re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, re.IGNORECASE) for term in terms
+    )
+
+
+def _select(items: list[Item], feed: Feed) -> list[Item]:
+    """Apply the feed's ``include`` terms, then keep its newest ``max_items``."""
+    if feed.include:
+        items = [item for item in items if _matches(item, feed.include)]
+    if feed.max_items is not None:
+        undated = datetime.min.replace(tzinfo=timezone.utc)
+        items = sorted(items, key=lambda item: item.published or undated, reverse=True)
+        items = items[: feed.max_items]
+    return items
+
+
+def _result(feed: Feed, fetched: list[Item], count: int, now: datetime) -> FeedResult:
+    """Liveness looks at everything the feed returned, before any filtering."""
+    newest = max((item.published for item in fetched if item.published), default=None)
+    live = newest is not None and now - newest <= timedelta(days=LIVE_WINDOW_DAYS)
+    return FeedResult(feed.name, feed.url, count, ok=True, newest=newest, live=live)
+
+
 def fetch_all(feeds: tuple[Feed, ...]) -> tuple[list[Item], list[FeedResult]]:
     """Fetch every feed; a dead feed is logged and skipped, never fatal.
 
@@ -121,7 +155,8 @@ def fetch_all(feeds: tuple[Feed, ...]) -> tuple[list[Item], list[FeedResult]]:
                 log.error("Feed failed, skipping: %s (%s): %s", feed.name, feed.url, exc)
                 results.append(FeedResult(feed.name, feed.url, 0, ok=False))
                 continue
-            log.info("Fetched %d items from %s", len(feed_items), feed.name)
-            results.append(FeedResult(feed.name, feed.url, len(feed_items), ok=True))
-            items.extend(feed_items)
+            kept = _select(feed_items, feed)
+            log.info("Fetched %d items from %s (%d kept)", len(feed_items), feed.name, len(kept))
+            results.append(_result(feed, feed_items, len(kept), datetime.now(timezone.utc)))
+            items.extend(kept)
     return items, results

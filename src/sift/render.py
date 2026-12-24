@@ -203,11 +203,13 @@ def build_digest(
     clusters: list[list[Item]],
     feed_results: list | None = None,
     cost_usd: float | None = None,
+    run: dict | None = None,
 ) -> dict:
     """Join ranked stories back to their source items; sort by score.
 
     feed_results (fetch.FeedResult) records which sources were scanned this run.
-    cost_usd, when provided, is recorded so the digest can show the run cost.
+    cost_usd, when known, is recorded so the digest can show the run cost.
+    run records which model answered and what it used.
     """
     enriched = []
     for story in sorted(stories, key=lambda s: s["score"], reverse=True):
@@ -216,13 +218,22 @@ def build_digest(
             for cid in story["cluster_ids"]
             for item in clusters[cid]
         ]
-        enriched.append({**story, "links": links})
+        enriched.append({**story, "continues": story.get("continues"), "links": links})
     digest: dict = {"week": week, "stories": enriched}
     if cost_usd is not None:
         digest["cost_usd"] = round(float(cost_usd), 4)
+    if run is not None:
+        digest["run"] = dict(run)
     if feed_results is not None:
         digest["sources_scanned"] = [
-            {"name": r.name, "count": r.count, "ok": r.ok} for r in feed_results
+            {
+                "name": r.name,
+                "count": r.count,
+                "ok": r.ok,
+                "live": r.live,
+                "newest": r.newest.isoformat() if r.newest else None,
+            }
+            for r in feed_results
         ]
     return digest
 

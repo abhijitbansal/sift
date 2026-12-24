@@ -154,3 +154,107 @@ def test_parse_entry_truncates_long_summaries():
 
     assert item is not None
     assert len(item.summary) == SUMMARY_MAX_CHARS
+
+
+def _item(title, published=None, summary="", url=None):
+    from sift.fetch import Item
+
+    return Item(title, url or f"https://x.test/{abs(hash(title))}", "F", published, summary)
+
+
+def _scan(monkeypatch, feed, items):
+    from sift import fetch
+
+    monkeypatch.setattr(fetch, "fetch_feed", lambda client, f: list(items))
+    return fetch.fetch_all((feed,))
+
+
+def test_include_keeps_whole_word_matches_in_title_or_summary_any_case(monkeypatch):
+    from sift.config import Feed
+
+    feed = Feed("F", "https://f", include=("AI", "self-driving"))
+    items = [
+        _item("Ford ai push"),
+        _item("Plant news", summary="A Self-Driving trial starts."),
+        _item("CEO said the maintenance rail is fine"),
+    ]
+
+    kept, results = _scan(monkeypatch, feed, items)
+
+    assert [i.title for i in kept] == ["Ford ai push", "Plant news"]
+    assert results[0].count == 2
+
+
+def test_max_items_keeps_the_newest_after_include(monkeypatch):
+    from sift.config import Feed
+
+    day = lambda n: datetime(2026, 12, n, tzinfo=timezone.utc)  # noqa: E731
+    feed = Feed("F", "https://f", max_items=2, include=("AI",))
+    items = [
+        _item("AI old", day(1)),
+        _item("AI undated"),
+        _item("unrelated", day(20)),
+        _item("AI newest", day(9)),
+        _item("AI mid", day(5)),
+    ]
+
+    kept, results = _scan(monkeypatch, feed, items)
+
+    assert [i.title for i in kept] == ["AI newest", "AI mid"]
+    assert results[0].count == 2
+
+
+@pytest.mark.parametrize("age_days, live", [(1, True), (44, True), (46, False)])
+def test_feed_is_live_only_if_it_published_within_45_days(monkeypatch, age_days, live):
+    from datetime import timedelta
+
+    from sift.config import Feed
+
+    newest = datetime.now(timezone.utc) - timedelta(days=age_days)
+    items = [_item("old", newest - timedelta(days=300)), _item("new", newest)]
+
+    _, results = _scan(monkeypatch, Feed("F", "https://f"), items)
+
+    assert results[0].newest == newest
+    assert results[0].live is live
+
+
+def test_liveness_counts_items_the_include_filter_drops(monkeypatch):
+    from sift.config import Feed
+
+    newest = datetime.now(timezone.utc)
+    kept, results = _scan(
+        monkeypatch, Feed("F", "https://f", include=("AI",)), [_item("nothing here", newest)]
+    )
+
+    assert kept == []
+    assert (results[0].count, results[0].newest, results[0].live) == (0, newest, True)
+
+
+def test_undated_and_failed_feeds_are_not_live(monkeypatch):
+    from sift import fetch
+    from sift.config import Feed
+
+    _, results = _scan(monkeypatch, Feed("F", "https://f"), [_item("undated")])
+    assert (results[0].newest, results[0].live) == (None, False)
+
+    def boom(client, feed):
+        raise RuntimeError("down")
+
+    monkeypatch.setattr(fetch, "fetch_feed", boom)
+    _, results = fetch.fetch_all((Feed("F", "https://f"),))
+    assert (results[0].ok, results[0].newest, results[0].live) == (False, None, False)
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        "http://arxiv.org/abs/2612.01234v1",
+        "https://arxiv.org/abs/2612.01234",
+        "http://export.arxiv.org/abs/2612.01234v3",
+    ],
+)
+def test_arxiv_links_are_canonical_so_the_seen_check_matches_old_history(link):
+    item = parse_entry({"title": "Paper", "link": link}, source="arXiv")
+
+    assert item.url == "https://arxiv.org/abs/2612.01234"
