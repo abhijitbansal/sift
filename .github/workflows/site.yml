@@ -1,0 +1,61 @@
+name: Site
+
+# Builds the site from the archive branch and deploys it to GitHub Pages: after
+# every push to main, and at the end of a weekly run. Never ranks, never pays.
+on:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  build:
+    if: vars.SIFT_PUBLISH == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One at a time, reading both branches only once it starts, so the last build
+    # to deploy has the newest code and the newest issue.
+    concurrency:
+      group: site-build
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: archive
+          path: archive
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+
+      - run: uv sync --locked --no-dev --python 3.11
+
+      - run: uv run --no-sync sift site --archive archive --out _site
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: site-deploy
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

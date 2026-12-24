@@ -50,6 +50,7 @@ def seed_week(root, week, titles=("Old story",), items=(), run=None):
     digest = {"week": week, "stories": [story(t, [0]) | {"links": []} for t in titles]}
     if run is not None:
         digest["run"] = run
+    items = items or (f"https://x.test/considered-in-{week}",)
     records = tuple(ItemRecord(url, url, "F", None, 0, None) for url in items)
     archive.write_week(root / "archive", digest, WeekItems(week, records))
 
@@ -135,7 +136,8 @@ def test_run_writes_the_two_archive_files_and_nothing_else(tmp_path, pipeline):
         if p.is_file() and p.parts[len(tmp_path.parts)] != "logs"
     )
     assert written == [
-        "archive/digests/2026-52.json", "archive/digests/items/2026-52.json", "config.toml",
+        "archive/attempts/2026-52.json", "archive/digests/2026-52.json",
+        "archive/digests/items/2026-52.json", "config.toml",
     ]
 
 
@@ -475,7 +477,7 @@ def test_add_command_appends_a_valid_feed(tmp_path, monkeypatch):
 
 
 def attempts(root, week="2026-52"):
-    return archive.failed_runs(root / "archive", week)
+    return archive.attempts(root / "archive", week)
 
 
 def test_a_paid_run_with_nothing_to_publish_is_recorded(tmp_path, pipeline):
@@ -511,12 +513,13 @@ def test_an_unusable_answer_is_recorded_with_its_cost(tmp_path, pipeline, monkey
 
 def test_an_error_before_any_answer_is_not_counted_as_paid(tmp_path, pipeline, monkeypatch):
     def drop(*args):
-        raise ConnectionError("no route")
+        raise rank.RankError("no route", cost_usd=0.0, paid=False)
 
     monkeypatch.setattr(rank, "rank_clusters", drop)
 
-    assert run_cli(write_cfg(tmp_path), "run") == 1
-    assert attempts(tmp_path) == []
+    cfg = write_cfg(tmp_path)
+    assert [run_cli(cfg, "run") for _ in range(5)] == [1] * 5
+    assert {a["status"] for a in attempts(tmp_path)} == {"unpaid"}
 
 
 def test_the_issue_reports_what_its_failed_tries_cost(tmp_path, pipeline):
@@ -570,3 +573,69 @@ def test_any_email_error_keeps_the_issue(tmp_path, pipeline, monkeypatch):
     monkeypatch.setattr(deliver, "send_digest", boom)
 
     assert run_cli(write_cfg(tmp_path, extra=EMAIL_BLOCK), "run") == 0
+
+
+def test_the_try_is_on_record_before_the_api_is_called(tmp_path, pipeline, monkeypatch):
+    seen = []
+
+    def killed(*args):
+        seen.extend(attempts(tmp_path))
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(rank, "rank_clusters", killed)
+    with pytest.raises(KeyboardInterrupt):
+        run_cli(write_cfg(tmp_path), "run")
+
+    assert [a["status"] for a in seen] == ["started"]
+    assert [a["status"] for a in attempts(tmp_path)] == ["started"]  # and it still counts
+
+
+def test_a_run_in_two_halves_publishes_the_same_issue(tmp_path, pipeline):
+    cfg, half = write_cfg(tmp_path), tmp_path / "prepared.json"
+    assert run_cli(cfg, "run") == 0
+    whole = published(tmp_path)
+    other = tmp_path / "other"
+
+    assert run_cli(cfg, "prepare", "--archive", str(other), "--out", str(half)) == 0
+    assert len(pipeline.calls) == 1
+    archive.save_attempts(other, "2026-52", [{"status": "started", "run": "7"}])
+    assert run_cli(cfg, "rank", str(half), "--archive", str(other)) == 0
+
+    assert (archive.load_digest(other, "2026-52"), archive.load_items(other, "2026-52")) == whole
+    (claimed,) = archive.attempts(other, "2026-52")
+    assert (claimed["run"], claimed["status"], claimed["cost_usd"]) == ("7", "published", 0.25)
+
+
+def test_prepare_writes_nothing_for_a_published_week(tmp_path, pipeline):
+    cfg, half = write_cfg(tmp_path), tmp_path / "prepared.json"
+    run_cli(cfg, "run")
+    assert run_cli(cfg, "prepare", "--out", str(half)) == 0
+    assert not half.exists()
+
+
+def test_a_story_the_site_cannot_show_is_never_published(tmp_path, pipeline):
+    pipeline.stories = [story("\x00", [0])]
+    assert run_cli(write_cfg(tmp_path), "run") == 1
+    assert archive.published_weeks(tmp_path / "archive") == []
+    assert attempts(tmp_path)[0]["status"] == "failed"
+
+
+def test_force_counts_every_rebuild_and_repairs_a_damaged_issue(tmp_path, pipeline):
+    cfg = write_cfg(tmp_path)
+    run_cli(cfg, "run")
+    stories, pipeline.stories = pipeline.stories, []
+    assert run_cli(cfg, "run", "--force") == 1
+    pipeline.stories = stories
+    assert run_cli(cfg, "run", "--force") == 0
+    assert published(tmp_path)[0]["run"]["cost_usd"] == 0.75
+
+    (tmp_path / "archive" / "digests" / "2026-52.json").write_text("{", "utf-8")
+    assert run_cli(cfg, "run", "--force") == 0
+    assert published(tmp_path)[0]["run"]["cost_usd"] is None  # honestly unknown
+
+
+def test_two_stories_on_one_cluster_become_one(tmp_path, pipeline):
+    pipeline.items = [item("Alpha agents ship"), item("Bravo chip fab opens")]
+    pipeline.stories = [story("both", [0, 1], score=8), story("again", [0], score=8)]
+    assert run_cli(write_cfg(tmp_path), "run") == 0
+    assert [s["title"] for s in published(tmp_path)[0]["stories"]] == ["both"]
