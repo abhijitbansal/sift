@@ -4,22 +4,33 @@ from __future__ import annotations
 
 import difflib
 import re
+import unicodedata
 
 from sift.fetch import Item
 
 TITLE_SIMILARITY_THRESHOLD = 0.85
 
-_PUNCT_RE = re.compile(r"[^a-z0-9 ]+")
 _WS_RE = re.compile(r"\s+")
 
 
 def normalize_title(title: str) -> str:
     """Lowercase, strip punctuation, collapse whitespace."""
-    return _WS_RE.sub(" ", _PUNCT_RE.sub(" ", title.lower())).strip()
+    title = unicodedata.normalize("NFC", title.lower())
+    # Combining marks carry meaning in many scripts; punctuation separates words.
+    cleaned = "".join(
+        char if char.isalnum() or unicodedata.category(char).startswith("M") else " "
+        for char in title
+    )
+    return _WS_RE.sub(" ", cleaned).strip()
 
 
 def titles_similar(a: str, b: str, threshold: float = TITLE_SIMILARITY_THRESHOLD) -> bool:
-    ratio = difflib.SequenceMatcher(None, normalize_title(a), normalize_title(b)).ratio()
+    a_normalized, b_normalized = normalize_title(a), normalize_title(b)
+    if not any(char.isalnum() for char in a_normalized) or not any(
+        char.isalnum() for char in b_normalized
+    ):
+        return False
+    ratio = difflib.SequenceMatcher(None, a_normalized, b_normalized).ratio()
     return ratio >= threshold
 
 
